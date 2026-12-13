@@ -35,6 +35,12 @@ jobs:
       - name: Fail if the committed data drifted
         run: git diff --ignore-cr-at-eol --exit-code -- data/burials.csv data/plots.csv data/qa-issues.csv web/cemetery.json
 
+      - name: Compare the plot book
+        run: python scripts/compare_plot_book.py
+
+      - name: Fail if the plot-book comparison drifted
+        run: git diff --ignore-cr-at-eol --exit-code -- data/plot-book-review.csv web/staff.json
+
       - name: Build the printable map
         run: python scripts/build_pdf.py
 
@@ -48,7 +54,9 @@ jobs:
             data/burials.csv
             data/plots.csv
             data/qa-issues.csv
+            data/plot-book-review.csv
             web/cemetery.json
+            web/staff.json
 
       - name: Upload the printable map
         uses: actions/upload-artifact@v4

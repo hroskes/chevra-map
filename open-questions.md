@@ -118,12 +118,16 @@ Stanley said every single-letter field has 18 lots per row. P, Q, R, and S do ma
 
 Also confirm there are three rows and no fourth.
 
+The plot book is evidence, not an answer. The field A page has three columns, labeled I, II, and III, and each is 14 boxes deep before the torn edge. The field B page numbers a run of 12 in column I and draws 1A and 2A as extra boxes, not as lots 13 and 14. Two X boxes sit above that run and have no lot numbers. The field R page has three rows of 18. The widths on the map are unchanged.
+
 ## 5. Which end of a row is lot 1, and which side of a field is row 1?
 
 - Status: open. The first map assumes an answer for row 1 only. See the assumptions at the top.
 - How to answer: visit. The source photo shows field bands only. It does not show the direction of the numbers.
 
 Stand in one field whose occupants we trust, such as field A or field L, and record which physical end is lot 1 and which side is row 1. One confident example is enough if the cemetery uses the same direction everywhere. If a field breaks the pattern, note that field.
+
+The plot book is evidence, not an answer, and it does not say which end faces the entrance. On the field A page the written numbers in column I run downward, with the higher numbers at the labeled end. Field B's column I runs from 12 downward to 1. Field R's row 1 runs from 1 at the labeled end downward. Row 3 on that page also has a second set of numbers down the right edge, 18 at the top and counting down. The transcription stores those as margin numbers and does not use them as the lot. The map's direction is unchanged. Columns labeled I, II, and III on fields A and B are read as rows 1, 2, and 3 in the transcription. That is a reading of the labels, not a survey.
 
 ## 6. Where are fields KK and LLL?
 
@@ -139,6 +143,8 @@ Neither field is labeled on `cemetery map.png`. LLL was added after that image. 
 
 Some empties are held for a surviving spouse. The burial lists never mark those. Until there is a named list, an empty square only means no burial is recorded. It may still be reserved.
 
+Three plot-book pages are now transcribed, and this question stays open. Those pages have letters that look like R, circles, X marks, a green hatch on field A, and strikeouts. The same kinds of marks sit on graves that already have a burial. No note on these pages says a lot is reserved, and no note says to give a lot to an indigent person if someone is moved. A name written on an empty lot is kept for review. It is not marked reserved. See question 13.
+
 ## 8. What is a letter-suffix lot on the ground?
 
 - Status: open
@@ -147,6 +153,8 @@ Some empties are held for a surviving spouse. The burial lists never mark those.
 The master list has graves such as `Birnbaum Chaim J 1 14A` beside Frieda at 14, and several in field B (`Deutsch Elsa B 2 1A` beside Johanna Lieberman at lot 1). We need to know whether the "A" is a separate grave cut beside that number, a second burial in the same grave, or a list-keeping habit. Until then the map does not put the suffix name inside the numbered square. It lists the person under “Not on a square” on that field’s page.
 
 Field B has seven of these. C, D, E, and F have a few. K has 14A, 15A, 28A, and 29A.
+
+The field B plot-book page draws 1A and 2A as their own boxes. On row 1 those boxes are empty. Names the lists give a letter suffix are often written above the next numbered box, not inside it: Kurt Mayer, Toni Schurman, Regina Riesenfeld, and Mathilde Belfer. The page does not say whether the letter is a separate grave. The map still leaves those names off the numbered square.
 
 ## 9. Two names on one lot number, with no letter
 
@@ -157,7 +165,7 @@ Some of these are a couple sharing a number. Some look like a duplicate line. Th
 
 - K row 1 lot 1: Herbert Nussbaum and Ernest Rothschild
 - K row 3 lot 32: Erna May and Frieda Mayer, with Mathilde Mayer on lot 34
-- C row 3 lot 8: Henry Kartman and Frieda Weil
+- C row 3 lot 8: Henry Kartman and Frieda Weil. The field B plot-book page also writes Frieda Weil on column III, in line with lot 8, dated Apr 8, 62. The lists leave B row 3 lot 8 empty. She stays at C.
 - D row 1 lot 11: Emil Burger, Fred Kaufmann, and Lina Zellermayer at 11A
 - D row 1 lot 13: Agnes Blank and Frieda Mendel
 - I row 1 lot 8: Sara Bugatch, plus Ilie Riszel (9/12/83) and Ilie Rizel (9/11/83), which may be one person entered twice
@@ -189,3 +197,20 @@ The first map uses the 2020–2026 list when both lines name a grave. These four
 - Sara Kovacs: master list JJ row 3 lot 3, later list JJ row 3 lot 4
 
 Same grave and same date are drawn once when the spelling differs: Susie Schwarz / Schwartz at R row 3 lot 15, Susan and Naomi Propper / Proper, Susan Kaufman / Kaufmann at CCC row 2 lot 6, Egon Guttman / Guttmann at GG row 3 lot 7, and Dora Weiss (Blum) at BB row 1 lot 4. Harry Honick in the later list has no lot number; the master list's Harvey Honick, III row 2 lot 14, same date, is used for the square. Question the stone if Harry and Harvey might be different people.
+
+## 13. What do the marks in Stanley's plot book mean?
+
+- Status: open
+- How to answer: Stanley. A visit can confirm a name. It cannot decode a letter, a circle, or an X unless the book or Stanley says what it means.
+
+Three pages are transcribed in `data/plot-book.csv`. Field A is `Stanley book scans/Scan_20261207_210842.jpg`, field B is `Scan_20261207_210905.jpg`, and field R is `Scan_20261207_211203.jpg`. A reading that is not secure is marked uncertain. The comparison is `data/plot-book-review.csv`. Nothing on these pages changes a square on the map.
+
+Marks that are still unexplained: a letter that looks like R, a circled letter, an X, a green hatch across two boxes on field A, strikeouts, and filled circles. They are described as ink. They are not reservations. Question 7 stays open.
+
+The book writes names on some lots the lists leave empty. The clear ones are Ester Fox (field A, row 2, inferred lot 1), Suzanne Sachs (field R, row 2, inferred lot 2), Susan Balaban (field R, row 2, inferred lot 18), Tonia London (field R, row 3, inferred lot 4), Arlene Fleischmann (field R, row 3, inferred lot 12), and Hannah Baer (field R, row 3, inferred lot 16). Other names on field A, and the overwritten boxes on field R row 1 lots 12 through 18, were not read securely.
+
+The book writes Jane Maytin on field R, row 2, in line with lot 7. The lists have her in field R, row 2, with no lot. The map is unchanged.
+
+Garry Edwin Pretsfelder is written above the field B grid, with no row or lot. The date looks like Oct 5, 57. The lists have 10/5/54. The year digit should be checked by a person. It was not changed to match the lists. A separate margin note above that grid has a first name that looks like Helene, a date Nov 26, 55, and a surname that was not read. It is not matched to Sherry Helene Freedman.
+
+Words above the Row 3 label on the field R page were not read. They are not transcribed as a cemetery name. The field B page writes Albert Kramer where the lists have Alfred Kramer, and the field R page writes Meyer Schwartz where the lists have Meyer Schwarz. Both stay as differences.

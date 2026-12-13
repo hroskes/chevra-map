@@ -50,6 +50,17 @@
       color: var(--ink);
       font-size: 0.92rem;
     }
+    .staff-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0 0 0.7rem;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+    .staff-toggle input { width: 1rem; height: 1rem; margin: 0; }
+    #staff-banner[hidden] { display: none; }
+    .plot.reserved, .cell.reserved { box-shadow: inset 0 0 0 3px var(--gold); }
     label { font-size: 0.85rem; color: var(--muted); }
     input[type="search"] {
       display: block;
@@ -306,6 +317,11 @@
     <p class="eyebrow">Liberty Road</p>
     <h1>Chevra Ahavas Chesed</h1>
     <p class="banner">First schematic, not a survey. The map follows the source photo: entrance at the top, row 1 toward the entrance, lot 1 on the left. An empty square has no name in the lists. It may still be reserved. KK is drawn after JJ, and LLL after KKK. That place is still an assumption.</p>
+    <label class="staff-toggle">
+      <input id="staff" type="checkbox">
+      Staff view
+    </label>
+    <p id="staff-banner" class="banner" hidden></p>
     <label for="q">Find a person</label>
     <input id="q" type="search" placeholder="Last name or first name" autocomplete="off">
     <div id="results"></div>
@@ -326,9 +342,18 @@
       .concat(["I", "J", "K"].map((letter) => letter + letter));
     const TRIPLES = "ABCDEFGHIJKL".split("").map((letter) => letter.repeat(3));
 
+    const staffToggle = document.querySelector("#staff");
+    const staffBanner = document.querySelector("#staff-banner");
     let data = null;
     let byId = {};
     let selectedId = "";
+    let staffOn = false;
+    let staff = null;
+    let staffByLot = {};
+    let entryById = {};
+    let reviewsById = {};
+    let reviewsByBurial = {};
+    let view = { name: "overview" };
 
     function bandTitle(band) {
       if (band === "single-early") return ["A–J", "Single letters from the entrance. Shaari Zion is beside them.", "single-early"];
@@ -377,7 +402,101 @@
       return el;
     }
 
-    function personDetail(person) {
+    function indexStaff(payload) {
+      staff = payload;
+      staffByLot = {};
+      entryById = {};
+      reviewsById = {};
+      reviewsByBurial = {};
+      payload.entries.forEach((entry) => {
+        entryById[entry.id] = entry;
+        if (!entry.lot) return;
+        const key = `${entry.field}|${entry.row}|${entry.lot}|${entry.suffix || ""}`;
+        if (!staffByLot[key]) staffByLot[key] = [];
+        staffByLot[key].push(entry);
+      });
+      payload.reviews.forEach((review) => {
+        reviewsById[review.review_id] = review;
+        if (!review.burial_id) return;
+        if (!reviewsByBurial[review.burial_id]) reviewsByBurial[review.burial_id] = [];
+        reviewsByBurial[review.burial_id].push(review);
+      });
+    }
+
+    function showStaffBanner() {
+      staffBanner.hidden = false;
+      staffBanner.textContent = `${staff.notice} The switch is remembered in this browser. It is not a lock. Until sign-in exists, the staff file is on this public site.`;
+    }
+
+    function lotEntries(code, row, lot) {
+      if (!staffOn || !staff) return [];
+      return staffByLot[`${code}|${row}|${lot}|`] || [];
+    }
+
+    function bookReserved(code, row, lot) {
+      return lotEntries(code, row, lot).some((entry) => entry.reserved);
+    }
+
+    function bookNotesForPerson(person) {
+      if (!staffOn || !staff) return [];
+      return (reviewsByBurial[person.id] || []).map((review) => {
+        const entry = entryById[review.book_id];
+        const lead = entry && !entry.lot ? "Plot book, above the grid, no lot. " : "Plot book. ";
+        return paragraph(lead + review.detail);
+      });
+    }
+
+    function bookNotesForLot(code, row, plot, listEmpty) {
+      if (!staffOn || !staff) return [];
+      return lotEntries(code, row, plot.lot).map((entry) => {
+        const bits = [];
+        if (entry.name || entry.date) {
+          bits.push(`Plot book: ${[entry.name, entry.date].filter(Boolean).join(", ")}.`);
+        } else {
+          bits.push("Plot book: this box has no name.");
+        }
+        if (entry.lotBasis === "inferred") {
+          bits.push("The lot number is inferred from the way the page is numbered.");
+        }
+        if (entry.marginNumber) {
+          bits.push(`A second number on the page is ${entry.marginNumber}. It is not the lot.`);
+        }
+        if (entry.mark) bits.push(`Mark: ${entry.mark}. Meaning not confirmed.`);
+        else if (listEmpty && entry.name) bits.push("Meaning not confirmed.");
+        if (entry.struck) bits.push(`Struck through: ${entry.struck}.`);
+        if (entry.reserved) bits.push("The book states a reservation in words.");
+        entry.reviewIds.forEach((id) => {
+          const review = reviewsById[id];
+          if (review && review.follow_up === "yes") bits.push(review.detail);
+        });
+        return paragraph(bits.join(" "));
+      });
+    }
+
+    function followupButton(review) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "text-btn";
+      const placeBits = [review.kind === "same" && review.book_mark ? "mark" : review.kind.replace(/_/g, " ")];
+      if (review.row) placeBits.push(`row ${review.row}`);
+      if (review.lot_number) placeBits.push(`lot ${review.lot_number}${review.lot_suffix || ""}`);
+      const who = review.book_name
+        || ((review.kind === "list_only" || review.kind === "list_unplaced") ? review.list_name : "")
+        || (review.list_name ? `Unread box, lists: ${review.list_name}` : "Note");
+      button.textContent = `${who} — ${placeBits.join(", ")}`;
+      button.addEventListener("click", () => {
+        const existing = document.querySelector("#detail");
+        if (existing) existing.remove();
+        const nodes = [paragraph(review.detail)];
+        if (review.burial_id && byId[review.burial_id]) {
+          nodes.push(paragraph(placeLine(byId[review.burial_id]), "source"));
+        }
+        mainEl.appendChild(showDetail(who, nodes));
+      });
+      return button;
+    }
+
+    function personDetail(person, includeStaff = true) {
       const nodes = [
         paragraph(dateLine(person)),
         paragraph(placeLine(person)),
@@ -387,23 +506,29 @@
       if (person.notes) nodes.push(paragraph(person.notes));
       if (person.master) nodes.push(paragraph(`Master list: ${person.master}`, "source"));
       if (person.recent) nodes.push(paragraph(`2020–2026 list: ${person.recent}`, "source"));
+      if (includeStaff) bookNotesForPerson(person).forEach((node) => nodes.push(node));
       return showDetail(person.name, nodes);
     }
 
     function lotDetail(code, row, plot) {
       const names = peopleIn(plot.ids);
+      let node;
       if (!names.length) {
-        return showDetail(
+        node = showDetail(
           `Field ${code}, row ${row}, lot ${plot.lot}`,
           [paragraph("No burial in the lists. We do not know if this lot is reserved.")]
         );
+      } else if (names.length === 1) {
+        node = personDetail(names[0], false);
+      } else {
+        const nodes = names.flatMap((person) => [
+          paragraph(`${person.name} — ${dateLine(person)}`),
+          person.notes ? paragraph(person.notes, "source") : paragraph(""),
+        ]);
+        node = showDetail(`Field ${code}, row ${row}, lot ${plot.lot}`, nodes);
       }
-      if (names.length === 1) return personDetail(names[0]);
-      const nodes = names.flatMap((person) => [
-        paragraph(`${person.name} — ${dateLine(person)}`),
-        person.notes ? paragraph(person.notes, "source") : paragraph(""),
-      ]);
-      return showDetail(`Field ${code}, row ${row}, lot ${plot.lot}`, nodes);
+      bookNotesForLot(code, row, plot, !names.length).forEach((item) => node.appendChild(item));
+      return node;
     }
 
     function openPlot(code, row, plot, button) {
@@ -443,7 +568,7 @@
             const button = document.createElement("button");
             button.type = "button";
             const names = peopleIn(plot.ids);
-            button.className = `plot${plot.status === "occupied" ? " occupied" : ""}${names.length > 1 ? " shared" : ""}`;
+            button.className = `plot${plot.status === "occupied" ? " occupied" : ""}${names.length > 1 ? " shared" : ""}${bookReserved(code, row, plot.lot) ? " reserved" : ""}`;
             button.id = `lot-${code}-${row}-${plot.lot}`;
             const who = names.map((person) => person.name).join(", ");
             button.title = who
@@ -468,6 +593,7 @@
     }
 
     function renderOverview() {
+      view = { name: "overview" };
       renderNav("");
       mainEl.replaceChildren();
       const workspace = document.createElement("div");
@@ -586,6 +712,15 @@
           navEl.appendChild(button);
         });
       });
+      if (staffOn) {
+        const book = document.createElement("button");
+        book.type = "button";
+        book.className = "text-btn";
+        book.textContent = "Plot book";
+        if (view.name === "book") book.setAttribute("aria-pressed", "true");
+        book.addEventListener("click", renderBook);
+        navEl.appendChild(book);
+      }
       const back = document.createElement("button");
       back.type = "button";
       back.className = "text-btn";
@@ -594,7 +729,35 @@
       navEl.appendChild(back);
     }
 
+    function renderBook() {
+      view = { name: "book" };
+      renderNav("");
+      mainEl.replaceChildren();
+      const title = document.createElement("h2");
+      title.textContent = "Plot book follow-ups";
+      mainEl.appendChild(title);
+      mainEl.appendChild(paragraph(
+        "Uncertain readings, unexplained marks, and differences from the lists. A mark is not a reservation. Nothing here changes the public map.",
+        "hint"
+      ));
+      ["A", "B", "R"].forEach((code) => {
+        const section = document.createElement("section");
+        section.className = "unplaced";
+        const heading = document.createElement("h3");
+        heading.textContent = `Field ${code}`;
+        section.appendChild(heading);
+        staff.entries
+          .filter((entry) => entry.field === code && entry.entryKind === "page_note" && entry.reading === "clear")
+          .forEach((entry) => section.appendChild(paragraph(entry.note, "source")));
+        staff.reviews
+          .filter((review) => review.follow_up === "yes" && review.field === code)
+          .forEach((review) => section.appendChild(followupButton(review)));
+        mainEl.appendChild(section);
+      });
+    }
+
     function renderField(code) {
+      view = { name: "field", code };
       const field = data.fields.find((item) => item.code === code);
       renderNav(code);
       mainEl.replaceChildren();
@@ -631,7 +794,7 @@
         lots.forEach((plot) => {
           const button = document.createElement("button");
           button.type = "button";
-          button.className = `cell${plot.status === "occupied" ? " occupied" : ""}`;
+          button.className = `cell${plot.status === "occupied" ? " occupied" : ""}${bookReserved(code, row, plot.lot) ? " reserved" : ""}`;
           const number = document.createElement("span");
           number.className = "lot-no";
           number.textContent = String(plot.lot);
@@ -649,6 +812,21 @@
         rows.appendChild(line);
       }
       mainEl.appendChild(rows);
+
+      if (staffOn && staff) {
+        const notes = staff.entries.filter((entry) => entry.field === code && entry.entryKind === "page_note" && entry.reading === "clear");
+        const items = staff.reviews.filter((review) => review.follow_up === "yes" && review.field === code);
+        if (notes.length || items.length) {
+          const box = document.createElement("section");
+          box.className = "unplaced";
+          const heading = document.createElement("h3");
+          heading.textContent = "Plot book";
+          box.appendChild(heading);
+          notes.forEach((entry) => box.appendChild(paragraph(entry.note, "source")));
+          items.forEach((review) => box.appendChild(followupButton(review)));
+          mainEl.appendChild(box);
+        }
+      }
 
       const missed = data.people.filter((person) => person.cemetery === "chevra" && person.field === code && (!person.onMap || person.suffix));
       if (missed.length) {
@@ -687,10 +865,6 @@
         const hay = [person.name, person.last, person.first, person.other, person.hebrew, person.master, person.recent].join(" ").toLowerCase();
         return parts.every((part) => hay.includes(part));
       }).slice(0, 16);
-      if (!found.length) {
-        resultsEl.appendChild(paragraph("No matching name."));
-        return;
-      }
       found.forEach((person) => {
         const button = document.createElement("button");
         button.type = "button";
@@ -706,7 +880,87 @@
         });
         resultsEl.appendChild(button);
       });
+      if (staffOn && staff) {
+        staff.entries.forEach((entry) => {
+          if (resultsEl.childElementCount >= 16 || !entry.name) return;
+          const hay = entry.name.toLowerCase();
+          if (!parts.every((part) => hay.includes(part))) return;
+          const button = document.createElement("button");
+          button.type = "button";
+          const where = entry.lot
+            ? `field ${entry.field}, row ${entry.row}, lot ${entry.lot}${entry.suffix || ""}`
+            : "no lot";
+          button.textContent = `${entry.name} — plot book, ${where}`;
+          button.addEventListener("click", () => {
+            selectedId = "";
+            if (!entry.field) return;
+            renderField(entry.field);
+            if (!entry.lot) {
+              const review = (entry.reviewIds || []).map((id) => reviewsById[id]).find(Boolean);
+              if (review) mainEl.appendChild(showDetail(entry.name, [paragraph(review.detail)]));
+              return;
+            }
+            const plot = data.plots.find((item) => (
+              item.field === entry.field
+              && item.row === Number(entry.row)
+              && item.lot === Number(entry.lot)
+              && !item.suffix
+            ));
+            if (!plot) return;
+            const existing = document.querySelector("#detail");
+            if (existing) existing.remove();
+            mainEl.appendChild(lotDetail(entry.field, Number(entry.row), plot));
+          });
+          resultsEl.appendChild(button);
+        });
+      }
+      if (!resultsEl.childElementCount) resultsEl.appendChild(paragraph("No matching name."));
     }
+
+    function loadStaff() {
+      return fetch("staff.json").then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json();
+      }).then((payload) => {
+        indexStaff(payload);
+      });
+    }
+
+    function renderCurrent() {
+      if (!data) return;
+      if (view.name === "field") renderField(view.code);
+      else if (view.name === "book" && staffOn) renderBook();
+      else renderOverview();
+    }
+
+    staffToggle.addEventListener("change", () => {
+      if (!staffToggle.checked) {
+        localStorage.setItem("chevra-staff-view", "0");
+        staffOn = false;
+        staffBanner.hidden = true;
+        if (view.name === "book") renderOverview();
+        else renderCurrent();
+        renderResults();
+        return;
+      }
+      localStorage.setItem("chevra-staff-view", "1");
+      const ready = staff ? Promise.resolve() : loadStaff();
+      ready.then(() => {
+        staffOn = true;
+        showStaffBanner();
+        renderCurrent();
+        renderResults();
+      }).catch(() => {
+        staffToggle.checked = false;
+        localStorage.setItem("chevra-staff-view", "0");
+        staffOn = false;
+        staffBanner.hidden = false;
+        staffBanner.textContent = "The staff notes did not load.";
+      });
+    });
+
+    const wantStaff = localStorage.getItem("chevra-staff-view") === "1";
+    staffToggle.checked = wantStaff;
 
     fetch("cemetery.json")
       .then((response) => {
@@ -716,11 +970,29 @@
       .then((payload) => {
         data = payload;
         byId = Object.fromEntries(data.people.map((person) => [person.id, person]));
+        if (!wantStaff) return null;
+        return loadStaff();
+      })
+      .then(() => {
+        if (wantStaff && staff) {
+          staffOn = true;
+          showStaffBanner();
+        }
         renderOverview();
         searchEl.addEventListener("input", renderResults);
       })
       .catch(() => {
-        mainEl.textContent = "The map data did not load. From the project folder, run python -m http.server and open web/index.html.";
+        if (!data) {
+          mainEl.textContent = "The map data did not load. From the project folder, run python -m http.server and open web/index.html.";
+          return;
+        }
+        staffToggle.checked = false;
+        localStorage.setItem("chevra-staff-view", "0");
+        staffOn = false;
+        staffBanner.hidden = false;
+        staffBanner.textContent = "The staff notes did not load.";
+        renderOverview();
+        searchEl.addEventListener("input", renderResults);
       });
   </script>
 </body>

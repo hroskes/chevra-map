@@ -6,22 +6,23 @@ Agent guide for this repository. Read this before changing data, the map, or the
 
 The first schematic is built. `data/`, `web/`, and the PDF script are in the repo. The assumptions behind them are at the top of `open-questions.md`. None of those assumptions is confirmed on the ground. When one of them is wrong, change it in that file, change the matching rule in `scripts/build_dataset.py`, and rebuild. Do not silently treat the schematic as surveyed.
 
-`scripts/build_dataset.py` reads the two source PDFs and writes `data/burials.csv`, `data/plots.csv`, `data/qa-issues.csv`, and `web/cemetery.json`. `scripts/build_pdf.py` reads the CSVs and writes `print/chevra-ahavas-chesed.pdf`. That PDF is gitignored. The CSVs and `web/cemetery.json` are committed. Do not hand-edit the generated files.
+`scripts/build_dataset.py` reads the two source PDFs and writes `data/burials.csv`, `data/plots.csv`, `data/qa-issues.csv`, and `web/cemetery.json`. `scripts/compare_plot_book.py` reads `data/plot-book.csv` and `data/burials.csv` and writes `data/plot-book-review.csv` and `web/staff.json`. `scripts/build_pdf.py` reads the CSVs and writes `print/chevra-ahavas-chesed.pdf`. That PDF is gitignored. The generated CSVs, `web/cemetery.json`, and `web/staff.json` are committed. Do not hand-edit them. `data/plot-book.csv` is a transcription, not an output.
 
 Rebuild from the repository root:
 
 ```
 python scripts/build_dataset.py
+python scripts/compare_plot_book.py
 python scripts/build_pdf.py
 ```
 
-The dataset script needs `pdfplumber`. The PDF script needs `reportlab`, plus Arial on Windows or Liberation Sans on Linux. There is no requirements file.
+The dataset script needs `pdfplumber`. The compare script needs only the CSVs. The PDF script needs `reportlab`, plus Arial on Windows or Liberation Sans on Linux. There is no requirements file.
 
-`.github/workflows/build.yml` runs those two scripts on every push and pull request. The job fails when a rebuild changes the committed CSVs or `web/cemetery.json`. It uploads `data/burials.csv`, `data/plots.csv`, `data/qa-issues.csv`, `web/cemetery.json`, and `print/chevra-ahavas-chesed.pdf` as artifacts, kept for 90 days. The repository is public, and that workflow publishes `web/` to GitHub Pages at `https://hroskes.github.io/chevra-map/`. On the free plan, Pages runs from a public repository.
+`.github/workflows/build.yml` runs those scripts on every push and pull request. The job fails when a rebuild changes the committed burial files, `web/cemetery.json`, `data/plot-book-review.csv`, or `web/staff.json`. It uploads those data files and `print/chevra-ahavas-chesed.pdf` as artifacts, kept for 90 days. The repository is public, and that workflow publishes `web/` to GitHub Pages at `https://hroskes.github.io/chevra-map/`. On the free plan, Pages runs from a public repository.
 
 The summary row in `data/qa-issues.csv` is the count to trust after a rebuild. The current file says: 1,547 Chevra rows from the master list, against the printed total of 1,545 as of 12/22/2022; 130 Rosedale rows; 74 rows from the 2020–2026 list that did not match a master row; 64 rows matched to both lists; 1,598 drawn on the working grid; 1,397 dates with an assumed century; 1,859 plot squares. The burial file has 1,751 rows: 1,614 Chevra, 130 Rosedale, 5 elsewhere, and 2 with no location. Sixteen Chevra rows are off the working grid. Twenty-four Chevra rows have a letter suffix; those people are listed under "Not on a square" rather than inside the numbered square. The plot file has 1,573 occupied squares and 286 empty squares, across 42 fields. The QA file has 59 rows, all `review`: 24 shared lots, 16 off-grid, 6 location conflicts, 6 spelling matches, 5 buried elsewhere, 1 near-name match (Harry / Harvey Honick), and the summary. No source line failed to parse.
 
-The interactive map is `web/index.html`. It loads `web/cemetery.json`. From the repository root, run `python -m http.server` and open `web/index.html`. The main page draws every lot in the same arrangement as the printable overview: entrance at the top, A–J beside Shaari Zion, K–S continuing down, AA–KK and AAA–LLL to the right, and the plot listing board between HH and II, beside S. KK is drawn after JJ, and LLL after KKK. A dashed label marks that place as still assumed. A field name opens that field. Search by name, or click a lot, for the name, date, and field/row/lot. Occupied and empty lots look different. Nothing is marked reserved, because no named list has identified a held lot. KK and LLL are in the field list, with a dashed border, after JJ and after KKK. A narrow screen puts the map above the field list, and the map scrolls sideways. The satellite photo is not on the page. It shows field bands, not graves.
+The interactive map is `web/index.html`. It loads `web/cemetery.json`. From the repository root, run `python -m http.server` and open `web/index.html`. A Staff view switch in the header is remembered in the browser. It is a display switch, not a lock. Staff notes load from `web/staff.json` only after the switch is on, and they stay out of the public map. The repository is public, so that file is public until sign-in exists. The main page draws every lot in the same arrangement as the printable overview: entrance at the top, A–J beside Shaari Zion, K–S continuing down, AA–KK and AAA–LLL to the right, and the plot listing board between HH and II, beside S. KK is drawn after JJ, and LLL after KKK. A dashed label marks that place as still assumed. A field name opens that field. Search by name, or click a lot, for the name, date, and field/row/lot. Occupied and empty lots look different. Nothing is marked reserved, because no named list has identified a held lot. KK and LLL are in the field list, with a dashed border, after JJ and after KKK. A narrow screen puts the map above the field list, and the map scrolls sideways. The satellite photo is not on the page. It shows field bands, not graves.
 
 The printable map is a landscape letter PDF: a cover, an overview with the entrance at the top, a list of Chevra records that are not on a square, one or more fields per page, and an alphabetical index. The overview follows `cemetery map.png`, with the plot listing board one field tall between HH and II, beside S. KK is drawn after JJ, and LLL after KKK, each with a dashed edge. Each still has its own field page, marked as an assumed place. The index has Chevra burials, then a separate list for Rosedale, elsewhere, and unknown locations. Empty lots stay on the field pages. Each field page names the fields toward the entrance, toward the far end, and to either side.
 
@@ -38,6 +39,18 @@ These three files are the original sources. Leave their bytes unchanged. A later
 | `cemetery map.png` | Satellite photo of Chevra Ahavas Chesed Cemetery on Liberty Road, with colored field bands. |
 | `master list of departed poorly formatted.pdf` | Alphabetical burials, about the 1950s through 2022. Printed total: "1,545 as of 12/22/2022". |
 | `list of departed since 2020 (11-10-26).pdf` | Chronological burials from Paula Junker on 3/26/20 through Morris Lasson on 7/17/2026. |
+
+Three scans in `Stanley book scans/` are a fourth source, Stanley's handwritten plot book. Leave those bytes unchanged too.
+
+| File | Role |
+| --- | --- |
+| `Stanley book scans/Scan_20261207_210842.jpg` | Field A |
+| `Stanley book scans/Scan_20261207_210905.jpg` | Field B |
+| `Stanley book scans/Scan_20261207_211203.jpg` | Field R |
+
+`data/plot-book.csv` is the transcription, one row per box or margin note. A reading is `clear` only when the letters are unambiguous. Anything doubtful stays `uncertain`. The burial lists are not used to finish a hard word. A lot number is inferred only when that column's own numerals, or the numerals in the paired column, make the direction clear. Those rows are tagged `inferred`.
+
+`scripts/compare_plot_book.py` joins the transcription to the burial list. A near spelling stays visible. No review row overwrites a burial or changes a plot status. An R, a circle, an X, a hatch, or a strikeout is a mark. It is not a reservation. A square is reserved only when a note says so in words and the reading is `clear`. These three pages do not. The public map and the printable PDF stay on the lists. Staff view shows the book line, a clear instruction when there is one, and the conflict. Question 7 in `open-questions.md` stays open.
 
 ### How the lists are written
 
@@ -151,13 +164,18 @@ cemetery map.png
 list of departed since 2020 (11-10-26).pdf
 master list of departed poorly formatted.pdf
 scripts/build_dataset.py       # PDFs -> CSVs and web/cemetery.json
+scripts/compare_plot_book.py   # plot book + burials -> review CSV and web/staff.json
 scripts/build_pdf.py            # CSVs -> print/chevra-ahavas-chesed.pdf
 data/burials.csv                # one row per person
 data/plots.csv                  # one row per lot on the working grid
 data/qa-issues.csv              # summary, conflicts, shared lots, off-grid rows
+data/plot-book.csv              # transcription of the plot-book scans; a source
+data/plot-book-review.csv       # generated comparison; do not hand-edit
 web/index.html                  # interactive map; open it from a local web server
 web/cemetery.json               # generated by scripts/build_dataset.py
+web/staff.json                  # generated plot-book notes for the staff switch
 print/chevra-ahavas-chesed.pdf  # generated; not committed
+Stanley book scans/             # handwritten plot-book pages; leave the bytes unchanged
 ```
 
 ## Canonical CSV
@@ -237,6 +255,6 @@ The running list is `open-questions.md`. Add a new item there when the lists do 
 - Preserve every source string in a `*_raw` column.
 - Keep a person when the date or the location is incomplete.
 - Do not scrape Find a Grave.
-- Do not edit the three source files.
-- Mark a lot reserved only from a named source.
+- Do not edit the three source files or the plot-book scans.
+- Mark a lot reserved only from a named source. An unexplained mark in the plot book is not a reservation.
 - Use the satellite photo for field bands. It does not locate a grave inside a field.
