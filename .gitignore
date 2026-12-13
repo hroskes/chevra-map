@@ -1,2 +1,3 @@
+*.pyc
 # Rebuilt by scripts/build_pdf.py. The two source PDFs at the repository root stay tracked.
 print/chevra-ahavas-chesed.pdf
