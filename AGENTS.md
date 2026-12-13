@@ -40,7 +40,7 @@ These three files are the original sources. Leave their bytes unchanged. A later
 | `master list of departed poorly formatted.pdf` | Alphabetical burials, about the 1950s through 2022. Printed total: "1,545 as of 12/22/2022". |
 | `list of departed since 2020 (11-10-26).pdf` | Chronological burials from Paula Junker on 3/26/20 through Morris Lasson on 7/17/2026. |
 
-Three scans in `Stanley book scans/` are a fourth source, Stanley's handwritten plot book. Leave those bytes unchanged too.
+Three scans in `Stanley book scans/` are a fourth source, the handwritten plot book of Stanley Hellman, the outgoing Chevra president. He is not Stan Junker. Leave those bytes unchanged too.
 
 | File | Role |
 | --- | --- |
@@ -50,7 +50,7 @@ Three scans in `Stanley book scans/` are a fourth source, Stanley's handwritten 
 
 `data/plot-book.csv` is the transcription, one row per box or margin note. A reading is `clear` only when the letters are unambiguous. Anything doubtful stays `uncertain`. The burial lists are not used to finish a hard word. A lot number is inferred only when that column's own numerals, or the numerals in the paired column, make the direction clear. Those rows are tagged `inferred`.
 
-`scripts/compare_plot_book.py` joins the transcription to the burial list. A near spelling stays visible. No review row overwrites a burial or changes a plot status. An R, a circle, an X, a hatch, or a strikeout is a mark. It is not a reservation. These three pages do not say a lot is reserved. `data/reservations.csv` is a separate named hold, one row per lot. The dataset script marks that empty square `reserved` and leaves the holder's name out of the plot file and the public map. Staff view shows the book line, the holder's name, a clear instruction when there is one, and the conflict. Question 7 in `open-questions.md` stays open for every other empty lot.
+`scripts/compare_plot_book.py` joins the transcription to the burial list. A near spelling stays visible. No review row overwrites a burial or changes a plot status. An R, a circle, an X, a hatch, or a strikeout is a mark. A circled R may mean the lot was reserved. That reading is question 14 in `open-questions.md`, and it is not applied until Stanley Hellman confirms it. These three pages do not write the word reserved. `data/reservations.csv` is a separate named hold, one row per lot. The dataset script marks that empty square `reserved` and leaves the holder's name out of the plot file and the public map. Staff view shows the book line, the holder's name, a clear instruction when there is one, and the conflict. Question 7 stays open for every empty lot that question 14 does not list.
 
 ### How the lists are written
 
@@ -97,14 +97,14 @@ Color bands on the source image, and the same colors on both maps:
 
 KK and LLL were added after the source photo. Both maps draw KK after JJ and LLL after KKK, toward the far end. A dashed edge marks that place as assumed. That placement is assumption 4 in `open-questions.md`, and question 6 is still open. Do not move either field unless that assumption is answered.
 
-### Lots per row (Stanley)
+### Lots per row (Stanley Hellman)
 
 - Single-letter fields: 18 lots per row
 - Double-letter and triple-letter fields: 14 lots per row
 
-The lists show three rows (1, 2, and 3) in every field that has enough burials to tell. Stanley did not state the row count. The working grid is three rows. Ask before adding a fourth.
+The lists show three rows (1, 2, and 3) in every field that has enough burials to tell. Stanley Hellman did not state the row count. The working grid is three rows. Ask before adding a fourth.
 
-Stanley's cap fits the double-letter fields, the triple-letter fields, and single-letter fields P, Q, R, and S (max lot 18, numbering restarts each row). One recorded exception: HH row 2 lot 19, which is off the grid.
+Stanley Hellman's cap fits the double-letter fields, the triple-letter fields, and single-letter fields P, Q, R, and S (max lot 18, numbering restarts each row). One recorded exception: HH row 2 lot 19, which is off the grid.
 
 Fields A through I restart each row at 1. The highest lot number is the row length, and it is shorter than 18. Several rows are filled from 1 through that number, so the unused tail is not a hidden run of lots out to 18. The schematic uses these lengths. Do not widen A–I to 18 unless a visit says the empty tail is real.
 
@@ -142,7 +142,7 @@ Represent every lot in the confirmed grid:
 - `empty` when no burial is recorded
 - `reserved` only when a named source identifies that lot as held
 
-`data/reservations.csv` is that named source. One row is recorded: field R, row 3, lot 9, held for Stan Junker, who is living, next to his wife Paula Junker at lot 10. The plot book writes his name on the neighboring empty box, and that box lines up with row 1 lot 9. The public map marks the square reserved and does not print his name. If a reservation names a square that already has a burial, the square stays occupied and a review row is written. Adjacent same-surname burials are common. That pattern can suggest a reserved neighbor. The current QA file does not list those suggestions. If they are added, they are review notes. Mark a lot `reserved` only from a named source, not from the name pattern or from a mark in the plot book.
+`data/reservations.csv` is that named source. One row is recorded: field R, row 3, lot 9, held for Stan Junker, who is living, next to his wife Paula Junker at lot 10. The plot book writes his name on the neighboring empty box, and that box lines up with row 1 lot 9. The public map marks the square reserved and does not print his name. If a reservation names a square that already has a burial, the square stays occupied and a review row is written. Adjacent same-surname burials are common. That pattern can suggest a reserved neighbor. The current QA file does not list those suggestions. If they are added, they are review notes. Mark a lot `reserved` only from a named source, not from the name pattern or from a mark in the plot book. A circled R may mean reserved. The lots are listed in question 14 of `open-questions.md`, and they stay unmarked until Stanley Hellman confirms that reading.
 
 ## Find a Grave
 
@@ -257,5 +257,5 @@ The running list is `open-questions.md`. Add a new item there when the lists do 
 - Keep a person when the date or the location is incomplete.
 - Do not scrape Find a Grave.
 - Do not edit the three source files or the plot-book scans.
-- Mark a lot reserved only from a named source. An unexplained mark in the plot book is not a reservation.
+- Mark a lot reserved only from a named source. A circled R is a proposed reservation mark in question 14 of `open-questions.md`. Do not mark those lots reserved until that question is answered. Any other unexplained mark in the plot book is not a reservation.
 - Use the satellite photo for field bands. It does not locate a grave inside a field.

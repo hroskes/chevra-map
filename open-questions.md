@@ -1,10 +1,10 @@
 # Open questions
 
-Running list of things the burial lists do not settle. Most of these need someone at the cemetery, reading stones and counting graves. A few can be answered by Stanley from the cemetery's own records.
+Running list of things the burial lists do not settle. Most of these need someone at the cemetery, reading stones and counting graves. A few can be answered by Stanley Hellman, the outgoing Chevra president, from the cemetery's own records. He wrote the plot-book pages. He is not Stan Junker.
 
 Add new items at the bottom. When an item is answered, write the answer underneath it and set the status to answered. Leave the question in place.
 
-Working assumptions stay assumptions until a visit or Stanley confirms them.
+Working assumptions stay assumptions until a visit or Stanley Hellman confirms them.
 
 ## Assumptions for the first CSV and maps
 
@@ -34,7 +34,7 @@ These are in force for `data/`, `web/`, and `print/`. None of them is confirmed 
    | AA–JJ and KK | 14 | restarts |
    | AAA–KKK and LLL | 14 | restarts |
 
-   Stanley's 18 and 14 are what P–S and the double- and triple-letter fields follow. A–O follow the lengths the master list actually uses. Questions 2 and 4.
+   Stanley Hellman's 18 and 14 are what P–S and the double- and triple-letter fields follow. A–O follow the lengths the master list actually uses. Questions 2 and 4.
 
 6. **A burial is drawn only when its lot sits in that row's block.** In J–O the printed row is kept, and it is drawn when the lot number falls in that row's range above. Esther Birnbaum (`J 2 3`) and Hans Morgenroth (`J 3 24A`) fall outside those blocks. They stay in the CSV and appear as "not on the working grid," not as extra squares. The same treatment is used for Max Bodenheimer at HH row 2 lot 19, and for anyone else whose lot is outside the width. Questions 3 and 10.
 
@@ -114,7 +114,7 @@ These fields restart at 1 every row. The highest lot number in the master list, 
 | H | 16 |
 | I | 15 |
 
-Stanley said every single-letter field has 18 lots per row. P, Q, R, and S do match 18 and do restart. A through I never go past the lengths above, and several rows are filled from 1 through that last number. D at 13 and I at 15 are the odd ones to count twice.
+Stanley Hellman said every single-letter field has 18 lots per row. P, Q, R, and S do match 18 and do restart. A through I never go past the lengths above, and several rows are filled from 1 through that last number. D at 13 and I at 15 are the odd ones to count twice.
 
 Also confirm there are three rows and no fourth.
 
@@ -132,20 +132,20 @@ The plot book is evidence, not an answer, and it does not say which end faces th
 ## 6. Where are fields KK and LLL?
 
 - Status: open. The maps draw KK directly after JJ, and LLL directly after KKK, both toward the far end. That place is still unconfirmed. See assumption 4.
-- How to answer: visit, or Stanley if he has a current field diagram.
+- How to answer: visit, or Stanley Hellman if he has a current field diagram.
 
 Neither field is labeled on `cemetery map.png`. LLL was added after that image. KK appears only in the 2025–2026 burials (the master list stops at JJ and KKK). The later list uses both, so the graves exist. We need the walk order: KK relative to JJ, LLL relative to KKK, and whether each row has 14 lots.
 
 ## 7. Which empty lots are reserved?
 
 - Status: open
-- How to answer: Stanley, or the cemetery's plot book. A visit can see an empty space. It cannot tell a reserved lot from an unused one unless the marker says so.
+- How to answer: Stanley Hellman, or the cemetery's plot book. A visit can see an empty space. It cannot tell a reserved lot from an unused one unless the marker says so.
 
 Some empties are held for a surviving spouse. The burial lists never mark those. Until there is a named list, an empty square only means no burial is recorded. It may still be reserved.
 
-Three plot-book pages are now transcribed, and this question stays open for every other empty lot. Those pages have letters that look like R, circles, X marks, a green hatch on field A, and strikeouts. The same kinds of marks sit on graves that already have a burial. No note on these pages says a lot is reserved, and no note says to give a lot to an indigent person if someone is moved. A name written on an empty lot is kept for review. It is not marked reserved from the ink alone. See question 13.
+Three plot-book pages are now transcribed, and this question stays open for every empty lot outside question 14. Those pages have letters that look like R, circles, X marks, a green hatch on field A, and strikeouts. The same kinds of marks sit on graves that already have a burial. No note on these pages writes the word reserved, and no note says to give a lot to an indigent person if someone is moved. A circled R is the proposed reservation mark in question 14. It is not applied until Stanley Hellman confirms it. A name written on an empty lot is kept for review. It is not marked reserved from the ink alone. The other marks are question 13.
 
-One lot is marked reserved from a named confirmation. Stan Junker is living. He reserved the lot next to his wife, Paula Junker, field R, row 3, lot 10. The plot book writes his name on the neighboring empty box. That box lines up with row 1's lot 9, so field R, row 3, lot 9 is the reserved square. The lot number is inferred from that alignment. The public map and the printable index mark the square reserved and do not print his name. Staff view does. The circled letter on that box is still unexplained ink. It is not why the lot is reserved. The first name in the transcription stays uncertain. The confirmation is `data/reservations.csv`, not a change to the plot-book reading.
+One lot is marked reserved from a named confirmation. Stan Junker is living. He reserved the lot next to his wife, Paula Junker, field R, row 3, lot 10. The plot book writes his name on the neighboring empty box. That box lines up with row 1's lot 9, so field R, row 3, lot 9 is the reserved square. The lot number is inferred from that alignment. The public map and the printable index mark the square reserved and do not print his name. Staff view does. The first name in the transcription stays uncertain. The confirmation is `data/reservations.csv`, not a change to the plot-book reading. The circled letter on his box is the same mark as question 14. That question is why the other boxes stay unmarked.
 
 ## 8. What is a letter-suffix lot on the ground?
 
@@ -200,16 +200,18 @@ The first map uses the 2020–2026 list when both lines name a grave. These four
 
 Same grave and same date are drawn once when the spelling differs: Susie Schwarz / Schwartz at R row 3 lot 15, Susan and Naomi Propper / Proper, Susan Kaufman / Kaufmann at CCC row 2 lot 6, Egon Guttman / Guttmann at GG row 3 lot 7, and Dora Weiss (Blum) at BB row 1 lot 4. Harry Honick in the later list has no lot number; the master list's Harvey Honick, III row 2 lot 14, same date, is used for the square. Question the stone if Harry and Harvey might be different people.
 
-## 13. What do the marks in Stanley's plot book mean?
+## 13. What do the marks in Stanley Hellman's plot book mean?
 
 - Status: open
-- How to answer: Stanley. A visit can confirm a name. It cannot decode a letter, a circle, or an X unless the book or Stanley says what it means.
+- How to answer: Stanley Hellman. A visit can confirm a name. It cannot decode a letter, a circle, or an X unless the book or he says what it means.
+
+Stanley Hellman, the outgoing Chevra president, wrote these pages. Stan Junker is a different person. He is living, and his name is on field R, row 3, lot 9.
 
 Three pages are transcribed in `data/plot-book.csv`. Field A is `Stanley book scans/Scan_20261207_210842.jpg`, field B is `Scan_20261207_210905.jpg`, and field R is `Scan_20261207_211203.jpg`. A reading that is not secure is marked uncertain. The comparison is `data/plot-book-review.csv`. Nothing on these pages changes a square on the map.
 
-Marks that are still unexplained: a letter that looks like R, a circled letter, an X, a green hatch across two boxes on field A, strikeouts, and filled circles. They are described as ink. They are not reservations. Question 7 stays open.
+A circled R has a proposed meaning, listed lot by lot in question 14. It is not applied yet. The other marks are still unexplained: an X, a green hatch across two boxes on field A, strikeouts, a filled circle, and a circle drawn over part of a date. Question 7 stays open for every empty lot that is not in question 14's list.
 
-One confirmation is recorded outside these pages. Stan Junker, who is living, reserved the lot next to Paula Junker. That fact is `data/reservations.csv`, and it marks field R, row 3, lot 9 reserved. The circled letter on his box is not the confirmation, and the same mark on other boxes stays unexplained. The handwriting of his first name stays uncertain in the transcription.
+One confirmation is recorded outside these pages. Stan Junker reserved the lot next to Paula Junker. That fact is `data/reservations.csv`, and it marks field R, row 3, lot 9 reserved. The circled letter on his box is part of question 14. The handwriting of his first name stays uncertain in the transcription.
 
 The book writes names on some lots the lists leave empty. The clear ones are Ester Fox (field A, row 2, inferred lot 1), Suzanne Sachs (field R, row 2, inferred lot 2), Susan Balaban (field R, row 2, inferred lot 18), Tonia London (field R, row 3, inferred lot 4), Arlene Fleischmann (field R, row 3, inferred lot 12), and Hannah Baer (field R, row 3, inferred lot 16). Other names on field A, and the overwritten boxes on field R row 1 lots 12 through 18, were not read securely.
 
@@ -218,3 +220,46 @@ The book writes Jane Maytin on field R, row 2, in line with lot 7. The lists hav
 Garry Edwin Pretsfelder is written above the field B grid, with no row or lot. The date looks like Oct 5, 57. The lists have 10/5/54. The year digit should be checked by a person. It was not changed to match the lists. A separate margin note above that grid has a first name that looks like Helene, a date Nov 26, 55, and a surname that was not read. It is not matched to Sherry Helene Freedman.
 
 Words above the Row 3 label on the field R page were not read. They are not transcribed as a cemetery name. The field B page writes Albert Kramer where the lists have Alfred Kramer, and the field R page writes Meyer Schwartz where the lists have Meyer Schwarz. Both stay as differences.
+
+## 14. Does a circled R mean the lot was reserved?
+
+- Status: open
+- How to answer: Stanley Hellman. Ask him what the circled R means, then walk the empty lots below.
+
+The proposed reading is that a circled R means the lot was reserved. Where the lists now record a burial, the person was later buried in a lot that had been reserved. The word "reserved" is not written on these pages, and it is not in the two burial-list PDFs. The map does not use this reading yet. Field R, row 3, lot 9 is reserved because Stan Junker reserved it, not because of the mark. Every other lot below stays as the lists have it until this question is answered.
+
+Empty in the lists. If the reading holds, these are still reserved:
+
+- Ester Fox, field A, row 2, inferred lot 1. The circled letter looks like R, and the letter itself was not secure.
+- Suzanne Sachs, field R, row 2, inferred lot 2. The circled letter looks like R.
+- Susan Balaban, field R, row 2, inferred lot 18. The circled letter looks like R.
+- Tonia London, field R, row 3, inferred lot 4. A letter R is written in the box. It was not recorded as circled.
+- Arlene Fleischmann, field R, row 3, inferred lot 12. The circled letter looks like R.
+- Hannah Baer, field R, row 3, inferred lot 16. The circled letter looks like R or A, and the letter was not secure.
+- Stanley Junker, field R, row 3, inferred lot 9. The circled letter looks like R. He is living, and this lot is already marked reserved from his own confirmation. The first name in the transcription stays uncertain.
+- Cohen, field A, row 1, inferred lot 11. The surname is clear, the first name was not read, and there is no date. A letter R is written to the right. It was not recorded as circled.
+- Cohen, field A, row 1, lot 2. The surname is clear, the first name was not read, and there is no date. A letter to the right looks like R and was not secure.
+
+Occupied in the lists. If the reading holds, these were reserved and then used:
+
+- Henry P. Cohn, field A, row 3, inferred lot 3. The book has no date. The lists have Henry Cohn, 6/26/01. The circled letter looks like R, and the letter was not secure.
+- Alfred Kleeman, field R, row 2, inferred lot 5. The book date is 6/28/18, and the lists agree. The circled letter looks like R.
+- Meyer Schwartz, field R, row 3, inferred lot 14. The book date is 8/22/23. The lists have Meyer Schwarz on that date. The circled letter looks like R.
+- Sylvia Kinzer, field R, row 3, inferred lot 7. The name was not fully secure, the book has no date, and a line crosses the name. The lists have Sylvia Kinzer, 5/19/2023. The circled letter looks like R.
+- Ruth Cohen, field A, row 1, inferred lot 13. The first name looks like Ruth and was not secure. The book date is 8/28/10, and the lists have Ruth Cohen there. A letter to the right looks like R. It was not recorded as circled.
+
+The name was not read, and the box still has a circled letter:
+
+- Field R, row 1, lot 13. Empty in the lists. Several names are written over each other and struck through. The circled letter looks like R.
+- Field R, row 1, lot 16. Empty in the lists. The box is scribbled. The circled letter looks like R.
+- Field R, row 1, lot 15. The lists have Steven Albersheim, 6/8/17. The circled letter was not read.
+- Field R, row 1, inferred lot 17. The lists have Edith Lowenstein, 12/31/2023. The box is scribbled. The circled letter was not read as R.
+
+Related ink, not yet read as that same R. Ask whether it is the same mark:
+
+- Philip Deitchman, field R, row 2, inferred lot 4. Empty in the lists. The first name is clear, and the surname was not secure. A letter at the end of the name was not read. Heidi Deitchman is the burial at field R, row 2, lot 3.
+- Ilse Kahn, field A, row 2, inferred lot 14. The book date is 3/17/17, and the lists have her there. A circled mark inside the box was not read.
+- An empty field A box crossed with an X, with no lot numeral. It lines up with the upper green-hatch box. The circled letter inside was not read.
+- A field A box labeled 5A, crossed with an X, with no name. The circled letter inside was not read. Numbered lot 5 is a different square.
+
+A filled circle by Robert Wolfson, field R, row 2, inferred lot 14, and a circle over part of Walter Straus's date at field R, row 1, lot 6, stay in question 13. They were not read as a circled R.
