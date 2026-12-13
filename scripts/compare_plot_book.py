@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BOOK_CSV = ROOT / "data" / "plot-book.csv"
 BURIAL_CSV = ROOT / "data" / "burials.csv"
+RESERVATIONS = ROOT / "data" / "reservations.csv"
 REVIEW_CSV = ROOT / "data" / "plot-book-review.csv"
 STAFF_JSON = ROOT / "web" / "staff.json"
 
@@ -269,6 +270,26 @@ def mark_sentence(entry: dict) -> str:
     return f" Mark on the page: {entry['mark']}. Meaning not confirmed."
 
 
+def load_reservations() -> list[dict]:
+    if not RESERVATIONS.exists():
+        return []
+    return read_csv(RESERVATIONS)
+
+
+def reservation_for(entry: dict, reservations: list[dict]) -> dict | None:
+    if entry.get("entry_kind") != "box" or not entry.get("lot_number"):
+        return None
+    for reservation in reservations:
+        if (
+            reservation["field"] == entry["field"]
+            and reservation["row"] == entry["row"]
+            and reservation["lot_number"] == entry["lot_number"]
+            and (reservation.get("lot_suffix") or "") == (entry.get("lot_suffix") or "")
+        ):
+            return reservation
+    return None
+
+
 def is_reserved(entry: dict) -> bool:
     if entry["reading"] != "clear":
         return False
@@ -349,7 +370,17 @@ def uncertain_detail(entry: dict, burial: dict | None, matches: list[dict]) -> s
     return lead
 
 
-def reviews_for(entry: dict, occupants: list[dict], by_name: dict) -> list[dict]:
+def reviews_for(entry: dict, occupants: list[dict], by_name: dict, reservations: list[dict]) -> list[dict]:
+    reservation = reservation_for(entry, reservations)
+    if reservation:
+        detail = (
+            f"{reservation['held_for']} is living and reserved this lot. {reservation['note']} "
+            f"The plot book writes {entry['name_as_written'] or 'a name'} at {book_where(entry)}. "
+            f"{entry['reading_note']} The lists have no burial on this lot. "
+            "The public map marks the square reserved and does not print the name."
+        )
+        return [blank_review(entry, "reserved", False, detail)]
+
     if entry["entry_kind"] == "page_note":
         follow = entry["reading"] != "clear"
         return [blank_review(entry, "page_note", follow, entry["reading_note"])]
@@ -536,7 +567,7 @@ def list_gaps(burials: list[dict], linked: set[str]) -> list[dict]:
     return gaps
 
 
-def build(entries: list[dict], burials: list[dict]) -> list[dict]:
+def build(entries: list[dict], burials: list[dict], reservations: list[dict]) -> list[dict]:
     by_square = defaultdict(list)
     by_name = defaultdict(list)
     for burial in burials:
@@ -554,7 +585,7 @@ def build(entries: list[dict], burials: list[dict]) -> list[dict]:
     for entry in entries:
         key = (entry["field"], entry["row"], entry["lot_number"], entry["lot_suffix"])
         occupants = by_square.get(key, []) if entry["lot_number"] else []
-        reviews.extend(reviews_for(entry, occupants, by_name))
+        reviews.extend(reviews_for(entry, occupants, by_name, reservations))
 
     linked = {review["burial_id"] for review in reviews if review["burial_id"]}
     reviews.extend(list_gaps(burials, linked))
@@ -563,7 +594,7 @@ def build(entries: list[dict], burials: list[dict]) -> list[dict]:
     return reviews
 
 
-def staff_payload(entries: list[dict], reviews: list[dict]) -> dict:
+def staff_payload(entries: list[dict], reviews: list[dict], reservations: list[dict]) -> dict:
     by_book = defaultdict(list)
     for review in reviews:
         if review["book_id"]:
@@ -571,7 +602,8 @@ def staff_payload(entries: list[dict], reviews: list[dict]) -> dict:
     staff_entries = []
     reserved = 0
     for entry in entries:
-        held = is_reserved(entry)
+        reservation = reservation_for(entry, reservations)
+        held = reservation is not None or is_reserved(entry)
         reserved += int(held)
         staff_entries.append(
             {
@@ -591,6 +623,8 @@ def staff_payload(entries: list[dict], reviews: list[dict]) -> dict:
                 "reading": entry["reading"],
                 "note": entry["reading_note"],
                 "reserved": held,
+                "heldFor": reservation["held_for"] if reservation else "",
+                "reservationNote": reservation["note"] if reservation else "",
                 "reviewIds": by_book.get(entry["book_id"], []),
             }
         )
@@ -598,8 +632,8 @@ def staff_payload(entries: list[dict], reviews: list[dict]) -> dict:
     return {
         "notice": (
             "Plot-book notes for fields A, B, and R. A mark is ink on the page. "
-            "It is not a reservation unless the note says so in words. "
-            "These notes do not change the public map."
+            "It is not a reservation. A named hold is marked on the public map "
+            "without the person's name. The name is in these notes."
         ),
         "reservedCount": reserved,
         "entries": staff_entries,
@@ -640,17 +674,27 @@ def check(entries: list[dict], reviews: list[dict], payload: dict) -> None:
     ]
     if not helene:
         raise SystemExit("Expected the unread Helene margin note to stay unmatched")
-    if payload["reservedCount"] != 0:
-        raise SystemExit(f"Expected no reservations, found {payload['reservedCount']}")
+    if payload["reservedCount"] != 1:
+        raise SystemExit(f"Expected one named reservation, found {payload['reservedCount']}")
     if any(is_reserved(entry) for entry in entries):
-        raise SystemExit("A clear reservation slipped through")
+        raise SystemExit("A plot-book mark was treated as a reservation")
+    held = [entry for entry in payload["entries"] if entry["reserved"]]
+    if (
+        len(held) != 1
+        or held[0]["heldFor"] != "Stan Junker"
+        or held[0]["field"] != "R"
+        or held[0]["row"] != "3"
+        or held[0]["lot"] != "9"
+    ):
+        raise SystemExit(f"Expected Stan Junker on R row 3 lot 9, found {held}")
 
 
 def main() -> None:
     entries = read_csv(BOOK_CSV)
     burials = read_csv(BURIAL_CSV)
-    reviews = build(entries, burials)
-    payload = staff_payload(entries, reviews)
+    reservations = load_reservations()
+    reviews = build(entries, burials, reservations)
+    payload = staff_payload(entries, reviews, reservations)
     check(entries, reviews, payload)
     write_csv(REVIEW_CSV, REVIEW_FIELDS, reviews)
     STAFF_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

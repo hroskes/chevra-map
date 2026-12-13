@@ -305,6 +305,7 @@
       border: 1px solid var(--line);
     }
     .swatch.filled { background: var(--occupied); border-color: var(--occupied); }
+    .swatch.reserved { background: var(--empty); box-shadow: inset 0 0 0 2px var(--gold); }
     @media (max-width: 800px) {
       .layout { grid-template-columns: 1fr; }
       main { order: 1; }
@@ -316,7 +317,7 @@
   <header>
     <p class="eyebrow">Liberty Road</p>
     <h1>Chevra Ahavas Chesed</h1>
-    <p class="banner">First schematic, not a survey. The map follows the source photo: entrance at the top, row 1 toward the entrance, lot 1 on the left. An empty square has no name in the lists. It may still be reserved. KK is drawn after JJ, and LLL after KKK. That place is still an assumption.</p>
+    <p class="banner">First schematic, not a survey. The map follows the source photo: entrance at the top, row 1 toward the entrance, lot 1 on the left. An empty square has no name in the lists. A gold outline marks a reserved lot. The name of a living person is not shown here. KK is drawn after JJ, and LLL after KKK. That place is still an assumption.</p>
     <label class="staff-toggle">
       <input id="staff" type="checkbox">
       Staff view
@@ -461,10 +462,18 @@
         if (entry.marginNumber) {
           bits.push(`A second number on the page is ${entry.marginNumber}. It is not the lot.`);
         }
-        if (entry.mark) bits.push(`Mark: ${entry.mark}. Meaning not confirmed.`);
-        else if (listEmpty && entry.name) bits.push("Meaning not confirmed.");
+        if (entry.mark) {
+          bits.push(entry.reserved ? `Mark: ${entry.mark}.` : `Mark: ${entry.mark}. Meaning not confirmed.`);
+        } else if (listEmpty && entry.name && !entry.reserved) {
+          bits.push("Meaning not confirmed.");
+        }
         if (entry.struck) bits.push(`Struck through: ${entry.struck}.`);
-        if (entry.reserved) bits.push("The book states a reservation in words.");
+        if (entry.reserved) {
+          bits.push(entry.heldFor
+            ? `Reserved for ${entry.heldFor}, who is living.`
+            : "The book states a reservation in words.");
+          if (entry.reservationNote) bits.push(entry.reservationNote);
+        }
         entry.reviewIds.forEach((id) => {
           const review = reviewsById[id];
           if (review && review.follow_up === "yes") bits.push(review.detail);
@@ -516,7 +525,9 @@
       if (!names.length) {
         node = showDetail(
           `Field ${code}, row ${row}, lot ${plot.lot}`,
-          [paragraph("No burial in the lists. We do not know if this lot is reserved.")]
+          [paragraph(plot.status === "reserved"
+            ? "Reserved. No burial is recorded in the lists."
+            : "No burial in the lists. We do not know if this lot is reserved.")]
         );
       } else if (names.length === 1) {
         node = personDetail(names[0], false);
@@ -568,12 +579,14 @@
             const button = document.createElement("button");
             button.type = "button";
             const names = peopleIn(plot.ids);
-            button.className = `plot${plot.status === "occupied" ? " occupied" : ""}${names.length > 1 ? " shared" : ""}${bookReserved(code, row, plot.lot) ? " reserved" : ""}`;
+            button.className = `plot${plot.status === "occupied" ? " occupied" : ""}${names.length > 1 ? " shared" : ""}${plot.status === "reserved" || bookReserved(code, row, plot.lot) ? " reserved" : ""}`;
             button.id = `lot-${code}-${row}-${plot.lot}`;
             const who = names.map((person) => person.name).join(", ");
             button.title = who
               ? `${who} — field ${code}, row ${row}, lot ${plot.lot}`
-              : `No name — field ${code}, row ${row}, lot ${plot.lot}`;
+              : plot.status === "reserved"
+                ? `Reserved — field ${code}, row ${row}, lot ${plot.lot}`
+                : `No name — field ${code}, row ${row}, lot ${plot.lot}`;
             button.setAttribute("aria-label", button.title);
             if (names.some((person) => person.id === selectedId)) button.classList.add("selected");
             button.addEventListener("click", () => openPlot(code, row, plot, button));
@@ -607,6 +620,7 @@
       legend.innerHTML = [
         '<span><i class="swatch filled"></i>Burial in the lists</span>',
         '<span><i class="swatch"></i>No name in the lists</span>',
+        '<span><i class="swatch reserved"></i>Reserved</span>',
         '<span><i class="swatch" style="background:#1d5c86;border-color:#1d5c86"></i>A–J</span>',
         '<span><i class="swatch" style="background:#2c6a3c;border-color:#2c6a3c"></i>K–S</span>',
         '<span><i class="swatch" style="background:#c05612;border-color:#c05612"></i>AA–KK</span>',
@@ -737,7 +751,7 @@
       title.textContent = "Plot book follow-ups";
       mainEl.appendChild(title);
       mainEl.appendChild(paragraph(
-        "Uncertain readings, unexplained marks, and differences from the lists. A mark is not a reservation. Nothing here changes the public map.",
+        "Uncertain readings, unexplained marks, and differences from the lists. A mark is not a reservation. These items do not change who is drawn.",
         "hint"
       ));
       ["A", "B", "R"].forEach((code) => {
@@ -776,7 +790,7 @@
       }
       const legend = document.createElement("div");
       legend.className = "legend";
-      legend.innerHTML = '<span><i class="swatch filled"></i>Burial in the lists</span><span><i class="swatch"></i>No name in the lists</span>';
+      legend.innerHTML = '<span><i class="swatch filled"></i>Burial in the lists</span><span><i class="swatch"></i>No name in the lists</span><span><i class="swatch reserved"></i>Reserved</span>';
       mainEl.appendChild(legend);
 
       const rows = document.createElement("div");
@@ -794,18 +808,25 @@
         lots.forEach((plot) => {
           const button = document.createElement("button");
           button.type = "button";
-          button.className = `cell${plot.status === "occupied" ? " occupied" : ""}${bookReserved(code, row, plot.lot) ? " reserved" : ""}`;
+          button.className = `cell${plot.status === "occupied" ? " occupied" : ""}${plot.status === "reserved" || bookReserved(code, row, plot.lot) ? " reserved" : ""}`;
           const number = document.createElement("span");
           number.className = "lot-no";
           number.textContent = String(plot.lot);
           button.appendChild(number);
-          peopleIn(plot.ids).forEach((person) => {
+          const occupants = peopleIn(plot.ids);
+          occupants.forEach((person) => {
             const who = document.createElement("span");
             who.className = "who";
             who.textContent = person.last || person.name;
             button.appendChild(who);
             if (person.id === selectedId) button.classList.add("selected");
           });
+          if (!occupants.length && plot.status === "reserved") {
+            const held = document.createElement("span");
+            held.className = "who";
+            held.textContent = "Reserved";
+            button.appendChild(held);
+          }
           button.addEventListener("click", () => openPlot(code, row, plot, button));
           line.appendChild(button);
         });

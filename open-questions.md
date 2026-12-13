@@ -44,7 +44,7 @@ These are in force for `data/`, `web/`, and `print/`. None of them is confirmed 
 
 9. **A letter suffix is not drawn on the numbered square.** The lot stays as printed (`15A`), and that person is listed under “Not on a square” on the field page. Empty "A" lots are not invented. Two unsuffixed names on one lot share the cell. What the letter means on the ground is still open. Question 8 and question 9.
 
-10. **An empty square means the lists have no burial there.** Some of those lots may be reserved. The map does not mark a lot reserved until Stanley or the cemetery names it. Question 7.
+10. **An empty square means the lists have no burial there.** Some of those lots may be reserved. The map marks a lot reserved only from a named confirmation. One lot is reserved. Question 7.
 
 11. **Rosedale, King David, "buried elsewhere," and rows with no field are in the CSV and off the grave map.**
 
@@ -143,7 +143,9 @@ Neither field is labeled on `cemetery map.png`. LLL was added after that image. 
 
 Some empties are held for a surviving spouse. The burial lists never mark those. Until there is a named list, an empty square only means no burial is recorded. It may still be reserved.
 
-Three plot-book pages are now transcribed, and this question stays open. Those pages have letters that look like R, circles, X marks, a green hatch on field A, and strikeouts. The same kinds of marks sit on graves that already have a burial. No note on these pages says a lot is reserved, and no note says to give a lot to an indigent person if someone is moved. A name written on an empty lot is kept for review. It is not marked reserved. See question 13.
+Three plot-book pages are now transcribed, and this question stays open for every other empty lot. Those pages have letters that look like R, circles, X marks, a green hatch on field A, and strikeouts. The same kinds of marks sit on graves that already have a burial. No note on these pages says a lot is reserved, and no note says to give a lot to an indigent person if someone is moved. A name written on an empty lot is kept for review. It is not marked reserved from the ink alone. See question 13.
+
+One lot is marked reserved from a named confirmation. Stan Junker is living. He reserved the lot next to his wife, Paula Junker, field R, row 3, lot 10. The plot book writes his name on the neighboring empty box. That box lines up with row 1's lot 9, so field R, row 3, lot 9 is the reserved square. The lot number is inferred from that alignment. The public map and the printable index mark the square reserved and do not print his name. Staff view does. The circled letter on that box is still unexplained ink. It is not why the lot is reserved. The first name in the transcription stays uncertain. The confirmation is `data/reservations.csv`, not a change to the plot-book reading.
 
 ## 8. What is a letter-suffix lot on the ground?
 
@@ -206,6 +208,8 @@ Same grave and same date are drawn once when the spelling differs: Susie Schwarz
 Three pages are transcribed in `data/plot-book.csv`. Field A is `Stanley book scans/Scan_20261207_210842.jpg`, field B is `Scan_20261207_210905.jpg`, and field R is `Scan_20261207_211203.jpg`. A reading that is not secure is marked uncertain. The comparison is `data/plot-book-review.csv`. Nothing on these pages changes a square on the map.
 
 Marks that are still unexplained: a letter that looks like R, a circled letter, an X, a green hatch across two boxes on field A, strikeouts, and filled circles. They are described as ink. They are not reservations. Question 7 stays open.
+
+One confirmation is recorded outside these pages. Stan Junker, who is living, reserved the lot next to Paula Junker. That fact is `data/reservations.csv`, and it marks field R, row 3, lot 9 reserved. The circled letter on his box is not the confirmation, and the same mark on other boxes stays unexplained. The handwriting of his first name stays uncertain in the transcription.
 
 The book writes names on some lots the lists leave empty. The clear ones are Ester Fox (field A, row 2, inferred lot 1), Suzanne Sachs (field R, row 2, inferred lot 2), Susan Balaban (field R, row 2, inferred lot 18), Tonia London (field R, row 3, inferred lot 4), Arlene Fleischmann (field R, row 3, inferred lot 12), and Hannah Baer (field R, row 3, inferred lot 16). Other names on field A, and the overwritten boxes on field R row 1 lots 12 through 18, were not read securely.
 

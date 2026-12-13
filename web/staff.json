@@ -1,6 +1,6 @@
 {
-  "notice": "Plot-book notes for fields A, B, and R. A mark is ink on the page. It is not a reservation unless the note says so in words. These notes do not change the public map.",
-  "reservedCount": 0,
+  "notice": "Plot-book notes for fields A, B, and R. A mark is ink on the page. It is not a reservation. A named hold is marked on the public map without the person's name. The name is in these notes.",
+  "reservedCount": 1,
   "entries": [
     {
       "id": "pb0001",
@@ -19,6 +19,8 @@
       "reading": "uncertain",
       "note": "A short label in the top corner ends in a dash and A. The letters before the dash were not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0001"
       ]
@@ -40,6 +42,8 @@
       "reading": "uncertain",
       "note": "A word is written beside the column label I. It was not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0002"
       ]
@@ -61,6 +65,8 @@
       "reading": "clear",
       "note": "The page labels the columns I, II, and III. This transcription reads those labels as rows 1, 2, and 3. Column I has written lot numbers that decrease downward. A lot in column II or III is filled in only when that box lines up with a written numeral in column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0003"
       ]
@@ -82,6 +88,8 @@
       "reading": "clear",
       "note": "The bottom edge is torn. A partial empty box under the last full box in each column is not counted as a grave.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0004"
       ]
@@ -103,6 +111,8 @@
       "reading": "clear",
       "note": "Empty box under the I label. Counted as lot 14 from the written 8 six boxes below. No numeral in this box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": []
     },
     {
@@ -122,6 +132,8 @@
       "reading": "uncertain",
       "note": "Surname Cohen and the date are clear. The first name looks like Ruth and was not secure. The letter to the right looks like R. Lot counted up from the written 8.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0005"
       ]
@@ -143,6 +155,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The mark to the right is a scribble, not a letter. Lot counted up from the written 8.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0006"
       ]
@@ -164,6 +178,8 @@
       "reading": "uncertain",
       "note": "Surname Cohen is clear. The first name was not read. Lot counted up from the written 8.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0007"
       ]
@@ -185,6 +201,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The mark is a scribble, not a letter. Lot counted up from the written 8.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0008"
       ]
@@ -206,6 +224,8 @@
       "reading": "clear",
       "note": "Name and date are clear. A digit beside the name was not clear enough to treat the lot as written. Lot counted up from the written 8.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0009"
       ]
@@ -227,6 +247,8 @@
       "reading": "uncertain",
       "note": "Name and lot 8 are written. The year 69 and the month January are the stable part. The day was not agreed.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0010"
       ]
@@ -248,6 +270,8 @@
       "reading": "clear",
       "note": "Name, middle initial F, lot 7, and the date above the box are clear. The date Oct 3, 63 sits between this box and Gertrude Cohen and belongs to this box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0011"
       ]
@@ -269,6 +293,8 @@
       "reading": "clear",
       "note": "Name, lot 6, and the date inside the box are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0012"
       ]
@@ -290,6 +316,8 @@
       "reading": "clear",
       "note": "Name is clear. The date 4/5/02 is written above this box. The lot numeral is not visible; the left margin is torn. Not inferred: written 6 is above and written 4 is three boxes below, with an X box and a 5A box between them.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0013"
       ]
@@ -311,6 +339,8 @@
       "reading": "uncertain",
       "note": "Empty box crossed with an X. A circled letter inside was not read. No lot numeral. This box lines up with the upper green-hatch box in the other two columns.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0014"
       ]
@@ -332,6 +362,8 @@
       "reading": "uncertain",
       "note": "The box is labeled 5A and crossed with an X. No name. The circled letter inside was not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0015"
       ]
@@ -353,6 +385,8 @@
       "reading": "clear",
       "note": "Name, lot 4, and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0016"
       ]
@@ -374,6 +408,8 @@
       "reading": "uncertain",
       "note": "Lot 3, surname Cohen, and the date above the box are clear. The first name was not securely read. The mark to the right was not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0017"
       ]
@@ -395,6 +431,8 @@
       "reading": "uncertain",
       "note": "Lot 2 and surname Cohen are clear. The first name was not read. The letter to the right looks like R and was not secure.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0018"
       ]
@@ -416,6 +454,8 @@
       "reading": "uncertain",
       "note": "Surname Cohen is clear. The first name was not read. The mark was not read. Lot 1 is the next box under written lot 2.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0019"
       ]
@@ -437,6 +477,8 @@
       "reading": "uncertain",
       "note": "Date 3/17/17 and surname Kahn are clear. The first name looks like Ilse and was not secure. A circled mark inside the box was not read. Lot lines up with column I's top box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0020"
       ]
@@ -458,6 +500,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A date is written; the day was read as 5 and as 6, and the year looks like 85. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0021"
       ]
@@ -479,6 +523,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A date is written and the digits were not agreed. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0022"
       ]
@@ -500,6 +546,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A date is written and the digits were not agreed. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0023"
       ]
@@ -521,6 +569,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0024"
       ]
@@ -542,6 +592,8 @@
       "reading": "clear",
       "note": "Name and the date above the box are clear. The mark to the right was not read. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0025"
       ]
@@ -563,6 +615,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A March date is written; the day and the year were not agreed. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0026"
       ]
@@ -584,6 +638,8 @@
       "reading": "uncertain",
       "note": "Surname Dorman is clear. The first name looks like Isadore or Isidore. A November date in 73 is written; the day was not agreed.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0027"
       ]
@@ -605,6 +661,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The scribble is not a letter. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0028"
       ]
@@ -626,6 +684,8 @@
       "reading": "uncertain",
       "note": "Name is clear. The date reads 5/1 and the year was not read. This box lines up with Rita Sander, whose lot numeral is not written, so no lot is inferred.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0029"
       ]
@@ -647,6 +707,8 @@
       "reading": "uncertain",
       "note": "No name read. Green marker crosses the box. It lines up with column I's crossed box. Whether any writing is underneath was not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0030"
       ]
@@ -668,6 +730,8 @@
       "reading": "uncertain",
       "note": "No name read. Green marker crosses the box. It lines up with column I's written 5A. This box has no numeral of its own.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0031"
       ]
@@ -689,6 +753,8 @@
       "reading": "uncertain",
       "note": "Surname Kahn and the date Jul 22, 88 are clear. The first name looks like Selma and was not secure. The letter to the right looks like R. Lot lines up with column I's written 4.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0032"
       ]
@@ -710,6 +776,8 @@
       "reading": "uncertain",
       "note": "Name is clear. The date inside the box was not agreed. A note in the margin was not read. Lot lines up with column I's written 3.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0033"
       ]
@@ -731,6 +799,8 @@
       "reading": "uncertain",
       "note": "Surname Hess is clear. The first name looks like Liesel or Liebel. A date looks like August 1985 and the day was not read. Lot lines up with column I's written 2.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0034"
       ]
@@ -752,6 +822,8 @@
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R and the letter itself was not secure. Lot lines up with column I's bottom box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0035"
       ]
@@ -773,6 +845,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A date inside looks like 11/9 and the year was read as 80 and as 82. Lot lines up with column I's top box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0036"
       ]
@@ -794,6 +868,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A date looks like 3/4/04 and the year digit was soft. The letter to the right looks like R. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0037"
       ]
@@ -815,6 +891,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A date above the box was read as 6/18/05 and as 6/15/05. The letter to the right looks like R. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0038"
       ]
@@ -836,6 +914,8 @@
       "reading": "uncertain",
       "note": "Name is clear. The date above the box was not agreed. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0039"
       ]
@@ -857,6 +937,8 @@
       "reading": "uncertain",
       "note": "Surname Amsterdam is clear. The first name looks like Helene. The date above the box was not agreed. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0040"
       ]
@@ -878,6 +960,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A date above the box looks like 10/30/65 and was not secure. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0041"
       ]
@@ -899,6 +983,8 @@
       "reading": "clear",
       "note": "Name and the date above the box are clear. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0042"
       ]
@@ -920,6 +1006,8 @@
       "reading": "uncertain",
       "note": "Hugo is clear. The surname runs to the edge and the ending was not secure. The date above the box was not agreed. Lot lines up with column I.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0043"
       ]
@@ -941,6 +1029,8 @@
       "reading": "uncertain",
       "note": "Regina is clear. The surname is cut at the right edge; the ending looks like Halpern and was not secure. A small mark at the top right was not read. Lot lines up with column I's written 6.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0044"
       ]
@@ -962,6 +1052,8 @@
       "reading": "uncertain",
       "note": "Name is clear. The date was read as 2/21/70 and as 2/24/70. This box lines up with Rita Sander and Max Kahn, whose lot numerals are not written, so no lot is inferred.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0045"
       ]
@@ -983,6 +1075,8 @@
       "reading": "uncertain",
       "note": "No name read. Same green hatch as column II, in the band of column I's crossed box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0046"
       ]
@@ -1004,6 +1098,8 @@
       "reading": "uncertain",
       "note": "No name read. Same green hatch as column II, in the band of column I's written 5A. No numeral of its own.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0047"
       ]
@@ -1025,6 +1121,8 @@
       "reading": "clear",
       "note": "Name is clear. No date was read. Lot lines up with column I's written 4.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0048"
       ]
@@ -1046,6 +1144,8 @@
       "reading": "clear",
       "note": "Name is clear, including the middle initial P and the surname Cohn. A circled letter to the left looks like R and the letter was not secure. Lot lines up with column I's written 3.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0049"
       ]
@@ -1067,6 +1167,8 @@
       "reading": "clear",
       "note": "Name is clear. No date was read. Lot lines up with column I's written 2.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0050"
       ]
@@ -1088,6 +1190,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A date above the box looks like Oct 15, 54 and was not secure. A mark beside the date was not read. Lot lines up with column I's bottom box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0051"
       ]
@@ -1109,6 +1213,8 @@
       "reading": "clear",
       "note": "The page is labeled Field B. Each column is labeled I, II, or III. Those labels are read as rows 1, 2, and 3. Column I has written lot numbers from 12 at the top of the numbered run down to 1, plus 2A and 1A. Columns II and III take a lot only where a box lines up with one of those written numerals.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0052"
       ]
@@ -1130,6 +1236,8 @@
       "reading": "clear",
       "note": "Two boxes marked with an X and no name sit above lot 12 in each column. A third X was not clearly separated from those two. They are not given lot numbers.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0053"
       ]
@@ -1151,6 +1259,8 @@
       "reading": "uncertain",
       "note": "Written in the margin above the grid, not in a lot. The first name looks like Helene. The surname was not read; only an ending was visible. The date was read as Nov 26, 55.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0054"
       ]
@@ -1172,6 +1282,8 @@
       "reading": "uncertain",
       "note": "Written in its own box above the III label, not in the numbered run. The name, including Edwin, is clear. The date under the box looks like Oct 5, 57. The year digit is a single character and should be checked. It was not changed to match any other list.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0055"
       ]
@@ -1193,6 +1305,8 @@
       "reading": "clear",
       "note": "X box above the numbered run. No name and no lot numeral.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0056"
       ]
@@ -1214,6 +1328,8 @@
       "reading": "clear",
       "note": "Second X box above the numbered run. No name and no lot numeral.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0057"
       ]
@@ -1235,6 +1351,8 @@
       "reading": "clear",
       "note": "Name and lot 12 are clear. Only the year 62 is written, above the box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0058"
       ]
@@ -1256,6 +1374,8 @@
       "reading": "clear",
       "note": "Name, lot 11, and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0059"
       ]
@@ -1277,6 +1397,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Written above the lot 10 box, not inside a numbered rectangle. A margin label may include 10A and was not secure, so no lot is stored.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0060"
       ]
@@ -1298,6 +1420,8 @@
       "reading": "uncertain",
       "note": "The boxed name reads Mrs. Jentes. A date above or in the box was read as 10/19/76 and as 10/11/76. A second name under the box was not read, and a relationship word there is struck through or corrected.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0061"
       ]
@@ -1319,6 +1443,8 @@
       "reading": "uncertain",
       "note": "Name and middle initial J are clear. A date inside the box is struck through and was not read. Oct 31, 63 is written above the box. A margin label that might be 9A was not secure and is not stored.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0062"
       ]
@@ -1340,6 +1466,8 @@
       "reading": "uncertain",
       "note": "Surname Forchheimer is clear. The first name looks like Trude or Trudy. The date at the top of the box looks like 3/21/00.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0063"
       ]
@@ -1361,6 +1489,8 @@
       "reading": "clear",
       "note": "Name, lot 7, and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0064"
       ]
@@ -1382,6 +1512,8 @@
       "reading": "clear",
       "note": "Name, lot 6, and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0065"
       ]
@@ -1403,6 +1535,8 @@
       "reading": "uncertain",
       "note": "First name Max and the date are clear. The surname looks like Weil or Well.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0066"
       ]
@@ -1424,6 +1558,8 @@
       "reading": "clear",
       "note": "Name, lot 4, and the date are clear. A check-like stroke sits beside the date. What it means was not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0067"
       ]
@@ -1445,6 +1581,8 @@
       "reading": "clear",
       "note": "Name, lot 3, and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0068"
       ]
@@ -1466,6 +1604,8 @@
       "reading": "clear",
       "note": "Empty box labeled 2A. A dash or dotted line inside. No name.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0069"
       ]
@@ -1487,6 +1627,8 @@
       "reading": "clear",
       "note": "Name, lot 2, and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0070"
       ]
@@ -1508,6 +1650,8 @@
       "reading": "clear",
       "note": "Name includes the title Dr. Lot 1 and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0071"
       ]
@@ -1529,6 +1673,8 @@
       "reading": "clear",
       "note": "Box labeled 1A with an X and no name.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0072"
       ]
@@ -1550,6 +1696,8 @@
       "reading": "uncertain",
       "note": "A margin label near lot 11 may read 11A. It was seen in only one look and is not attached to a person.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0073"
       ]
@@ -1571,6 +1719,8 @@
       "reading": "uncertain",
       "note": "A margin label near lot 9 may read 9A. It was not secure and is not attached to a person.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0074"
       ]
@@ -1592,6 +1742,8 @@
       "reading": "clear",
       "note": "X box above the numbered run. No name and no lot numeral.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0075"
       ]
@@ -1613,6 +1765,8 @@
       "reading": "clear",
       "note": "Second X box above the numbered run. No name and no lot numeral.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0076"
       ]
@@ -1634,6 +1788,8 @@
       "reading": "clear",
       "note": "The name reads Albert Kramer. The date is clear. Lot 12 lines up with column I's written 12.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0077"
       ]
@@ -1655,6 +1811,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Written above the Julius Mandle box. No lot numeral was read, so none is stored.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0078"
       ]
@@ -1676,6 +1834,8 @@
       "reading": "uncertain",
       "note": "The date is clear. The surname looks like Mandle or Mandel. Lot lines up with column I's written 11.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0079"
       ]
@@ -1697,6 +1857,8 @@
       "reading": "uncertain",
       "note": "The date is clear. The surname looks like Mandle or Mandel. Lot lines up with column I's written 10.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0080"
       ]
@@ -1718,6 +1880,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Written above the Sophie Meiseles box. A partial label to the left was not read, so no lot is stored.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0081"
       ]
@@ -1739,6 +1903,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 9.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0082"
       ]
@@ -1760,6 +1926,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 8.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0083"
       ]
@@ -1781,6 +1949,8 @@
       "reading": "uncertain",
       "note": "The box reads Lobe, Friedel. A word to the left of Lobe is struck through and was not read. A December date above the box was not secure: the day and the year were not agreed. Lot lines up with column I's written 7.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0084"
       ]
@@ -1802,6 +1972,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 6.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0085"
       ]
@@ -1823,6 +1995,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 5.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0086"
       ]
@@ -1844,6 +2018,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 4.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0087"
       ]
@@ -1865,6 +2041,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The surname reads Harf. Lot lines up with column I's written 3.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0088"
       ]
@@ -1886,6 +2064,8 @@
       "reading": "clear",
       "note": "Empty box with a dash and no name. It lines up with column I's written 2A.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0089"
       ]
@@ -1907,6 +2087,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 2.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0090"
       ]
@@ -1928,6 +2110,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 1.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0091"
       ]
@@ -1949,6 +2133,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The box lines up with column I's written 1A.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0092"
       ]
@@ -1970,6 +2156,8 @@
       "reading": "uncertain",
       "note": "X box below Elsa Deutsch. No name and no numeral. Not given a lot.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0093"
       ]
@@ -1991,6 +2179,8 @@
       "reading": "clear",
       "note": "X box above the numbered run. No name and no lot numeral.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0094"
       ]
@@ -2012,6 +2202,8 @@
       "reading": "clear",
       "note": "Second X box above the numbered run. No name and no lot numeral.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0095"
       ]
@@ -2033,6 +2225,8 @@
       "reading": "clear",
       "note": "Name is clear. Only the year 63 is written. Lot lines up with column I's written 12.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0096"
       ]
@@ -2054,6 +2248,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Written above the next box. No 11A numeral was read, so no lot is stored.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0097"
       ]
@@ -2075,6 +2271,8 @@
       "reading": "uncertain",
       "note": "The first name Carola is clear. The surname ending is struck through and smith is written above it. The struck spelling was not read. The date to the right is clear. Lot lines up with column I's written 11.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0098"
       ]
@@ -2096,6 +2294,8 @@
       "reading": "uncertain",
       "note": "The first name Friedrich is clear. The surname has the same correction: smith written over a struck ending that was not read. The date is clear. Lot lines up with column I's written 10.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0099"
       ]
@@ -2117,6 +2317,8 @@
       "reading": "clear",
       "note": "Name, including Cecelia, and the date are clear. Lot lines up with column I's written 9.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0100"
       ]
@@ -2138,6 +2340,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 8. Column I's lot 8 is a different row.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0101"
       ]
@@ -2159,6 +2363,8 @@
       "reading": "uncertain",
       "note": "Name is clear. A date above the box looks like 5/17/84 and the digits were not secure. The mark to the right was not read. Lot lines up with column I's written 7.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0102"
       ]
@@ -2180,6 +2386,8 @@
       "reading": "clear",
       "note": "Name and the date above the box are clear. Lot lines up with column I's written 6.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0103"
       ]
@@ -2201,6 +2409,8 @@
       "reading": "clear",
       "note": "Name and the date above the box are clear. A stroke runs under the surname. Lot lines up with column I's written 5.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0104"
       ]
@@ -2222,6 +2432,8 @@
       "reading": "uncertain",
       "note": "The surname Straus is clear. The first name looks like Betty. A date looks like 12/14/93 and was not secure. The mark to the right was not read. Lot lines up with column I's written 4.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0105"
       ]
@@ -2243,6 +2455,8 @@
       "reading": "clear",
       "note": "Name and date are clear. A stray 2 at the left of this band looks like bleed from another column and is not stored as this lot. Lot lines up with column I's written 3.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0106"
       ]
@@ -2264,6 +2478,8 @@
       "reading": "uncertain",
       "note": "Name is clear. Written above the Helene Zippert box, in line with column I's written 2A. The date looks like October 1975 and the day was read as 22 and as 24.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0107"
       ]
@@ -2285,6 +2501,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 2.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0108"
       ]
@@ -2306,6 +2524,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with column I's written 1.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0109"
       ]
@@ -2327,6 +2547,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The box lines up with column I's written 1A.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0110"
       ]
@@ -2348,6 +2570,8 @@
       "reading": "uncertain",
       "note": "X box below Nelly Pretsfelder. No name and no numeral. Not given a lot.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0111"
       ]
@@ -2369,6 +2593,8 @@
       "reading": "clear",
       "note": "The page is labeled Field R. Something before that title is struck through and was not read. The columns are labeled Row 1, Row 2, and Row 3.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0112"
       ]
@@ -2390,6 +2616,8 @@
       "reading": "uncertain",
       "note": "Words above the Row 3 label were not read. They are not transcribed as a cemetery name.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0113"
       ]
@@ -2411,6 +2639,8 @@
       "reading": "clear",
       "note": "Row 1 has lot numbers written from 1 at the top downward. Row 2 has no numerals of its own; its lots are the ones that line up with row 1. Row 3 also lines up with row 1, and it has a second set of numbers down the right edge, 18 at the top and counting down. Those right-edge numbers are stored as margin numbers. They are not used as the lot.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0114"
       ]
@@ -2432,6 +2662,8 @@
       "reading": "uncertain",
       "note": "A note between row 1 lots 2 and 3 reads Reiling, with a circle and a date that was not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0115"
       ]
@@ -2453,6 +2685,8 @@
       "reading": "uncertain",
       "note": "Lot 1 is written. A date 10/6/15 is written by the box. The first name looks like Johan. The surname was not securely read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0116"
       ]
@@ -2474,6 +2708,8 @@
       "reading": "clear",
       "note": "Lot 2, the name, and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0117"
       ]
@@ -2495,6 +2731,8 @@
       "reading": "clear",
       "note": "Lot 3 and the name are clear. No date was read in this box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0118"
       ]
@@ -2516,6 +2754,8 @@
       "reading": "uncertain",
       "note": "Lot 4 is written. The surname looks like Kaufman. The first name was not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0119"
       ]
@@ -2537,6 +2777,8 @@
       "reading": "clear",
       "note": "Lot 5, the name, and the date above the box are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0120"
       ]
@@ -2558,6 +2800,8 @@
       "reading": "uncertain",
       "note": "Lot 6 and the name are clear. The date looks like 2/8/19 and part of it is circled or overwritten.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0121"
       ]
@@ -2579,6 +2823,8 @@
       "reading": "uncertain",
       "note": "Lot 7, surname Straus, and the date are clear. The first name looks like Marion or Marian.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0122"
       ]
@@ -2600,6 +2846,8 @@
       "reading": "clear",
       "note": "Lot 8, the name, and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0123"
       ]
@@ -2621,6 +2869,8 @@
       "reading": "uncertain",
       "note": "Lot 9 was not as plain as the numbers above it; it is the next box in the written sequence. A date 4/1/23 is written above the box. The name was not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0124"
       ]
@@ -2642,6 +2892,8 @@
       "reading": "uncertain",
       "note": "Lot 10, the first name, and the date are clear. The surname looks like Greenfeld and the last letters were not secure.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0125"
       ]
@@ -2663,6 +2915,8 @@
       "reading": "clear",
       "note": "Lot 11, the name, and the date are clear.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0126"
       ]
@@ -2684,6 +2938,8 @@
       "reading": "uncertain",
       "note": "Lot 12 is written. More than one name is written in the box and at least one is struck through. None of the names was securely read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0127"
       ]
@@ -2705,6 +2961,8 @@
       "reading": "uncertain",
       "note": "Lot 13 is written. Several names are written over each other and struck through. None was securely read. The circled letter looks like R.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0128"
       ]
@@ -2726,6 +2984,8 @@
       "reading": "uncertain",
       "note": "The numeral 14 was not securely read; this is the next box after written 13. A date 2/23/17 is nearby. The names are overwritten and were not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0129"
       ]
@@ -2747,6 +3007,8 @@
       "reading": "uncertain",
       "note": "Lot 15 is written. A name above the box was not securely read. The line inside the box is struck through and was not read. A date 6/8/17 is nearby. The circled letter was not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0130"
       ]
@@ -2768,6 +3030,8 @@
       "reading": "uncertain",
       "note": "Lot 16 is written. The box is scribbled. No name was read. The circled letter looks like R.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0131"
       ]
@@ -2789,6 +3053,8 @@
       "reading": "uncertain",
       "note": "The numeral was not securely read; this is the next box after written 16. The writing is scribbled and no name was read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0132"
       ]
@@ -2810,6 +3076,8 @@
       "reading": "uncertain",
       "note": "The numeral was not securely read; this is the last box in the column. Several names and dates are written over each other and were not read.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0133"
       ]
@@ -2831,6 +3099,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 1.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0134"
       ]
@@ -2852,6 +3122,8 @@
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R. Lot lines up with row 1's written 2.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0135"
       ]
@@ -2873,6 +3145,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 3.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0136"
       ]
@@ -2894,6 +3168,8 @@
       "reading": "uncertain",
       "note": "The first name Philip is clear. The surname looks like Deitchman and was not secure. A letter at the end of the name was not read. Lot lines up with row 1's written 4.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0137"
       ]
@@ -2915,6 +3191,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The circled letter looks like R. Lot lines up with row 1's written 5.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0138"
       ]
@@ -2936,6 +3214,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 6.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0139"
       ]
@@ -2957,6 +3237,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 7.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0140"
       ]
@@ -2978,6 +3260,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 8.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0141"
       ]
@@ -2999,6 +3283,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 9.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0142"
       ]
@@ -3020,6 +3306,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 10.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0143"
       ]
@@ -3041,6 +3329,8 @@
       "reading": "uncertain",
       "note": "A first name looks like Micha. The surname was not read. No date was read. Lot lines up with row 1's written 11.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0144"
       ]
@@ -3062,6 +3352,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 12.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0145"
       ]
@@ -3083,6 +3375,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 13.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0146"
       ]
@@ -3104,6 +3398,8 @@
       "reading": "clear",
       "note": "Name and date are clear. A filled circle sits by the box. Lot lines up with row 1's written 14.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0147"
       ]
@@ -3125,6 +3421,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 15.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0148"
       ]
@@ -3146,6 +3444,8 @@
       "reading": "uncertain",
       "note": "Surname Freedman and the date are clear. The first name looks like Sonia or Sonir. A blob beside the date was not read. Lot lines up with row 1's written 16.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0149"
       ]
@@ -3167,6 +3467,8 @@
       "reading": "clear",
       "note": "Name and date are clear. Lot lines up with row 1's written 17.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0150"
       ]
@@ -3188,6 +3490,8 @@
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R. Lot lines up with row 1's bottom box.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0151"
       ]
@@ -3209,6 +3513,8 @@
       "reading": "uncertain",
       "note": "The name reads Slonitz; the first name looks like John. A date at the top of the column was read as 5/26/18 and as 5/2/18. The right-edge number is 18. The lot is the alignment with row 1's written 1, not the right-edge number.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0152"
       ]
@@ -3230,6 +3536,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The right-edge number is 17. The lot lines up with row 1's written 2.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0153"
       ]
@@ -3251,6 +3559,8 @@
       "reading": "uncertain",
       "note": "Surname London is clear. The first name looks like Edgar. No date was read. The right-edge number is 16. The lot lines up with row 1's written 3.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0154"
       ]
@@ -3272,6 +3582,8 @@
       "reading": "clear",
       "note": "Name is clear. No date was read. A letter R is written in the box. The right-edge number is 15. The lot lines up with row 1's written 4.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0155"
       ]
@@ -3293,6 +3605,8 @@
       "reading": "uncertain",
       "note": "Surname Lebedev and the date are clear. The first name was not securely read. The right-edge number is 14. The lot lines up with row 1's written 5.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0156"
       ]
@@ -3314,6 +3628,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The right-edge number is 13. The lot lines up with row 1's written 6.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0157"
       ]
@@ -3335,6 +3651,8 @@
       "reading": "uncertain",
       "note": "The name looks like Sylvia Kinzer. A line crosses the name; it may be a strikeout or a rule of the box. The circled letter looks like R. No date was read. The right-edge number is 12. The lot lines up with row 1's written 7.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0158"
       ]
@@ -3356,6 +3674,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The right-edge number under the X looks like 11 and was not secure. The lot lines up with row 1's written 8.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0159"
       ]
@@ -3376,7 +3696,9 @@
       "marginNumber": "10",
       "reading": "uncertain",
       "note": "The surname Junker is clear. The first name looks like Stanley; the first letter sits at the edge of the writing. The circled letter looks like R. No date was read. The right-edge number is 10. The lot lines up with row 1's written 9.",
-      "reserved": false,
+      "reserved": true,
+      "heldFor": "Stan Junker",
+      "reservationNote": "Living. He reserved the lot next to his wife, Paula Junker, field R, row 3, lot 10. The plot book writes his name on that neighboring empty box. The box lines up with row 1 lot 9, so the lot number is inferred. The public map marks the lot reserved and does not print his name.",
       "reviewIds": [
         "r0160"
       ]
@@ -3398,6 +3720,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The right-edge number is 9. The lot lines up with row 1's written 10.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0161"
       ]
@@ -3419,6 +3743,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The right-edge number is 8. The lot lines up with row 1's written 11.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0162"
       ]
@@ -3440,6 +3766,8 @@
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R. The right-edge number is crossed out and was not read. The lot lines up with row 1's written 12.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0163"
       ]
@@ -3461,6 +3789,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The right-edge number is 6. The lot lines up with row 1's written 13.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0164"
       ]
@@ -3482,6 +3812,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The circled letter looks like R. The right-edge number is 5. The lot lines up with row 1's written 14.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0165"
       ]
@@ -3503,6 +3835,8 @@
       "reading": "clear",
       "note": "Name and date are clear. The right-edge number is 4. The lot lines up with row 1's written 15.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0166"
       ]
@@ -3524,6 +3858,8 @@
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R or A and was not secure. The right-edge number is 3. The lot lines up with row 1's written 16.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0167"
       ]
@@ -3545,6 +3881,8 @@
       "reading": "uncertain",
       "note": "Surname Baer and the date are clear. The first name looks like Adolph. The right-edge number is 2. The lot lines up with row 1's written 17.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0168"
       ]
@@ -3566,6 +3904,8 @@
       "reading": "uncertain",
       "note": "The date looks like 8/5/20. The first name looks like Boris. The surname looks like Borovsky and the middle letters were not secure. The right-edge number at the bottom of the page was not captured. The lot is the last box, in line with row 1's bottom.",
       "reserved": false,
+      "heldFor": "",
+      "reservationNote": "",
       "reviewIds": [
         "r0169"
       ]
@@ -6759,8 +7099,8 @@
       "lot_number": "9",
       "lot_suffix": "",
       "lot_basis": "inferred",
-      "kind": "uncertain",
-      "follow_up": "yes",
+      "kind": "reserved",
+      "follow_up": "no",
       "book_name": "Stanley Junker",
       "book_date": "",
       "book_reading": "uncertain",
@@ -6769,7 +7109,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "The surname Junker is clear. The first name looks like Stanley; the first letter sits at the edge of the writing. The circled letter looks like R. No date was read. The right-edge number is 10. The lot lines up with row 1's written 9. The lists have no burial on this lot. A second number, 10, is written at the right edge. It is not used as the lot. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "Stan Junker is living and reserved this lot. Living. He reserved the lot next to his wife, Paula Junker, field R, row 3, lot 10. The plot book writes his name on that neighboring empty box. The box lines up with row 1 lot 9, so the lot number is inferred. The public map marks the lot reserved and does not print his name. The plot book writes Stanley Junker at field R, row 3, lot 9 (lot inferred). The surname Junker is clear. The first name looks like Stanley; the first letter sits at the edge of the writing. The circled letter looks like R. No date was read. The right-edge number is 10. The lot lines up with row 1's written 9. The lists have no burial on this lot. The public map marks the square reserved and does not print the name.",
       "review_id": "r0160"
     },
     {
@@ -7080,7 +7420,6 @@
     "r0156",
     "r0158",
     "r0159",
-    "r0160",
     "r0163",
     "r0165",
     "r0167",

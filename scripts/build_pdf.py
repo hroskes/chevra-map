@@ -159,7 +159,7 @@ def draw_cover(pdf: canvas.Canvas, page: int) -> None:
     pdf.setFont("Body", 12)
     y = HEIGHT - 112
     paragraphs = [
-        "A first map of the graves. The lot number on each square is the key used in the index. A filled square has a burial in the lists. An open square has no name in the lists. The lists do not say which of those empty lots are reserved.",
+        "A first map of the graves. The lot number on each square is the key used in the index. A filled square has a burial in the lists. An open square has no burial in the lists. A square marked Reserved is held. This map does not name a living person.",
         "The next page has the entrance at the top. In the upper part, A through J are on the left and Shaari Zion Cemetery runs beside them on the right. Left and right on that page are the reverse of left and right as you walk in. Lower down, K through S continue from A through J. AA through KK and AAA through LLL are to the right, past the end of Shaari Zion. Each field is drawn the same height, so K lines up with AA and AAA. The plot listing board is one field tall, between HH and II, and so it sits beside S. II, JJ, JJJ, and KKK continue past S, and KK and LLL continue one field farther.",
         "KK and LLL were added after that photo. The overview draws KK after JJ and LLL after KKK, with a dashed edge, because that place is still an assumption. On each field page, row 1 is at the top, as the row closest to the entrance, and lot 1 is at the left. Those directions, and the row lengths, still need a visit.",
         "Fields J through O are numbered straight through the three rows. The other fields start again at 1 on each row. A person whose lot does not fall on that grid is named on the field page and in the list that follows the overview.",
@@ -537,9 +537,12 @@ def field_spec(pdf: canvas.Canvas, field: str, plots: list[dict], by_id: dict, w
             lines: list[tuple[str, float]] = []
             for burial in people(plot, by_id):
                 lines.extend(person_lines(burial["name_last"] or burial["name_raw"]))
+            held = plot["status"] == "reserved" and not lines
+            if held:
+                lines = [("Reserved", 5.5)]
             text_h = sum(size + 1.5 for _, size in lines)
             tallest = max(tallest, text_h)
-            cells.append({"lot": plot["lot_number"], "lines": lines, "occupied": bool(lines)})
+            cells.append({"lot": plot["lot_number"], "lines": lines, "occupied": bool(lines) and not held})
         row_cells[row_number] = cells
         row_heights.append(max(14, 10 + tallest))
 

@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MASTER_PDF = ROOT / "master list of departed poorly formatted.pdf"
 RECENT_PDF = ROOT / "list of departed since 2020 (11-10-26).pdf"
 DATA = ROOT / "data"
+RESERVATIONS = DATA / "reservations.csv"
 
 RESTART_WIDTH = {
     "A": 14,
@@ -748,6 +749,51 @@ def build_plots(burials: list[dict]) -> list[dict]:
     return plots
 
 
+def apply_reservations(plots: list[dict], issues: list[dict]) -> None:
+    """A named hold marks an empty square reserved. The holder's name stays out of the plot file."""
+    if not RESERVATIONS.exists():
+        return
+    with RESERVATIONS.open(newline="", encoding="utf-8-sig") as handle:
+        reservations = list(csv.DictReader(handle))
+    index = {
+        (plot["field"], plot["row"], plot["lot_number"], plot["lot_suffix"]): plot
+        for plot in plots
+    }
+    for reservation in reservations:
+        key = (
+            reservation["field"].strip(),
+            reservation["row"].strip(),
+            reservation["lot_number"].strip(),
+            reservation["lot_suffix"].strip(),
+        )
+        plot = index.get(key)
+        where = f"{key[0]} row {key[1]} lot {key[2]}{key[3]}"
+        if plot is None:
+            issues.append(
+                {
+                    "severity": "review",
+                    "kind": "reservation",
+                    "source_line": where,
+                    "detail": f"Reservation for {reservation['held_for']} does not fall on a square ({where}).",
+                }
+            )
+            continue
+        if plot["status"] == "occupied":
+            issues.append(
+                {
+                    "severity": "review",
+                    "kind": "reservation",
+                    "source_line": where,
+                    "detail": (
+                        f"Reservation for {reservation['held_for']} at {where} "
+                        "already has a burial, so the square stays occupied."
+                    ),
+                }
+            )
+            continue
+        plot["status"] = "reserved"
+
+
 def plot_issues(plots: list[dict], burials: list[dict]) -> list[dict]:
     by_id = {burial["burial_id"]: burial for burial in burials}
     issues = []
@@ -918,6 +964,7 @@ def main() -> None:
                 }
             )
     plots = build_plots(burials)
+    apply_reservations(plots, issues)
     issues.extend(plot_issues(plots, burials))
     issues.extend(off_grid_issues(burials))
 
@@ -930,7 +977,8 @@ def main() -> None:
         f"Rows matched to both lists: {sum(1 for burial in burials if burial['source'] == 'both')}. "
         f"Drawn on the working grid: {on_map}. "
         f"Dates with an assumed century: {assumed}. "
-        f"Plot squares: {len(plots)}."
+        f"Plot squares: {len(plots)}. "
+        f"Reserved squares: {sum(1 for plot in plots if plot['status'] == 'reserved')}."
     )
     issues.insert(
         0,

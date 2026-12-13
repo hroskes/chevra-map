@@ -1,5 +1,5 @@
 ﻿issue_id,severity,kind,source_line,detail
-q0001,review,summary,,"Chevra rows from the master list: 1547. Printed total: 1,545 as of 12/22/2022. Rosedale rows: 130. 2020-2026 rows not matched to the master list: 74. Rows matched to both lists: 64. Drawn on the working grid: 1598. Dates with an assumed century: 1397. Plot squares: 1859."
+q0001,review,summary,,"Chevra rows from the master list: 1547. Printed total: 1,545 as of 12/22/2022. Rosedale rows: 130. 2020-2026 rows not matched to the master list: 74. Rows matched to both lists: 64. Drawn on the working grid: 1598. Dates with an assumed century: 1397. Plot squares: 1859. Reserved squares: 1."
 q0002,review,location_conflict,"Cotton Joseph JJ 1 8 7/31/21 || Joseph Cotton 7/31/2021 Field JJ, Row 1, Lot 7","Cotton, Joseph: master list JJ row 1 lot 8; 2020-2026 list JJ row 1 lot 7. The map uses the 2020-2026 list."
 q0003,review,location_conflict,"Greenfield Natalie J 1 11 10/13/20 || Natalie Greenfield 10/13/2021 Field JJ, Row 1, Lot 11","Greenfield, Natalie: master list J row 1 lot 11; 2020-2026 list JJ row 1 lot 11. The map uses the 2020-2026 list."
 q0004,review,location_conflict,"Eisenberg Michael JJ 1 14 12/2/21 || Michael Eisenberg 12/2/2021 Field JJ, Row 1, Lot 18","Eisenberg, Michael: master list JJ row 1 lot 14; 2020-2026 list JJ row 1 lot 18. The map uses the 2020-2026 list."

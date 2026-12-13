@@ -805,7 +805,7 @@ R,3,5,,18,restart,occupied,b0769
 R,3,6,,18,restart,occupied,b0816
 R,3,7,,18,restart,occupied,b1565
 R,3,8,,18,restart,occupied,b0677
-R,3,9,,18,restart,empty,
+R,3,9,,18,restart,reserved,
 R,3,10,,18,restart,occupied,b0601
 R,3,11,,18,restart,occupied,b0635
 R,3,12,,18,restart,empty,

@@ -6,7 +6,7 @@ Agent guide for this repository. Read this before changing data, the map, or the
 
 The first schematic is built. `data/`, `web/`, and the PDF script are in the repo. The assumptions behind them are at the top of `open-questions.md`. None of those assumptions is confirmed on the ground. When one of them is wrong, change it in that file, change the matching rule in `scripts/build_dataset.py`, and rebuild. Do not silently treat the schematic as surveyed.
 
-`scripts/build_dataset.py` reads the two source PDFs and writes `data/burials.csv`, `data/plots.csv`, `data/qa-issues.csv`, and `web/cemetery.json`. `scripts/compare_plot_book.py` reads `data/plot-book.csv` and `data/burials.csv` and writes `data/plot-book-review.csv` and `web/staff.json`. `scripts/build_pdf.py` reads the CSVs and writes `print/chevra-ahavas-chesed.pdf`. That PDF is gitignored. The generated CSVs, `web/cemetery.json`, and `web/staff.json` are committed. Do not hand-edit them. `data/plot-book.csv` is a transcription, not an output.
+`scripts/build_dataset.py` reads the two source PDFs and `data/reservations.csv`, and writes `data/burials.csv`, `data/plots.csv`, `data/qa-issues.csv`, and `web/cemetery.json`. `scripts/compare_plot_book.py` reads `data/plot-book.csv`, `data/burials.csv`, and `data/reservations.csv`, and writes `data/plot-book-review.csv` and `web/staff.json`. `scripts/build_pdf.py` reads the CSVs and writes `print/chevra-ahavas-chesed.pdf`. That PDF is gitignored. The generated CSVs, `web/cemetery.json`, and `web/staff.json` are committed. Do not hand-edit them. `data/plot-book.csv` is a transcription, not an output.
 
 Rebuild from the repository root:
 
@@ -20,9 +20,9 @@ The dataset script needs `pdfplumber`. The compare script needs only the CSVs. T
 
 `.github/workflows/build.yml` runs those scripts on every push and pull request. The job fails when a rebuild changes the committed burial files, `web/cemetery.json`, `data/plot-book-review.csv`, or `web/staff.json`. It uploads those data files and `print/chevra-ahavas-chesed.pdf` as artifacts, kept for 90 days. The repository is public, and that workflow publishes `web/` to GitHub Pages at `https://hroskes.github.io/chevra-map/`. On the free plan, Pages runs from a public repository.
 
-The summary row in `data/qa-issues.csv` is the count to trust after a rebuild. The current file says: 1,547 Chevra rows from the master list, against the printed total of 1,545 as of 12/22/2022; 130 Rosedale rows; 74 rows from the 2020–2026 list that did not match a master row; 64 rows matched to both lists; 1,598 drawn on the working grid; 1,397 dates with an assumed century; 1,859 plot squares. The burial file has 1,751 rows: 1,614 Chevra, 130 Rosedale, 5 elsewhere, and 2 with no location. Sixteen Chevra rows are off the working grid. Twenty-four Chevra rows have a letter suffix; those people are listed under "Not on a square" rather than inside the numbered square. The plot file has 1,573 occupied squares and 286 empty squares, across 42 fields. The QA file has 59 rows, all `review`: 24 shared lots, 16 off-grid, 6 location conflicts, 6 spelling matches, 5 buried elsewhere, 1 near-name match (Harry / Harvey Honick), and the summary. No source line failed to parse.
+The summary row in `data/qa-issues.csv` is the count to trust after a rebuild. The current file says: 1,547 Chevra rows from the master list, against the printed total of 1,545 as of 12/22/2022; 130 Rosedale rows; 74 rows from the 2020–2026 list that did not match a master row; 64 rows matched to both lists; 1,598 drawn on the working grid; 1,397 dates with an assumed century; 1,859 plot squares; 1 reserved square. The burial file has 1,751 rows: 1,614 Chevra, 130 Rosedale, 5 elsewhere, and 2 with no location. Sixteen Chevra rows are off the working grid. Twenty-four Chevra rows have a letter suffix; those people are listed under "Not on a square" rather than inside the numbered square. The plot file has 1,573 occupied squares, 285 empty squares, and 1 reserved square, across 42 fields. The QA file has 59 rows, all `review`: 24 shared lots, 16 off-grid, 6 location conflicts, 6 spelling matches, 5 buried elsewhere, 1 near-name match (Harry / Harvey Honick), and the summary. No source line failed to parse.
 
-The interactive map is `web/index.html`. It loads `web/cemetery.json`. From the repository root, run `python -m http.server` and open `web/index.html`. A Staff view switch in the header is remembered in the browser. It is a display switch, not a lock. Staff notes load from `web/staff.json` only after the switch is on, and they stay out of the public map. The repository is public, so that file is public until sign-in exists. The main page draws every lot in the same arrangement as the printable overview: entrance at the top, A–J beside Shaari Zion, K–S continuing down, AA–KK and AAA–LLL to the right, and the plot listing board between HH and II, beside S. KK is drawn after JJ, and LLL after KKK. A dashed label marks that place as still assumed. A field name opens that field. Search by name, or click a lot, for the name, date, and field/row/lot. Occupied and empty lots look different. Nothing is marked reserved, because no named list has identified a held lot. KK and LLL are in the field list, with a dashed border, after JJ and after KKK. A narrow screen puts the map above the field list, and the map scrolls sideways. The satellite photo is not on the page. It shows field bands, not graves.
+The interactive map is `web/index.html`. It loads `web/cemetery.json`. From the repository root, run `python -m http.server` and open `web/index.html`. A Staff view switch in the header is remembered in the browser. It is a display switch, not a lock. Staff notes load from `web/staff.json` only after the switch is on, and they stay out of the public map. The repository is public, so that file is public until sign-in exists. The main page draws every lot in the same arrangement as the printable overview: entrance at the top, A–J beside Shaari Zion, K–S continuing down, AA–KK and AAA–LLL to the right, and the plot listing board between HH and II, beside S. KK is drawn after JJ, and LLL after KKK. A dashed label marks that place as still assumed. A field name opens that field. Search by name, or click a lot, for the name, date, and field/row/lot. Occupied, empty, and reserved lots look different. One lot is reserved. The public map and the printable index mark that square reserved and do not print the living person's name. Staff view does. KK and LLL are in the field list, with a dashed border, after JJ and after KKK. A narrow screen puts the map above the field list, and the map scrolls sideways. The satellite photo is not on the page. It shows field bands, not graves.
 
 The printable map is a landscape letter PDF: a cover, an overview with the entrance at the top, a list of Chevra records that are not on a square, one or more fields per page, and an alphabetical index. The overview follows `cemetery map.png`, with the plot listing board one field tall between HH and II, beside S. KK is drawn after JJ, and LLL after KKK, each with a dashed edge. Each still has its own field page, marked as an assumed place. The index has Chevra burials, then a separate list for Rosedale, elsewhere, and unknown locations. Empty lots stay on the field pages. Each field page names the fields toward the entrance, toward the far end, and to either side.
 
@@ -50,7 +50,7 @@ Three scans in `Stanley book scans/` are a fourth source, Stanley's handwritten 
 
 `data/plot-book.csv` is the transcription, one row per box or margin note. A reading is `clear` only when the letters are unambiguous. Anything doubtful stays `uncertain`. The burial lists are not used to finish a hard word. A lot number is inferred only when that column's own numerals, or the numerals in the paired column, make the direction clear. Those rows are tagged `inferred`.
 
-`scripts/compare_plot_book.py` joins the transcription to the burial list. A near spelling stays visible. No review row overwrites a burial or changes a plot status. An R, a circle, an X, a hatch, or a strikeout is a mark. It is not a reservation. A square is reserved only when a note says so in words and the reading is `clear`. These three pages do not. The public map and the printable PDF stay on the lists. Staff view shows the book line, a clear instruction when there is one, and the conflict. Question 7 in `open-questions.md` stays open.
+`scripts/compare_plot_book.py` joins the transcription to the burial list. A near spelling stays visible. No review row overwrites a burial or changes a plot status. An R, a circle, an X, a hatch, or a strikeout is a mark. It is not a reservation. These three pages do not say a lot is reserved. `data/reservations.csv` is a separate named hold, one row per lot. The dataset script marks that empty square `reserved` and leaves the holder's name out of the plot file and the public map. Staff view shows the book line, the holder's name, a clear instruction when there is one, and the conflict. Question 7 in `open-questions.md` stays open for every other empty lot.
 
 ### How the lists are written
 
@@ -134,15 +134,15 @@ The other disagreements, where the 2020–2026 list supplies the square, are Jos
 
 ### Empty and reserved lots
 
-Many lots have no burial. Some empty lots are reserved for a surviving spouse. The source files do not say which empties are reserved.
+Many lots have no burial. Some empty lots are reserved for a surviving spouse. The burial lists do not say which empties are reserved.
 
 Represent every lot in the confirmed grid:
 
 - `occupied` when a burial is recorded
 - `empty` when no burial is recorded
-- `reserved` only when Stanley or the cemetery has identified that lot as held
+- `reserved` only when a named source identifies that lot as held
 
-The current plot file uses only `occupied` and `empty`. Adjacent same-surname burials are common. That pattern can suggest a reserved neighbor. The current QA file does not list those suggestions. If they are added, they are review notes. Mark a lot `reserved` only from a named source, not from the name pattern alone.
+`data/reservations.csv` is that named source. One row is recorded: field R, row 3, lot 9, held for Stan Junker, who is living, next to his wife Paula Junker at lot 10. The plot book writes his name on the neighboring empty box, and that box lines up with row 1 lot 9. The public map marks the square reserved and does not print his name. If a reservation names a square that already has a burial, the square stays occupied and a review row is written. Adjacent same-surname burials are common. That pattern can suggest a reserved neighbor. The current QA file does not list those suggestions. If they are added, they are review notes. Mark a lot `reserved` only from a named source, not from the name pattern or from a mark in the plot book.
 
 ## Find a Grave
 
@@ -170,6 +170,7 @@ data/burials.csv                # one row per person
 data/plots.csv                  # one row per lot on the working grid
 data/qa-issues.csv              # summary, conflicts, shared lots, off-grid rows
 data/plot-book.csv              # transcription of the plot-book scans; a source
+data/reservations.csv           # named holds; a source. The public map does not print these names
 data/plot-book-review.csv       # generated comparison; do not hand-edit
 web/index.html                  # interactive map; open it from a local web server
 web/cemetery.json               # generated by scripts/build_dataset.py
@@ -220,7 +221,7 @@ Matching rule for `source=both`: same first and last name after swapping order. 
 - `field`, `row`, `lot_number`, `lot_suffix`
 - `lots_per_row` — the working width for that field
 - `numbering` — `restart` or `continuous`
-- `status` — `occupied` or `empty` (`reserved` waits for a named list)
+- `status` — `occupied`, `empty`, or `reserved`. The holder's name is not stored on the plot row
 - `burial_id` — blank when empty; more than one id, separated by semicolons, when several people share the lot
 
 Letter-suffix plots are extra rows, created only when a burial uses that suffix and the lot number sits in that row's block. The base lot is still in the grid. A suffix whose number falls outside the block stays in the burial file and does not get a plot row.
