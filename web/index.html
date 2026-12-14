@@ -265,8 +265,9 @@
       line-height: 1.25;
       margin-left: 2.55rem;
     }
-    #map-detail:empty { display: none; }
-    #map-detail #detail { margin-top: 0; }
+    #map-detail:empty, #field-detail:empty { display: none; }
+    #map-detail #detail, #field-detail #detail { margin-top: 0; }
+    #field-detail:not(:empty) { margin-top: 0.75rem; }
     .grid-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
     .grid-head h2 { margin: 0; font-family: Georgia, serif; }
     .hint { margin: 0; color: var(--muted); font-size: 0.9rem; }
@@ -459,6 +460,18 @@
       return box;
     }
 
+    function placeDetail(node) {
+      const slot = document.querySelector("#field-detail") || document.querySelector("#map-detail");
+      if (slot) {
+        slot.replaceChildren(node);
+        if (slot.id === "field-detail") node.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      const existing = document.querySelector("#detail");
+      if (existing) existing.remove();
+      mainEl.appendChild(node);
+    }
+
     function paragraph(text, className) {
       const el = document.createElement("p");
       if (className) el.className = className;
@@ -616,13 +629,11 @@
         || (review.list_name ? `Unread box, lists: ${review.list_name}` : "Note");
       button.textContent = `${who} — ${placeBits.join(", ")}`;
       button.addEventListener("click", () => {
-        const existing = document.querySelector("#detail");
-        if (existing) existing.remove();
         const nodes = [paragraph(review.detail)];
         if (review.burial_id && byId[review.burial_id]) {
           nodes.push(paragraph(placeLine(byId[review.burial_id]), "source"));
         }
-        mainEl.appendChild(showDetail(who, nodes));
+        placeDetail(showDetail(who, nodes));
       });
       return button;
     }
@@ -669,14 +680,7 @@
       selectedId = names[0] ? names[0].id : "";
       document.querySelectorAll(".plot.selected, .cell.selected").forEach((cell) => cell.classList.remove("selected"));
       if (button) button.classList.add("selected");
-      const node = lotDetail(code, row, plot);
-      const slot = document.querySelector("#map-detail");
-      if (slot) slot.replaceChildren(node);
-      else {
-        const existing = document.querySelector("#detail");
-        if (existing) existing.remove();
-        mainEl.appendChild(node);
-      }
+      placeDetail(lotDetail(code, row, plot));
     }
 
     function fieldBlock(code) {
@@ -1153,6 +1157,10 @@
       }
       mainEl.appendChild(rows);
 
+      const detailSlot = document.createElement("div");
+      detailSlot.id = "field-detail";
+      mainEl.appendChild(detailSlot);
+
       const offSquare = looseMarks(code);
       if (offSquare.length) {
         const marksBox = document.createElement("section");
@@ -1171,17 +1179,37 @@
           const label = `${unknownMarkText(entry)} — ${markPlace(entry)}`;
           button.textContent = entry.note ? `${label}. ${entry.note}` : label;
           button.addEventListener("click", () => {
-            const existing = document.querySelector("#detail");
-            if (existing) existing.remove();
             const reviews = entry.reviewIds.map((id) => reviewsById[id]).filter(Boolean);
             const nodes = reviews.length
               ? reviews.map((review) => paragraph(review.detail))
               : [paragraph(entry.note || label)];
-            mainEl.appendChild(showDetail(label, nodes));
+            placeDetail(showDetail(label, nodes));
           });
           marksBox.appendChild(button);
         });
         mainEl.appendChild(marksBox);
+      }
+
+      const missed = data.people.filter((person) => person.cemetery === "chevra" && person.field === code && (!person.onMap || person.suffix));
+      if (missed.length) {
+        const box = document.createElement("section");
+        box.className = "unplaced";
+        const heading = document.createElement("h3");
+        heading.textContent = "Not on a square";
+        box.appendChild(heading);
+        missed.forEach((person) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "text-btn";
+          button.textContent = `${person.name} — ${placeLine(person)}`;
+          button.addEventListener("click", () => {
+            selectedId = person.id;
+            document.querySelectorAll(".cell.selected").forEach((cell) => cell.classList.remove("selected"));
+            placeDetail(personDetail(person));
+          });
+          box.appendChild(button);
+        });
+        mainEl.appendChild(box);
       }
 
       if (staffOn && staff) {
@@ -1199,29 +1227,8 @@
         }
       }
 
-      const missed = data.people.filter((person) => person.cemetery === "chevra" && person.field === code && (!person.onMap || person.suffix));
-      if (missed.length) {
-        const box = document.createElement("section");
-        box.className = "unplaced";
-        const heading = document.createElement("h3");
-        heading.textContent = "Not on a square";
-        box.appendChild(heading);
-        missed.forEach((person) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "text-btn";
-          button.textContent = `${person.name} — ${placeLine(person)}`;
-          button.addEventListener("click", () => {
-            const existing = document.querySelector("#detail");
-            if (existing) existing.remove();
-            mainEl.appendChild(personDetail(person));
-          });
-          box.appendChild(button);
-        });
-        mainEl.appendChild(box);
-      }
       if (selectedId && byId[selectedId] && byId[selectedId].field === code) {
-        mainEl.appendChild(personDetail(byId[selectedId]));
+        detailSlot.appendChild(personDetail(byId[selectedId]));
         const selected = document.querySelector(".cell.selected");
         if (selected) selected.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
@@ -1268,7 +1275,7 @@
             renderField(entry.field);
             if (!entry.lot) {
               const review = (entry.reviewIds || []).map((id) => reviewsById[id]).find(Boolean);
-              if (review) mainEl.appendChild(showDetail(entry.name, [paragraph(review.detail)]));
+              if (review) placeDetail(showDetail(entry.name, [paragraph(review.detail)]));
               return;
             }
             const plot = data.plots.find((item) => (
@@ -1278,9 +1285,7 @@
               && !item.suffix
             ));
             if (!plot) return;
-            const existing = document.querySelector("#detail");
-            if (existing) existing.remove();
-            mainEl.appendChild(lotDetail(entry.field, Number(entry.row), plot));
+            placeDetail(lotDetail(entry.field, Number(entry.row), plot));
           });
           resultsEl.appendChild(button);
         });
