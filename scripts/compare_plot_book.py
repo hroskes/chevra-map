@@ -6,7 +6,8 @@ Run from the repository root:
 
 Reads data/plot-book.csv and data/burials.csv. Writes data/plot-book-review.csv
 and web/staff.json. Does not change the burial list, the plot grid, or the
-public map. A mark is recorded as ink. It is not a reservation.
+public map. An R is read as reserved and is still to confirm. Any other
+mark is ink. It is not a reservation.
 """
 
 from __future__ import annotations
@@ -16,6 +17,8 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+
+from plot_book_marks import RESERVED_R_SQUARES, mark_is_r
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK_CSV = ROOT / "data" / "plot-book.csv"
@@ -267,6 +270,11 @@ def margin_sentence(entry: dict) -> str:
 def mark_sentence(entry: dict) -> str:
     if not entry["mark"]:
         return ""
+    if mark_is_r(entry["mark"], entry["reading_note"]):
+        return (
+            f" Mark on the page: {entry['mark']}. "
+            "An R is read as reserved. That reading is still to confirm."
+        )
     return f" Mark on the page: {entry['mark']}. Meaning not confirmed."
 
 
@@ -594,7 +602,21 @@ def build(entries: list[dict], burials: list[dict], reservations: list[dict]) ->
     return reviews
 
 
-def staff_payload(entries: list[dict], reviews: list[dict], reservations: list[dict]) -> dict:
+def occupied_squares(burials: list[dict]) -> set[tuple]:
+    keys = set()
+    for burial in burials:
+        if burial["cemetery"] != "chevra" or burial["on_map"] != "yes" or not burial["lot_number"]:
+            continue
+        keys.add((burial["field"], burial["row"], burial["lot_number"], burial["lot_suffix"]))
+    return keys
+
+
+def staff_payload(
+    entries: list[dict],
+    reviews: list[dict],
+    reservations: list[dict],
+    occupied: set[tuple],
+) -> dict:
     by_book = defaultdict(list)
     for review in reviews:
         if review["book_id"]:
@@ -603,7 +625,14 @@ def staff_payload(entries: list[dict], reviews: list[dict], reservations: list[d
     reserved = 0
     for entry in entries:
         reservation = reservation_for(entry, reservations)
-        held = reservation is not None or is_reserved(entry)
+        square = (entry["field"], entry["row"], entry["lot_number"], entry["lot_suffix"])
+        assumed = (
+            entry["entry_kind"] == "box"
+            and bool(entry["lot_number"])
+            and mark_is_r(entry["mark"], entry["reading_note"])
+            and square not in occupied
+        )
+        held = reservation is not None or assumed or is_reserved(entry)
         reserved += int(held)
         staff_entries.append(
             {
@@ -631,7 +660,8 @@ def staff_payload(entries: list[dict], reviews: list[dict], reservations: list[d
     followups = [review["review_id"] for review in reviews if review["follow_up"] == "yes"]
     return {
         "notice": (
-            "Plot-book notes for fields A, B, and R. A mark is ink on the page. "
+            "Plot-book notes for fields A, B, and R. An R is read as reserved "
+            "and is still to confirm. Any other mark is ink on the page. "
             "It is not a reservation. A named hold is marked on the public map "
             "without the person's name. The name is in these notes."
         ),
@@ -674,19 +704,21 @@ def check(entries: list[dict], reviews: list[dict], payload: dict) -> None:
     ]
     if not helene:
         raise SystemExit("Expected the unread Helene margin note to stay unmatched")
-    if payload["reservedCount"] != 1:
-        raise SystemExit(f"Expected one named reservation, found {payload['reservedCount']}")
     if any(is_reserved(entry) for entry in entries):
-        raise SystemExit("A plot-book mark was treated as a reservation")
+        raise SystemExit("The word reserved in the plot book was treated as a reservation")
     held = [entry for entry in payload["entries"] if entry["reserved"]]
+    held_keys = {(entry["field"], entry["row"], entry["lot"], entry["suffix"]) for entry in held}
+    if held_keys != set(RESERVED_R_SQUARES):
+        raise SystemExit(f"Reserved squares changed: {sorted(held_keys)}")
+    named = [entry for entry in held if entry["heldFor"]]
     if (
-        len(held) != 1
-        or held[0]["heldFor"] != "Stan Junker"
-        or held[0]["field"] != "R"
-        or held[0]["row"] != "3"
-        or held[0]["lot"] != "9"
+        len(named) != 1
+        or named[0]["heldFor"] != "Stan Junker"
+        or named[0]["field"] != "R"
+        or named[0]["row"] != "3"
+        or named[0]["lot"] != "9"
     ):
-        raise SystemExit(f"Expected Stan Junker on R row 3 lot 9, found {held}")
+        raise SystemExit(f"Expected Stan Junker on R row 3 lot 9, found {named}")
 
 
 def main() -> None:
@@ -694,7 +726,7 @@ def main() -> None:
     burials = read_csv(BURIAL_CSV)
     reservations = load_reservations()
     reviews = build(entries, burials, reservations)
-    payload = staff_payload(entries, reviews, reservations)
+    payload = staff_payload(entries, reviews, reservations, occupied_squares(burials))
     check(entries, reviews, payload)
     write_csv(REVIEW_CSV, REVIEW_FIELDS, reviews)
     STAFF_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

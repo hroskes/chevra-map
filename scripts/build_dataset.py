@@ -19,11 +19,14 @@ from pathlib import Path
 
 import pdfplumber
 
+from plot_book_marks import RESERVED_R_SQUARES, mark_is_r
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER_PDF = ROOT / "master list of departed poorly formatted.pdf"
 RECENT_PDF = ROOT / "list of departed since 2020 (11-10-26).pdf"
 DATA = ROOT / "data"
 RESERVATIONS = DATA / "reservations.csv"
+PLOT_BOOK = DATA / "plot-book.csv"
 
 RESTART_WIDTH = {
     "A": 14,
@@ -794,6 +797,71 @@ def apply_reservations(plots: list[dict], issues: list[dict]) -> None:
         plot["status"] = "reserved"
 
 
+def apply_plot_book_r(plots: list[dict], issues: list[dict]) -> None:
+    """An R on an empty square is reserved. A burial already there stays occupied.
+
+    The reading is a working assumption. The book name is not copied onto the plot.
+    """
+    if not PLOT_BOOK.exists():
+        return
+    with PLOT_BOOK.open(newline="", encoding="utf-8-sig") as handle:
+        rows = list(csv.DictReader(handle))
+    index = {
+        (plot["field"], plot["row"], plot["lot_number"], plot["lot_suffix"]): plot
+        for plot in plots
+    }
+    seen = set()
+    for row in rows:
+        if row["entry_kind"] != "box" or not row["lot_number"]:
+            continue
+        if not mark_is_r(row["mark"], row["reading_note"]):
+            continue
+        key = (row["field"], row["row"], row["lot_number"], row["lot_suffix"])
+        if key in seen:
+            continue
+        seen.add(key)
+        where = f"{key[0]} row {key[1]} lot {key[2]}{key[3]}"
+        who = row["name_as_written"] or "no name was read"
+        plot = index.get(key)
+        if plot is None:
+            issues.append(
+                {
+                    "severity": "review",
+                    "kind": "reservation",
+                    "source_line": where,
+                    "detail": (
+                        f"An R in the plot book at {where} ({who}) does not fall on a square. "
+                        "The reading is still to confirm."
+                    ),
+                }
+            )
+            continue
+        if plot["status"] == "occupied":
+            issues.append(
+                {
+                    "severity": "review",
+                    "kind": "reservation",
+                    "source_line": where,
+                    "detail": (
+                        f"An R in the plot book at {where} ({who}) is read as reserved. "
+                        "The square already has a burial, so it stays occupied. "
+                        "The reading is still to confirm."
+                    ),
+                }
+            )
+            continue
+        plot["status"] = "reserved"
+    found = tuple(
+        sorted(
+            (plot["field"], plot["row"], plot["lot_number"], plot["lot_suffix"])
+            for plot in plots
+            if plot["status"] == "reserved"
+        )
+    )
+    if found != tuple(sorted(RESERVED_R_SQUARES)):
+        raise SystemExit(f"Reserved squares changed: {found}")
+
+
 def plot_issues(plots: list[dict], burials: list[dict]) -> list[dict]:
     by_id = {burial["burial_id"]: burial for burial in burials}
     issues = []
@@ -965,6 +1033,7 @@ def main() -> None:
             )
     plots = build_plots(burials)
     apply_reservations(plots, issues)
+    apply_plot_book_r(plots, issues)
     issues.extend(plot_issues(plots, burials))
     issues.extend(off_grid_issues(burials))
 

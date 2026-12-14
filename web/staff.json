@@ -1,6 +1,6 @@
 {
-  "notice": "Plot-book notes for fields A, B, and R. A mark is ink on the page. It is not a reservation. A named hold is marked on the public map without the person's name. The name is in these notes.",
-  "reservedCount": 1,
+  "notice": "Plot-book notes for fields A, B, and R. An R is read as reserved and is still to confirm. Any other mark is ink on the page. It is not a reservation. A named hold is marked on the public map without the person's name. The name is in these notes.",
+  "reservedCount": 11,
   "entries": [
     {
       "id": "pb0001",
@@ -177,7 +177,7 @@
       "marginNumber": "",
       "reading": "uncertain",
       "note": "Surname Cohen is clear. The first name was not read. Lot counted up from the written 8.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -430,7 +430,7 @@
       "marginNumber": "",
       "reading": "uncertain",
       "note": "Lot 2 and surname Cohen are clear. The first name was not read. The letter to the right looks like R and was not secure.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -821,7 +821,7 @@
       "marginNumber": "",
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R and the letter itself was not secure. Lot lines up with column I's bottom box.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -2960,7 +2960,7 @@
       "marginNumber": "",
       "reading": "uncertain",
       "note": "Lot 13 is written. Several names are written over each other and struck through. None was securely read. The circled letter looks like R.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -3029,7 +3029,7 @@
       "marginNumber": "",
       "reading": "uncertain",
       "note": "Lot 16 is written. The box is scribbled. No name was read. The circled letter looks like R.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -3121,7 +3121,7 @@
       "marginNumber": "",
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R. Lot lines up with row 1's written 2.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -3489,7 +3489,7 @@
       "marginNumber": "",
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R. Lot lines up with row 1's bottom box.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -3581,7 +3581,7 @@
       "marginNumber": "15",
       "reading": "clear",
       "note": "Name is clear. No date was read. A letter R is written in the box. The right-edge number is 15. The lot lines up with row 1's written 4.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -3765,7 +3765,7 @@
       "marginNumber": "",
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R. The right-edge number is crossed out and was not read. The lot lines up with row 1's written 12.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -3857,7 +3857,7 @@
       "marginNumber": "3",
       "reading": "clear",
       "note": "Name is clear. No date was read. The circled letter looks like R or A and was not secure. The right-edge number is 3. The lot lines up with row 1's written 16.",
-      "reserved": false,
+      "reserved": true,
       "heldFor": "",
       "reservationNote": "",
       "reviewIds": [
@@ -4009,7 +4009,7 @@
       "list_name": "Ruth Cohen",
       "list_date": "8/28/10",
       "list_place": "field A, row 1, lot 13",
-      "detail": "Surname Cohen and the date are clear. The first name looks like Ruth and was not secure. The letter to the right looks like R. Lot counted up from the written 8. The lists have Ruth Cohen at field A, row 1, lot 13, dated 8/28/10. Mark on the page: letter to the right. Meaning not confirmed.",
+      "detail": "Surname Cohen and the date are clear. The first name looks like Ruth and was not secure. The letter to the right looks like R. Lot counted up from the written 8. The lists have Ruth Cohen at field A, row 1, lot 13, dated 8/28/10. Mark on the page: letter to the right. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0005"
     },
     {
@@ -4049,7 +4049,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "Surname Cohen is clear. The first name was not read. Lot counted up from the written 8. The lists have no burial on this lot. Mark on the page: letter R to the right. Meaning not confirmed.",
+      "detail": "Surname Cohen is clear. The first name was not read. Lot counted up from the written 8. The lists have no burial on this lot. Mark on the page: letter R to the right. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0007"
     },
     {
@@ -4269,7 +4269,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "Lot 2 and surname Cohen are clear. The first name was not read. The letter to the right looks like R and was not secure. The lists have no burial on this lot. Mark on the page: letter to the right. Meaning not confirmed.",
+      "detail": "Lot 2 and surname Cohen are clear. The first name was not read. The letter to the right looks like R and was not secure. The lists have no burial on this lot. Mark on the page: letter to the right. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0018"
     },
     {
@@ -4549,7 +4549,7 @@
       "list_name": "Selma Kahn",
       "list_date": "7/22/88",
       "list_place": "field A, row 2, lot 4",
-      "detail": "Surname Kahn and the date Jul 22, 88 are clear. The first name looks like Selma and was not secure. The letter to the right looks like R. Lot lines up with column I's written 4. The lists have Selma Kahn at field A, row 2, lot 4, dated 7/22/88. Mark on the page: letter to the right. Meaning not confirmed.",
+      "detail": "Surname Kahn and the date Jul 22, 88 are clear. The first name looks like Selma and was not secure. The letter to the right looks like R. Lot lines up with column I's written 4. The lists have Selma Kahn at field A, row 2, lot 4, dated 7/22/88. Mark on the page: letter to the right. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0032"
     },
     {
@@ -4609,7 +4609,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "The book writes Ester Fox at field A, row 2, lot 1 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "The book writes Ester Fox at field A, row 2, lot 1 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0035"
     },
     {
@@ -4649,7 +4649,7 @@
       "list_name": "Rosa Kahn",
       "list_date": "3/4/04",
       "list_place": "field A, row 3, lot 13",
-      "detail": "Name is clear. A date looks like 3/4/04 and the year digit was soft. The letter to the right looks like R. Lot lines up with column I. The lists have Rosa Kahn at field A, row 3, lot 13, dated 3/4/04. Mark on the page: letter to the right. Meaning not confirmed.",
+      "detail": "Name is clear. A date looks like 3/4/04 and the year digit was soft. The letter to the right looks like R. Lot lines up with column I. The lists have Rosa Kahn at field A, row 3, lot 13, dated 3/4/04. Mark on the page: letter to the right. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0037"
     },
     {
@@ -4669,7 +4669,7 @@
       "list_name": "Clara Salazar",
       "list_date": "6/18/05",
       "list_place": "field A, row 3, lot 12",
-      "detail": "Name is clear. A date above the box was read as 6/18/05 and as 6/15/05. The letter to the right looks like R. Lot lines up with column I. The lists have Clara Salazar at field A, row 3, lot 12, dated 6/18/05. Mark on the page: letter to the right. Meaning not confirmed.",
+      "detail": "Name is clear. A date above the box was read as 6/18/05 and as 6/15/05. The letter to the right looks like R. Lot lines up with column I. The lists have Clara Salazar at field A, row 3, lot 12, dated 6/18/05. Mark on the page: letter to the right. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0038"
     },
     {
@@ -4889,7 +4889,7 @@
       "list_name": "Henry Cohn",
       "list_date": "6/26/01",
       "list_place": "field A, row 3, lot 3",
-      "detail": "The book reads Henry P. Cohn at field A, row 3, lot 3 (lot inferred). The lists have Henry Cohn at field A, row 3, lot 3. The book has no date on this line. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "The book reads Henry P. Cohn at field A, row 3, lot 3 (lot inferred). The lists have Henry Cohn at field A, row 3, lot 3. The book has no date on this line. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0049"
     },
     {
@@ -6469,7 +6469,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "Lot 13 is written. Several names are written over each other and struck through. None was securely read. The circled letter looks like R. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "Lot 13 is written. Several names are written over each other and struck through. None was securely read. The circled letter looks like R. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0128"
     },
     {
@@ -6529,7 +6529,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "Lot 16 is written. The box is scribbled. No name was read. The circled letter looks like R. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "Lot 16 is written. The box is scribbled. No name was read. The circled letter looks like R. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0131"
     },
     {
@@ -6609,7 +6609,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "The book writes Suzanne Sachs at field R, row 2, lot 2 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "The book writes Suzanne Sachs at field R, row 2, lot 2 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0135"
     },
     {
@@ -6669,7 +6669,7 @@
       "list_name": "Alfred Kleeman",
       "list_date": "6/28/18",
       "list_place": "field R, row 2, lot 5",
-      "detail": "The book reads Alfred Kleeman at field R, row 2, lot 5 (lot inferred). The lists have Alfred Kleeman at field R, row 2, lot 5. The dates agree. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "The book reads Alfred Kleeman at field R, row 2, lot 5 (lot inferred). The lists have Alfred Kleeman at field R, row 2, lot 5. The dates agree. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0138"
     },
     {
@@ -6929,7 +6929,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "The book writes Susan Balaban at field R, row 2, lot 18 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "The book writes Susan Balaban at field R, row 2, lot 18 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0151"
     },
     {
@@ -7009,7 +7009,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "The book writes Tonia London at field R, row 3, lot 4 (lot inferred). The lists have no burial on that lot. Mark on the page: letter R. Meaning not confirmed.",
+      "detail": "The book writes Tonia London at field R, row 3, lot 4 (lot inferred). The lists have no burial on that lot. Mark on the page: letter R. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0155"
     },
     {
@@ -7069,7 +7069,7 @@
       "list_name": "Sylvia Kinzer",
       "list_date": "5/19/2023",
       "list_place": "field R, row 3, lot 7",
-      "detail": "The name looks like Sylvia Kinzer. A line crosses the name; it may be a strikeout or a rule of the box. The circled letter looks like R. No date was read. The right-edge number is 12. The lot lines up with row 1's written 7. The lists have Sylvia Kinzer at field R, row 3, lot 7, dated 5/19/2023. A second number, 12, is written at the right edge. It is not used as the lot. Mark on the page: circled letter; a line crosses the name. Meaning not confirmed.",
+      "detail": "The name looks like Sylvia Kinzer. A line crosses the name; it may be a strikeout or a rule of the box. The circled letter looks like R. No date was read. The right-edge number is 12. The lot lines up with row 1's written 7. The lists have Sylvia Kinzer at field R, row 3, lot 7, dated 5/19/2023. A second number, 12, is written at the right edge. It is not used as the lot. Mark on the page: circled letter; a line crosses the name. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0158"
     },
     {
@@ -7169,7 +7169,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "The book writes Arlene Fleischmann at field R, row 3, lot 12 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "The book writes Arlene Fleischmann at field R, row 3, lot 12 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0163"
     },
     {
@@ -7209,7 +7209,7 @@
       "list_name": "Meyer Schwarz",
       "list_date": "8/22/2023",
       "list_place": "field R, row 3, lot 14",
-      "detail": "The book reads Meyer Schwartz at field R, row 3, lot 14 (lot inferred). The lists have Meyer Schwarz at field R, row 3, lot 14. The names are not the same spelling. The dates agree. A second number, 5, is written at the right edge. It is not used as the lot. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "The book reads Meyer Schwartz at field R, row 3, lot 14 (lot inferred). The lists have Meyer Schwarz at field R, row 3, lot 14. The names are not the same spelling. The dates agree. A second number, 5, is written at the right edge. It is not used as the lot. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0165"
     },
     {
@@ -7249,7 +7249,7 @@
       "list_name": "",
       "list_date": "",
       "list_place": "",
-      "detail": "The book writes Hannah Baer at field R, row 3, lot 16 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. Meaning not confirmed.",
+      "detail": "The book writes Hannah Baer at field R, row 3, lot 16 (lot inferred). The lists have no burial on that lot. Mark on the page: circled letter. An R is read as reserved. That reading is still to confirm.",
       "review_id": "r0167"
     },
     {

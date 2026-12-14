@@ -26,7 +26,7 @@ Leave these bytes unchanged: `cemetery map.png`, `master list of departed poorly
 - A–I restart each row. Lengths: A 14, B 12, C 12, D 13, E 14, F 14, G 16, H 16, I 15.
 - J–O do not restart. K is 14 per row (1–42). L–O are 16 per row (1–48). J matches K except a few stray lines. Keep the printed lot.
 - The schematic draws KK after JJ and LLL after KKK. That place stays unconfirmed. See `open-questions.md`.
-- Lot status is `occupied`, `empty`, or `reserved`. Use `reserved` only when Stanley Hellman, the cemetery, or another named confirmation identifies that lot. Stanley Hellman wrote the plot book. A circled R is a proposed reservation mark in question 14 of `open-questions.md`. Do not mark those lots reserved until that question is answered. Any other mark in the plot book is not a reservation. A living person's name stays off the public map.
+- Lot status is `occupied`, `empty`, or `reserved`. Use `reserved` for a named hold, and for an empty lot whose plot-book mark is read as R. That R is a working assumption in question 14 of `open-questions.md` and is still to confirm. Stanley Hellman wrote the plot book. A lot that already has a burial stays occupied. Any other mark in the plot book is not a reservation. A living person's name stays off the public map. The book name on an R lot stays off the public map too.
 
 ## Records
 

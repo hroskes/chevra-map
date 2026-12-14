@@ -508,7 +508,7 @@
         if (entry.reserved) {
           bits.push(entry.heldFor
             ? `Reserved for ${entry.heldFor}, who is living.`
-            : "The book states a reservation in words.");
+            : "An R on this lot is read as reserved. That reading is still to confirm. The name is not on the public map.");
           if (entry.reservationNote) bits.push(entry.reservationNote);
         }
         entry.reviewIds.forEach((id) => {
