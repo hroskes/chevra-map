@@ -581,13 +581,18 @@
       });
     }
 
-    function bookNotesForLot(code, row, plot) {
+    function bookNotesForLot(code, row, plot, seen) {
       if (!staffOn || !staff) return [];
       return lotEntries(code, row, plot.lot).flatMap((entry) => {
         const reviews = entry.reviewIds
           .map((id) => reviewsById[id])
           .filter((review) => review && review.follow_up === "yes" && review.detail);
-        if (reviews.length) return reviews.map((review) => paragraph(review.detail));
+        if (reviews.length) {
+          reviews.forEach((review) => {
+            if (seen) seen.add(review.review_id);
+          });
+          return reviews.map((review) => paragraph(review.detail));
+        }
         const bits = [];
         if (entry.reserved && entry.reservationNote) {
           bits.push(entry.reservationNote);
@@ -609,6 +614,110 @@
       });
     }
 
+    function extraBurialNotes(plot, seen) {
+      if (!staffOn || !staff) return [];
+      return peopleIn(plot.ids).flatMap((person) => (
+        (reviewsByBurial[person.id] || []).flatMap((review) => {
+          if (!review.detail || review.detail === "The plot book matches.") return [];
+          if (seen.has(review.review_id)) return [];
+          seen.add(review.review_id);
+          return [paragraph(review.detail)];
+        })
+      ));
+    }
+
+    function drawnPlot(field, row, lot) {
+      if (!field || row === "" || row == null || lot === "" || lot == null) return null;
+      return data.plots.find((plot) => (
+        plot.field === field
+        && plot.row === Number(row)
+        && plot.lot === Number(lot)
+        && !plot.suffix
+      )) || null;
+    }
+
+    function ensureField(code) {
+      if (!code) return;
+      if (view.name !== "field" || view.code !== code) renderField(code);
+    }
+
+    function showSquare(code, row, plot) {
+      const names = peopleIn(plot.ids);
+      selectedId = names[0] ? names[0].id : "";
+      ensureField(code);
+      const button = document.getElementById(`lot-${code}-${row}-${plot.lot}`);
+      openPlot(code, row, plot, button);
+    }
+
+    function showUnplaced(person) {
+      selectedId = person.id;
+      if (person.field && person.cemetery === "chevra") {
+        if (view.name !== "field" || view.code !== person.field) renderField(person.field);
+        else {
+          document.querySelectorAll(".cell.selected").forEach((cell) => cell.classList.remove("selected"));
+          placeDetail(personDetail(person));
+        }
+        return;
+      }
+      renderNav("");
+      mainEl.replaceChildren(personDetail(person));
+    }
+
+    function markDetail(entry) {
+      const reviews = entry.reviewIds.map((id) => reviewsById[id]).filter(Boolean);
+      const label = `${unknownMarkText(entry)} — ${markPlace(entry)}`;
+      const nodes = reviews.length
+        ? reviews.map((review) => paragraph(review.detail))
+        : [paragraph(entry.note || label)];
+      return showDetail(label, nodes);
+    }
+
+    function showMark(entry) {
+      selectedId = "";
+      ensureField(entry.field);
+      document.querySelectorAll(".cell.selected").forEach((cell) => cell.classList.remove("selected"));
+      placeDetail(markDetail(entry));
+    }
+
+    function isFieldOnly(review) {
+      return !review.row && !review.lot_number && !review.burial_id;
+    }
+
+    function fieldNoteButton(text, code) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "text-btn";
+      button.textContent = text;
+      button.addEventListener("click", () => renderField(code));
+      return button;
+    }
+
+    function openFollowup(review) {
+      const bookPlot = !review.lot_suffix && drawnPlot(review.field, review.row, review.lot_number);
+      if (bookPlot) {
+        showSquare(review.field, Number(review.row), bookPlot);
+        return;
+      }
+      const person = review.burial_id && byId[review.burial_id];
+      if (person && person.cemetery === "chevra" && person.onMap && !person.suffix) {
+        const plot = drawnPlot(person.field, person.row, person.lot);
+        if (plot) {
+          showSquare(person.field, Number(person.row), plot);
+          return;
+        }
+      }
+      if (person && person.cemetery === "chevra" && person.field) {
+        showUnplaced(person);
+        return;
+      }
+      const entry = review.book_id && entryById[review.book_id];
+      if (entry && (entry.row || entry.lot || entry.mark || entry.struck)) {
+        showMark(entry);
+        return;
+      }
+      if (review.field) renderField(review.field);
+    }
+
     function followupButton(review) {
       const button = document.createElement("button");
       button.type = "button";
@@ -620,13 +729,7 @@
         || ((review.kind === "list_only" || review.kind === "list_unplaced") ? review.list_name : "")
         || (review.list_name ? `Unread box, lists: ${review.list_name}` : "Note");
       button.textContent = `${who} — ${placeBits.join(", ")}`;
-      button.addEventListener("click", () => {
-        const nodes = [paragraph(review.detail)];
-        if (review.burial_id && byId[review.burial_id]) {
-          nodes.push(paragraph(placeLine(byId[review.burial_id]), "source"));
-        }
-        placeDetail(showDetail(who, nodes));
-      });
+      button.addEventListener("click", () => openFollowup(review));
       return button;
     }
 
@@ -663,7 +766,9 @@
         ]);
         node = showDetail(`Field ${code}, row ${row}, lot ${plot.lot}`, nodes);
       }
-      bookNotesForLot(code, row, plot).forEach((item) => node.appendChild(item));
+      const seen = new Set();
+      bookNotesForLot(code, row, plot, seen).forEach((item) => node.appendChild(item));
+      extraBurialNotes(plot, seen).forEach((item) => node.appendChild(item));
       return node;
     }
 
@@ -1064,7 +1169,12 @@
           .forEach((entry) => section.appendChild(paragraph(entry.note, "source")));
         staff.reviews
           .filter((review) => review.follow_up === "yes" && review.field === code)
-          .forEach((review) => section.appendChild(followupButton(review)));
+          .forEach((review) => {
+            const button = isFieldOnly(review)
+              ? fieldNoteButton(review.detail, code)
+              : followupButton(review);
+            section.appendChild(button);
+          });
         mainEl.appendChild(section);
       });
     }
@@ -1116,6 +1226,7 @@
           const button = document.createElement("button");
           button.type = "button";
           button.className = `cell${plot.status === "occupied" ? " occupied" : ""}${plot.status === "reserved" || bookReserved(code, row, plot.lot) ? " reserved" : ""}`;
+          button.id = `lot-${code}-${row}-${plot.lot}`;
           const number = document.createElement("span");
           number.className = "lot-no";
           number.textContent = String(plot.lot);
@@ -1171,11 +1282,9 @@
           const label = `${unknownMarkText(entry)} — ${markPlace(entry)}`;
           button.textContent = label;
           button.addEventListener("click", () => {
-            const reviews = entry.reviewIds.map((id) => reviewsById[id]).filter(Boolean);
-            const nodes = reviews.length
-              ? reviews.map((review) => paragraph(review.detail))
-              : [paragraph(entry.note || label)];
-            placeDetail(showDetail(label, nodes));
+            selectedId = "";
+            document.querySelectorAll(".cell.selected").forEach((cell) => cell.classList.remove("selected"));
+            placeDetail(markDetail(entry));
           });
           marksBox.appendChild(button);
         });
@@ -1205,15 +1314,26 @@
       }
 
       if (staffOn && staff) {
-        const notes = staff.entries.filter((entry) => entry.field === code && entry.entryKind === "page_note" && entry.reading === "clear");
-        const items = staff.reviews.filter((review) => review.follow_up === "yes" && review.field === code);
-        if (notes.length || items.length) {
+        const notes = staff.entries.filter((entry) => entry.field === code && entry.entryKind === "page_note");
+        const fieldOnly = staff.reviews.filter((review) => (
+          review.follow_up === "yes"
+          && review.field === code
+          && isFieldOnly(review)
+          && review.kind !== "page_note"
+        ));
+        const items = staff.reviews.filter((review) => (
+          review.follow_up === "yes"
+          && review.field === code
+          && !isFieldOnly(review)
+        ));
+        if (notes.length || fieldOnly.length || items.length) {
           const box = document.createElement("section");
           box.className = "unplaced";
           const heading = document.createElement("h3");
           heading.textContent = "Plot book";
           box.appendChild(heading);
           notes.forEach((entry) => box.appendChild(paragraph(entry.note, "source")));
+          fieldOnly.forEach((review) => box.appendChild(paragraph(review.detail, "source")));
           items.forEach((review) => box.appendChild(followupButton(review)));
           mainEl.appendChild(box);
         }
@@ -1263,21 +1383,15 @@
           button.textContent = `${entry.name} — plot book, ${where}`;
           button.addEventListener("click", () => {
             selectedId = "";
-            if (!entry.field) return;
-            renderField(entry.field);
-            if (!entry.lot) {
-              const review = (entry.reviewIds || []).map((id) => reviewsById[id]).find(Boolean);
-              if (review) placeDetail(showDetail(entry.name, [paragraph(review.detail)]));
+            const review = (entry.reviewIds || []).map((id) => reviewsById[id]).find(Boolean);
+            if (review) {
+              openFollowup(review);
               return;
             }
-            const plot = data.plots.find((item) => (
-              item.field === entry.field
-              && item.row === Number(entry.row)
-              && item.lot === Number(entry.lot)
-              && !item.suffix
-            ));
-            if (!plot) return;
-            placeDetail(lotDetail(entry.field, Number(entry.row), plot));
+            if (!entry.field) return;
+            const plot = !entry.suffix && drawnPlot(entry.field, entry.row, entry.lot);
+            if (plot) showSquare(entry.field, Number(entry.row), plot);
+            else renderField(entry.field);
           });
           resultsEl.appendChild(button);
         });
