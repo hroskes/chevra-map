@@ -1,3 +1,5 @@
 *.pyc
 # Rebuilt by scripts/build_pdf.py. The two source PDFs at the repository root stay tracked.
 print/chevra-ahavas-chesed.pdf
+# Copied into the Pages artifact by the build workflow. The source stays at the repo root.
+web/open-questions.md

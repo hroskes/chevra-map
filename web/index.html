@@ -306,6 +306,42 @@
     }
     .swatch.filled { background: var(--occupied); border-color: var(--occupied); }
     .swatch.reserved { background: var(--empty); box-shadow: inset 0 0 0 2px var(--gold); }
+    .questions { max-width: 42rem; }
+    .questions h1, .questions h2, .questions h3, .questions h4 {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .questions h1 { margin: 0 0 0.6rem; font-size: 1.55rem; }
+    .questions h2 { margin: 1.5rem 0 0.45rem; font-size: 1.28rem; }
+    .questions h3 { margin: 1.2rem 0 0.35rem; font-size: 1.08rem; }
+    .questions h4 { margin: 1rem 0 0.25rem; font-size: 1rem; }
+    .questions p { margin: 0.45rem 0; }
+    .questions ul, .questions ol { margin: 0.35rem 0 0.7rem; padding-left: 1.3rem; }
+    .questions li { margin: 0.28rem 0; }
+    .questions a { color: var(--blue); }
+    .questions code {
+      font-size: 0.88em;
+      background: white;
+      padding: 0.05rem 0.28rem;
+      border-radius: 3px;
+    }
+    .questions .table-scroll { overflow-x: auto; margin: 0.5rem 0 0.8rem; }
+    .questions table {
+      border-collapse: collapse;
+      width: max-content;
+      min-width: 100%;
+      background: white;
+      font-size: 0.92rem;
+    }
+    .questions th, .questions td {
+      border: 1px solid var(--line);
+      padding: 0.32rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+    .questions th { background: #fff8ea; }
     @media (max-width: 800px) {
       .layout { grid-template-columns: 1fr; }
       main { order: 1; }
@@ -320,7 +356,7 @@
     <p class="banner">First schematic, not a survey. The map follows the source photo: entrance at the top, row 1 toward the entrance, lot 1 on the left. An empty square has no name in the lists. A gold outline marks a reserved lot. The name of a living person is not shown here. KK is drawn after JJ, and LLL after KKK. That place is still an assumption.</p>
     <label class="staff-toggle">
       <input id="staff" type="checkbox">
-      Staff view
+      Internal view
     </label>
     <p id="staff-banner" class="banner" hidden></p>
     <label for="q">Find a person</label>
@@ -351,6 +387,7 @@
     let staffOn = false;
     let staff = null;
     let staffByLot = {};
+    let questionsMarkdown = null;
     let entryById = {};
     let reviewsById = {};
     let reviewsByBurial = {};
@@ -426,7 +463,7 @@
 
     function showStaffBanner() {
       staffBanner.hidden = false;
-      staffBanner.textContent = `${staff.notice} The switch is remembered in this browser. It is not a lock. Until sign-in exists, the staff file is on this public site.`;
+      staffBanner.textContent = `${staff.notice} The switch is remembered in this browser. It is not a lock. Until sign-in exists, the internal notes are on this public site.`;
     }
 
     function lotEntries(code, row, lot) {
@@ -714,6 +751,170 @@
       return button;
     }
 
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function inlineMarkdown(text) {
+      const tokens = [];
+      const stash = (html) => {
+        tokens.push(html);
+        return `\u0000${tokens.length - 1}\u0000`;
+      };
+      const withCode = text.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${escapeHtml(code)}</code>`));
+      const withLinks = withCode.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+        if (!/^#[A-Za-z0-9_-]+$/.test(href)) return stash(escapeHtml(label));
+        return stash(`<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`);
+      });
+      const escaped = escapeHtml(withLinks).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return escaped.replace(/\u0000(\d+)\u0000/g, (_, index) => tokens[Number(index)]);
+    }
+
+    function headingId(text) {
+      const numbered = text.match(/^(\d+)\./);
+      if (numbered) return `q${numbered[1]}`;
+      const slug = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      return `s-${slug || "section"}`;
+    }
+
+    function splitTableRow(line) {
+      return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
+    }
+
+    function isTableRule(line) {
+      const cells = splitTableRow(line);
+      return cells.length > 0 && cells.every((cell) => /^:?-+:?$/.test(cell));
+    }
+
+    function renderTable(lines) {
+      const wrap = document.createElement("div");
+      wrap.className = "table-scroll";
+      const table = document.createElement("table");
+      const body = document.createElement("tbody");
+      lines.filter((line) => !isTableRule(line)).forEach((line, index) => {
+        const row = document.createElement("tr");
+        splitTableRow(line).forEach((cell) => {
+          const el = document.createElement(index === 0 ? "th" : "td");
+          el.innerHTML = inlineMarkdown(cell);
+          row.appendChild(el);
+        });
+        if (index === 0) {
+          const head = document.createElement("thead");
+          head.appendChild(row);
+          table.appendChild(head);
+        } else {
+          body.appendChild(row);
+        }
+      });
+      if (body.childElementCount) table.appendChild(body);
+      wrap.appendChild(table);
+      return wrap;
+    }
+
+    function renderMarkdown(root, source) {
+      const lines = source.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+      let index = 0;
+      while (index < lines.length) {
+        const line = lines[index];
+        if (!line.trim()) {
+          index += 1;
+          continue;
+        }
+        const heading = line.match(/^(#{1,4}) (.+)$/);
+        if (heading) {
+          const el = document.createElement(`h${heading[1].length}`);
+          el.id = headingId(heading[2]);
+          el.innerHTML = inlineMarkdown(heading[2]);
+          root.appendChild(el);
+          index += 1;
+          continue;
+        }
+        if (line.startsWith("|")) {
+          const block = [];
+          while (index < lines.length && lines[index].startsWith("|")) {
+            block.push(lines[index]);
+            index += 1;
+          }
+          root.appendChild(renderTable(block));
+          continue;
+        }
+        const bullet = /^- /.test(line);
+        const ordered = /^\d+\. /.test(line);
+        if (bullet || ordered) {
+          const list = document.createElement(ordered ? "ol" : "ul");
+          while (index < lines.length) {
+            if (!lines[index].trim()) {
+              let look = index + 1;
+              while (look < lines.length && !lines[look].trim()) look += 1;
+              const continues = ordered ? /^\d+\. /.test(lines[look] || "") : /^- /.test(lines[look] || "");
+              if (!continues) break;
+              index = look;
+            }
+            const item = ordered ? lines[index].match(/^(\d+)\. (.+)$/) : lines[index].match(/^- (.+)$/);
+            if (!item) break;
+            const li = document.createElement("li");
+            if (ordered) li.value = Number(item[1]);
+            li.innerHTML = inlineMarkdown(item[ordered ? 2 : 1]);
+            list.appendChild(li);
+            index += 1;
+          }
+          if (ordered && list.firstElementChild) list.start = list.firstElementChild.value;
+          root.appendChild(list);
+          continue;
+        }
+        const paragraphLines = [];
+        while (
+          index < lines.length
+          && lines[index].trim()
+          && !lines[index].startsWith("|")
+          && !/^#{1,4} /.test(lines[index])
+          && !/^- /.test(lines[index])
+          && !/^\d+\. /.test(lines[index])
+        ) {
+          paragraphLines.push(lines[index].trim());
+          index += 1;
+        }
+        const el = document.createElement("p");
+        el.innerHTML = inlineMarkdown(paragraphLines.join(" "));
+        root.appendChild(el);
+      }
+    }
+
+    function loadQuestions() {
+      if (questionsMarkdown !== null) return Promise.resolve(questionsMarkdown);
+      const fetchText = (url) => fetch(url).then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.text();
+      });
+      return fetchText("open-questions.md").catch(() => fetchText("../open-questions.md")).then((text) => {
+        questionsMarkdown = text;
+        return text;
+      });
+    }
+
+    function renderQuestions() {
+      view = { name: "questions" };
+      renderNav("");
+      mainEl.replaceChildren();
+      mainEl.appendChild(paragraph("From open-questions.md. This page is not on the public map.", "hint"));
+      const article = document.createElement("article");
+      article.className = "questions";
+      article.textContent = "Loading the open questions.";
+      mainEl.appendChild(article);
+      loadQuestions().then((text) => {
+        if (view.name !== "questions") return;
+        article.replaceChildren();
+        renderMarkdown(article, text);
+      }).catch(() => {
+        if (view.name !== "questions") return;
+        article.textContent = "The open questions did not load.";
+      });
+    }
+
     function renderNav(active) {
       navEl.replaceChildren();
       ["single-early", "single-late", "double", "triple"].forEach((band) => {
@@ -734,6 +935,13 @@
         if (view.name === "book") book.setAttribute("aria-pressed", "true");
         book.addEventListener("click", renderBook);
         navEl.appendChild(book);
+        const questions = document.createElement("button");
+        questions.type = "button";
+        questions.className = "text-btn";
+        questions.textContent = "Open questions";
+        if (view.name === "questions") questions.setAttribute("aria-pressed", "true");
+        questions.addEventListener("click", renderQuestions);
+        navEl.appendChild(questions);
       }
       const back = document.createElement("button");
       back.type = "button";
@@ -951,20 +1159,21 @@
       if (!data) return;
       if (view.name === "field") renderField(view.code);
       else if (view.name === "book" && staffOn) renderBook();
+      else if (view.name === "questions" && staffOn) renderQuestions();
       else renderOverview();
     }
 
     staffToggle.addEventListener("change", () => {
       if (!staffToggle.checked) {
-        localStorage.setItem("chevra-staff-view", "0");
+        localStorage.setItem("chevra-internal-view", "0");
         staffOn = false;
         staffBanner.hidden = true;
-        if (view.name === "book") renderOverview();
+        if (view.name === "book" || view.name === "questions") renderOverview();
         else renderCurrent();
         renderResults();
         return;
       }
-      localStorage.setItem("chevra-staff-view", "1");
+      localStorage.setItem("chevra-internal-view", "1");
       const ready = staff ? Promise.resolve() : loadStaff();
       ready.then(() => {
         staffOn = true;
@@ -973,14 +1182,17 @@
         renderResults();
       }).catch(() => {
         staffToggle.checked = false;
-        localStorage.setItem("chevra-staff-view", "0");
+        localStorage.setItem("chevra-internal-view", "0");
         staffOn = false;
         staffBanner.hidden = false;
-        staffBanner.textContent = "The staff notes did not load.";
+        staffBanner.textContent = "The internal notes did not load.";
       });
     });
 
-    const wantStaff = localStorage.getItem("chevra-staff-view") === "1";
+    const storedView = localStorage.getItem("chevra-internal-view");
+    const wantStaff = storedView === null
+      ? localStorage.getItem("chevra-staff-view") === "1"
+      : storedView === "1";
     staffToggle.checked = wantStaff;
 
     fetch("cemetery.json")
@@ -1008,10 +1220,10 @@
           return;
         }
         staffToggle.checked = false;
-        localStorage.setItem("chevra-staff-view", "0");
+        localStorage.setItem("chevra-internal-view", "0");
         staffOn = false;
         staffBanner.hidden = false;
-        staffBanner.textContent = "The staff notes did not load.";
+        staffBanner.textContent = "The internal notes did not load.";
         renderOverview();
         searchEl.addEventListener("input", renderResults);
       });

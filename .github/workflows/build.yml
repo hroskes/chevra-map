@@ -66,6 +66,10 @@ jobs:
           if-no-files-found: error
           path: print/chevra-ahavas-chesed.pdf
 
+      - name: Copy the open questions onto the site
+        if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: cp open-questions.md web/open-questions.md
+
       - name: Upload the website
         if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
