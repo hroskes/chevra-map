@@ -108,7 +108,7 @@ A visit can confirm a name or see an empty space. It cannot decode a mark other 
 
 Three pages are transcribed in `data/plot-book.csv`. Field A is `Stanley book scans/Scan_20261207_210842.jpg`, field B is `Scan_20261207_210905.jpg`, and field R is `Scan_20261207_211203.jpg`. A doubtful reading stays uncertain. The comparison is `data/plot-book-review.csv`.
 
-An R is [question 14](#q14). The maps use that reading, and it is still to confirm. The other marks are still unexplained, and the same kinds of marks sit on graves that already have a burial: an X, a green hatch across two boxes on field A, strikeouts, a filled circle, and a circle over part of a date. The filled circle is by Robert Wolfson, field R, row 2, inferred lot 14. The circle on a date is Walter Straus, field R, row 1, lot 6.
+An R is [question 14](#q14). The maps use that reading, and it is still to confirm. The other marks are still unexplained, and the same kinds of marks sit on graves that already have a burial: an X, a green hatch across two boxes on field A, strikeouts, a filled circle, and a circle over part of a date. The filled circle is by Robert Wolfson, field R, row 2, inferred lot 14. The circle on a date is Walter Straus, field R, row 1, lot 6. Internal view draws each of these marks on its square. A circled X, a plain X, or a hatch with no lot number is listed under that field. The public map does not show them.
 
 Readings still to confirm:
 

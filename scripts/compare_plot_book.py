@@ -651,6 +651,7 @@ def staff_payload(
                 "marginNumber": entry["margin_number"],
                 "reading": entry["reading"],
                 "note": entry["reading_note"],
+                "markIsR": mark_is_r(entry["mark"], entry["reading_note"]),
                 "reserved": held,
                 "heldFor": reservation["held_for"] if reservation else "",
                 "reservationNote": reservation["note"] if reservation else "",
@@ -661,9 +662,10 @@ def staff_payload(
     return {
         "notice": (
             "Plot-book notes for fields A, B, and R. An R is read as reserved "
-            "and is still to confirm. Any other mark is ink on the page. "
-            "It is not a reservation. A named hold is marked on the public map "
-            "without the person's name. The name is in these notes."
+            "and is still to confirm. Any other mark is shown on its square "
+            "in this view, or listed under the field when the box has no lot "
+            "number. It is not a reservation. A named hold is marked on the "
+            "public map without the person's name. The name is in these notes."
         ),
         "reservedCount": reserved,
         "entries": staff_entries,
@@ -719,6 +721,16 @@ def check(entries: list[dict], reviews: list[dict], payload: dict) -> None:
         or named[0]["lot"] != "9"
     ):
         raise SystemExit(f"Expected Stan Junker on R row 3 lot 9, found {named}")
+    by_id = {entry["id"]: entry for entry in payload["entries"]}
+    circled_x = by_id["pb0016"]
+    plain_x = by_id["pb0057"]
+    fox = by_id["pb0036"]
+    if circled_x["markIsR"] or "X" not in circled_x["mark"] or not circled_x["suffix"]:
+        raise SystemExit("The field A lot 5A circled X should stay an unexplained mark")
+    if plain_x["markIsR"] or plain_x["mark"] != "X" or plain_x["lot"]:
+        raise SystemExit("The field B X box should stay an unexplained mark with no lot")
+    if not fox["markIsR"]:
+        raise SystemExit("Ester Fox's circled letter should stay an R")
 
 
 def main() -> None:
