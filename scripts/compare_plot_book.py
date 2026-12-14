@@ -198,20 +198,6 @@ def list_when(burial: dict) -> str:
     return burial["date_raw"] or burial["date_iso"] or "no date"
 
 
-def book_where(entry: dict) -> str:
-    if not entry["lot_number"]:
-        if entry["entry_kind"] == "margin":
-            return "not in a numbered box"
-        return "no lot number written"
-    lot = f"{entry['lot_number']}{entry['lot_suffix']}"
-    where = f"field {entry['field']}, row {entry['row']}, lot {lot}"
-    if entry["lot_basis"] == "inferred":
-        return where + " (lot inferred)"
-    if entry["lot_basis"] == "written":
-        return where + " (lot written)"
-    return where
-
-
 def same_square(entry: dict, burial: dict) -> bool:
     return (
         entry["field"] == burial["field"]
@@ -258,24 +244,121 @@ def date_sentence(entry: dict, burial: dict) -> str:
     return f"The book date reads {entry['date_as_written']}. The lists have {list_when(burial)}."
 
 
+def sentences(text: str) -> list[str]:
+    cleaned = re.sub(r"\s+", " ", text or "").strip()
+    if not cleaned:
+        return []
+    return [part.strip() for part in re.split(r"(?<=[.])\s+(?=[A-Z])", cleaned) if part.strip()]
+
+
+def say(*parts: str) -> str:
+    return re.sub(r"\s+", " ", " ".join(part.strip() for part in parts if part and part.strip())).strip()
+
+
+def boilerplate_sentence(sentence: str) -> bool:
+    lowered = sentence.lower().rstrip(".")
+    if re.match(r"^name\b", lowered) and re.search(r"\b(are|is) clear$", lowered):
+        return True
+    if lowered in {"the date is clear", "name and date are clear"}:
+        return True
+    if re.match(r"^(the )?lot (\d+\s+)?(counted up|lines up)\b", lowered):
+        return True
+    return False
+
+
+def restates_book_name(sentence: str, name: str) -> bool:
+    if not name or name.lower() not in sentence.lower():
+        return False
+    remainder = sentence.lower().replace(name.lower(), " ")
+    remainder = re.sub(r"\b(the|name|reads|read|is|are|clear|book|says|a|an)\b", " ", remainder)
+    return re.sub(r"[^a-z]+", "", remainder) == ""
+
+
+def extra_note(entry: dict) -> str:
+    name = entry.get("name_as_written") or ""
+    kept = []
+    for sentence in sentences(entry.get("reading_note") or ""):
+        if boilerplate_sentence(sentence) or restates_book_name(sentence, name):
+            continue
+        kept.append(sentence)
+    return " ".join(kept)
+
+
 def margin_sentence(entry: dict) -> str:
-    if not entry["margin_number"]:
+    number = entry.get("margin_number") or ""
+    if not number:
+        return ""
+    if number in (entry.get("reading_note") or ""):
         return ""
     return (
-        f" A second number, {entry['margin_number']}, is written at the right edge. "
+        f"A second number, {number}, is written at the right edge. "
         "It is not used as the lot."
     )
 
 
+def mark_already_described(entry: dict) -> bool:
+    note = (entry.get("reading_note") or "").lower()
+    mark = (entry.get("mark") or "").strip().lower()
+    if not note or not mark:
+        return False
+    parts = [part.strip() for part in re.split(r"[;,]", mark) if part.strip()]
+
+    def hit(part: str) -> bool:
+        if part in note:
+            return True
+        if part == "x":
+            return re.search(r"\bx\b", note) is not None
+        words = [
+            word
+            for word in re.findall(r"[a-z]+", part)
+            if word not in {"to", "the", "a", "an", "of", "on", "at", "and"} and len(word) > 2
+        ]
+        return any(word in note for word in words)
+
+    return bool(parts) and all(hit(part) for part in parts)
+
+
 def mark_sentence(entry: dict) -> str:
-    if not entry["mark"]:
+    mark = (entry.get("mark") or "").strip()
+    if not mark:
         return ""
-    if mark_is_r(entry["mark"], entry["reading_note"]):
-        return (
-            f" Mark on the page: {entry['mark']}. "
-            "An R is read as reserved. That reading is still to confirm."
-        )
-    return f" Mark on the page: {entry['mark']}. Meaning not confirmed."
+    bits = []
+    if not mark_already_described(entry):
+        bits.append(f"Mark: {mark}.")
+    note = entry.get("reading_note") or ""
+    if mark_is_r(mark, note) and "still to confirm" not in note.lower():
+        bits.append("An R is read as reserved. That reading is still to confirm.")
+    return " ".join(bits)
+
+
+def date_unsettled(note: str) -> bool:
+    if re.search(r"\bread as\b.+\band as\b", note, re.I):
+        return True
+    for sentence in sentences(note):
+        lowered = sentence.lower()
+        if not re.search(r"\b(date|day|year|month)\b", lowered):
+            continue
+        if re.search(r"\b(not agreed|not secure|was not read|not read)\b", lowered):
+            return True
+    return False
+
+
+def date_news(entry: dict, burial: dict | None) -> str:
+    if not burial:
+        return ""
+    sentence = date_sentence(entry, burial)
+    if sentence in {"The dates agree.", "The book has no date on this line."}:
+        return ""
+    return sentence
+
+
+def list_date_clause(entry: dict, burial: dict | None) -> str:
+    if not burial or not date_unsettled(entry.get("reading_note") or ""):
+        return ""
+    when = list_when(burial)
+    if not when or when == "no date":
+        return ""
+    return f"The lists use {when}."
 
 
 def load_reservations() -> list[dict]:
@@ -336,57 +419,62 @@ def full_name_matches(entry: dict, by_name: dict) -> list[dict]:
 
 def compare_clear_pair(entry: dict, burial: dict) -> dict:
     how = agreement(entry, burial)
-    book = parse_date(entry["date_as_written"])
-    listed = list_date(burial)
-    conflict = dates_conflict(book, listed)
     who = display_name(burial)
-    where = place(burial)
-    lead = f"The book reads {entry['name_as_written'] or 'an empty box'} at {book_where(entry)}."
-    extra = margin_sentence(entry) + mark_sentence(entry)
-    if how == "full" and conflict:
-        detail = (
-            f"{lead} The lists have {who} at {where}. {date_sentence(entry, burial)}{extra}"
-        )
+    note = extra_note(entry)
+    dates = date_news(entry, burial)
+    mark = mark_sentence(entry)
+    margin = margin_sentence(entry)
+    if how == "full" and dates_conflict(parse_date(entry["date_as_written"]), list_date(burial)):
+        detail = say(note, dates, mark, margin)
         return blank_review(entry, "date_diff", True, detail, burial)
     if how == "full":
-        detail = f"{lead} The lists have {who} at {where}. {date_sentence(entry, burial)}{extra}"
+        detail = say(note, dates, mark, margin) or "The plot book matches."
         return blank_review(entry, "same", bool(entry["mark"]), detail, burial)
     if how == "last_only":
-        detail = (
-            f"{lead} No first name was read. The lists have {who} at {where}. "
-            f"{date_sentence(entry, burial)}{extra}"
-        )
+        lead = ""
+        if "first name" not in (entry.get("reading_note") or "").lower():
+            lead = "No first name was read."
+        detail = say(lead, note, f"The lists have {who}.", dates, mark, margin)
         return blank_review(entry, "surname_only", True, detail, burial)
-    detail = (
-        f"{lead} The lists have {who} at {where}. The names are not the same spelling. "
-        f"{date_sentence(entry, burial)}{extra}"
+    detail = say(
+        f"The book reads {entry['name_as_written']}.",
+        f"The lists have {who}.",
+        note,
+        dates,
+        mark,
+        margin,
     )
     return blank_review(entry, "name_diff", True, detail, burial)
 
 
 def uncertain_detail(entry: dict, burial: dict | None, matches: list[dict]) -> str:
-    lead = entry["reading_note"] or "The reading is uncertain."
-    if burial:
-        lead += f" The lists have {display_name(burial)} at {place(burial)}, dated {list_when(burial)}."
+    parts = [entry["reading_note"] or "The reading is uncertain."]
+    if burial and entry["lot_number"] and burial["lot_number"] and not same_square(entry, burial):
+        parts.append(f"The lists have {display_name(burial)} at {place(burial)}.")
+    elif burial:
+        parts.append(list_date_clause(entry, burial))
     elif matches:
         found = "; ".join(f"{display_name(person)} at {place(person)}" for person in matches)
-        lead += f" A similar name in the lists, not treated as the same person: {found}."
+        parts.append(f"A similar name in the lists, not treated as the same person: {found}.")
     elif entry["name_as_written"] and entry["lot_number"]:
-        lead += " The lists have no burial on this lot."
-    lead += margin_sentence(entry)
-    lead += mark_sentence(entry)
-    return lead
+        parts.append("The lists have no burial on this lot.")
+    parts.append(margin_sentence(entry))
+    parts.append(mark_sentence(entry))
+    return say(*parts)
 
 
 def reviews_for(entry: dict, occupants: list[dict], by_name: dict, reservations: list[dict]) -> list[dict]:
     reservation = reservation_for(entry, reservations)
     if reservation:
-        detail = (
-            f"{reservation['held_for']} is living and reserved this lot. {reservation['note']} "
-            f"The plot book writes {entry['name_as_written'] or 'a name'} at {book_where(entry)}. "
-            f"{entry['reading_note']} The lists have no burial on this lot. "
-            "The public map marks the square reserved and does not print the name."
-        )
+        fresh = [
+            sentence
+            for sentence in sentences(entry["reading_note"])
+            if not boilerplate_sentence(sentence) and sentence.rstrip(".") not in reservation["note"]
+        ]
+        lead = ""
+        if "reserved" not in reservation["note"].lower():
+            lead = f"{reservation['held_for']} is living and reserved this lot."
+        detail = say(lead, reservation["note"], " ".join(fresh))
         return [blank_review(entry, "reserved", False, detail)]
 
     if entry["entry_kind"] == "page_note":
@@ -414,10 +502,10 @@ def reviews_for(entry: dict, occupants: list[dict], by_name: dict, reservations:
                     entry,
                     "book_empty",
                     True,
-                    (
-                        f"The book box at {book_where(entry)} has no name. "
-                        f"The lists have {display_name(person)} there, dated {list_when(person)}."
-                        f"{mark_sentence(entry)}"
+                    say(
+                        entry["reading_note"] or "The book box has no name.",
+                        f"The lists have {display_name(person)}, dated {list_when(person)}.",
+                        mark_sentence(entry),
                     ),
                     person,
                 )
@@ -431,17 +519,18 @@ def reviews_for(entry: dict, occupants: list[dict], by_name: dict, reservations:
         if len(matches) == 1:
             person = matches[0]
             if person["lot_number"]:
-                detail = (
-                    f"The book writes {entry['name_as_written']}"
-                    f"{', dated ' + entry['date_as_written'] if entry['date_as_written'] else ''}, "
-                    f"and does not write a lot number. {entry['reading_note']} "
-                    f"The lists have {display_name(person)} at {place(person)}, dated {list_when(person)}."
+                detail = say(
+                    extra_note(entry) or f"The book writes {entry['name_as_written']} and does not write a lot number.",
+                    date_news(entry, person),
+                    list_date_clause(entry, person),
+                    mark_sentence(entry),
                 )
                 return [blank_review(entry, "book_unnumbered", True, detail, person)]
-            detail = (
-                f"The book writes {entry['name_as_written']} with no lot number. {entry['reading_note']} "
-                f"The lists also have no lot for {display_name(person)} ({place(person)}, {list_when(person)}). "
-                f"{date_sentence(entry, person)}{mark_sentence(entry)}"
+            detail = say(
+                extra_note(entry) or f"The book writes {entry['name_as_written']} with no lot number.",
+                f"The lists also have no lot for {display_name(person)}.",
+                date_news(entry, person),
+                mark_sentence(entry),
             )
             return [blank_review(entry, "no_lot_both", True, detail, person)]
         if len(matches) > 1:
@@ -451,7 +540,7 @@ def reviews_for(entry: dict, occupants: list[dict], by_name: dict, reservations:
                     entry,
                     "ambiguous_name",
                     True,
-                    f"The book writes {entry['name_as_written']} with no lot number. More than one list row matches: {found}.",
+                    f"More than one list row matches {entry['name_as_written']}: {found}.",
                 )
             ]
         return [
@@ -459,7 +548,10 @@ def reviews_for(entry: dict, occupants: list[dict], by_name: dict, reservations:
                 entry,
                 "book_only",
                 True,
-                f"The book writes {entry['name_as_written']} at {book_where(entry)}. No list row has that first and last name.",
+                say(
+                    extra_note(entry) or f"The book writes {entry['name_as_written']}.",
+                    "No list row has that first and last name.",
+                ),
             )
         ]
 
@@ -477,27 +569,29 @@ def reviews_for(entry: dict, occupants: list[dict], by_name: dict, reservations:
         ]
         if len(unlotted) == 1 and not elsewhere and not other_lot:
             person = unlotted[0]
-            detail = (
-                f"The book writes {entry['name_as_written']} at {book_where(entry)}"
-                f"{', dated ' + entry['date_as_written'] if entry['date_as_written'] else ''}. "
-                f"The lists have {display_name(person)} at {place(person)}, dated {list_when(person)}. "
-                f"The map still uses the lists.{mark_sentence(entry)}"
+            detail = say(
+                f"The lists have {display_name(person)} in this field with no lot.",
+                "The map still uses the lists.",
+                date_news(entry, person),
+                mark_sentence(entry),
             )
             reviews.append(blank_review(entry, "book_places", True, detail, person))
         elif len(matches) == 1 and elsewhere:
             person = elsewhere[0]
-            detail = (
-                f"The book writes {entry['name_as_written']} at {book_where(entry)}"
-                f"{', dated ' + entry['date_as_written'] if entry['date_as_written'] else ''}. "
-                f"That lot is empty in the lists. The lists have {display_name(person)} at {place(person)}, "
-                f"dated {list_when(person)}. The map still uses the lists.{mark_sentence(entry)}"
+            detail = say(
+                "This lot is empty in the lists.",
+                f"The lists have {display_name(person)} at {place(person)}.",
+                "The map still uses the lists.",
+                date_news(entry, person),
+                mark_sentence(entry),
             )
             reviews.append(blank_review(entry, "other_field", True, detail, person))
         elif len(other_lot) == 1 and not elsewhere:
             person = other_lot[0]
-            detail = (
-                f"The book writes {entry['name_as_written']} at {book_where(entry)}. "
-                f"The lists have {display_name(person)} at {place(person)}. The map still uses the lists."
+            detail = say(
+                f"The lists have {display_name(person)} at {place(person)}.",
+                "The map still uses the lists.",
+                date_news(entry, person),
             )
             reviews.append(blank_review(entry, "location_diff", True, detail, person))
         elif len(matches) > 1:
@@ -507,14 +601,15 @@ def reviews_for(entry: dict, occupants: list[dict], by_name: dict, reservations:
                     entry,
                     "ambiguous_name",
                     True,
-                    f"The book writes {entry['name_as_written']} at {book_where(entry)}. More than one list row matches: {found}.",
+                    f"More than one list row matches {entry['name_as_written']}: {found}.",
                 )
             )
         else:
-            detail = (
-                f"The book writes {entry['name_as_written']} at {book_where(entry)}"
-                f"{', dated ' + entry['date_as_written'] if entry['date_as_written'] else ''}. "
-                f"The lists have no burial on that lot.{mark_sentence(entry)}"
+            detail = say(
+                extra_note(entry) or entry["name_as_written"],
+                "No burial in the lists on this lot.",
+                mark_sentence(entry),
+                margin_sentence(entry),
             )
             reviews.append(blank_review(entry, "book_only", True, detail))
 
@@ -524,10 +619,7 @@ def reviews_for(entry: dict, occupants: list[dict], by_name: dict, reservations:
         if any(review["burial_id"] == person["burial_id"] for review in reviews):
             continue
         if person["field"] != entry["field"] or not same_square(entry, person):
-            detail = (
-                f"The same first and last name also appears in the lists as {display_name(person)} "
-                f"at {place(person)}. The book line stays on {book_where(entry)}."
-            )
+            detail = f"The same name also appears at {place(person)}."
             kind = "other_field" if person["field"] != entry["field"] else "location_diff"
             reviews.append(blank_review(entry, kind, True, detail, person))
     return reviews
@@ -540,17 +632,13 @@ def list_gaps(burials: list[dict], linked: set[str]) -> list[dict]:
             continue
         if burial["burial_id"] in linked:
             continue
+        when = list_when(burial)
+        dated = f", dated {when}" if when and when != "no date" else ""
         if burial["lot_number"]:
-            detail = (
-                f"The lists have {display_name(burial)} at {place(burial)}, dated {list_when(burial)}. "
-                "No box in the plot-book transcription matches this person."
-            )
+            detail = f"No box in the plot-book transcription matches this person{dated}."
             kind = "list_only"
         else:
-            detail = (
-                f"The lists have {display_name(burial)} at {place(burial)}, dated {list_when(burial)}. "
-                "The transcribed pages do not clearly give this person a lot."
-            )
+            detail = f"The transcribed pages do not give this person a lot{dated}."
             kind = "list_unplaced"
         gaps.append(
             blank_review(
@@ -681,7 +769,36 @@ def expect(reviews: list[dict], burial_id: str, kind: str) -> None:
         raise SystemExit(f"Expected {kind} for {burial_id}, found {kinds or 'no review'}")
 
 
+def one_detail(reviews: list[dict], burial_id: str) -> str:
+    found = [review["detail"] for review in reviews if review["burial_id"] == burial_id]
+    if len(found) != 1:
+        raise SystemExit(f"Expected one detail for {burial_id}, found {len(found)}")
+    return found[0]
+
+
 def check(entries: list[dict], reviews: list[dict], payload: dict) -> None:
+    halpern = one_detail(reviews, "b0457")
+    if "Mark on the page" in halpern or "field A, row 3, lot 6" in halpern or "Meaning not confirmed" in halpern:
+        raise SystemExit(f"Halpern detail is still repetitive: {halpern}")
+    if "cut at the right edge" not in halpern or "column I" not in halpern:
+        raise SystemExit(f"Halpern detail lost the reading: {halpern}")
+    hess = one_detail(reviews, "b0524")
+    if "field A, row 3, lot 5" in hess or "The lists have Meta Hess" in hess:
+        raise SystemExit(f"Hess detail repeats the list place: {hess}")
+    if "The lists use 2/21/70." not in hess:
+        raise SystemExit(f"Hess detail lost the list date: {hess}")
+    victor = one_detail(reviews, "b0197")
+    if "The dates agree" in victor or "The lists have Victor Cohen" in victor:
+        raise SystemExit(f"Victor Cohen detail still restates the lists: {victor}")
+    if "scribble" not in victor.lower():
+        raise SystemExit(f"Victor Cohen detail lost the mark: {victor}")
+    kramer = one_detail(reviews, "b0715")
+    if "Albert Kramer" not in kramer or "Alfred Kramer" not in kramer:
+        raise SystemExit(f"Kramer detail lost the spelling difference: {kramer}")
+    if "The dates agree" in kramer or "lot 12" in kramer:
+        raise SystemExit(f"Kramer detail still restates the agreement: {kramer}")
+    if any("Meaning not confirmed" in review["detail"] or "Mark on the page" in review["detail"] for review in reviews):
+        raise SystemExit("A review still uses the old mark sentence")
     expect(reviews, "b0715", "name_diff")
     expect(reviews, "b1433", "other_field")
     expect(reviews, "b0937", "book_places")

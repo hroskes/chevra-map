@@ -575,45 +575,37 @@
 
     function bookNotesForPerson(person) {
       if (!staffOn || !staff) return [];
-      return (reviewsByBurial[person.id] || []).map((review) => {
-        const entry = entryById[review.book_id];
-        const lead = entry && !entry.lot ? "Plot book, above the grid, no lot. " : "Plot book. ";
-        return paragraph(lead + review.detail);
+      return (reviewsByBurial[person.id] || []).flatMap((review) => {
+        if (!review.detail || review.detail === "The plot book matches.") return [];
+        return [paragraph(review.detail)];
       });
     }
 
-    function bookNotesForLot(code, row, plot, listEmpty) {
+    function bookNotesForLot(code, row, plot) {
       if (!staffOn || !staff) return [];
-      return lotEntries(code, row, plot.lot).map((entry) => {
+      return lotEntries(code, row, plot.lot).flatMap((entry) => {
+        const reviews = entry.reviewIds
+          .map((id) => reviewsById[id])
+          .filter((review) => review && review.follow_up === "yes" && review.detail);
+        if (reviews.length) return reviews.map((review) => paragraph(review.detail));
         const bits = [];
-        if (entry.name || entry.date) {
+        if (entry.reserved && entry.reservationNote) {
+          bits.push(entry.reservationNote);
+        } else if (entry.reserved) {
+          bits.push("An R on this lot is read as reserved. That reading is still to confirm. The name is not on the public map.");
+        } else if (entry.name || entry.date) {
           bits.push(`Plot book: ${[entry.name, entry.date].filter(Boolean).join(", ")}.`);
         } else {
           bits.push("Plot book: this box has no name.");
         }
-        if (entry.lotBasis === "inferred") {
-          bits.push("The lot number is inferred from the way the page is numbered.");
-        }
         if (entry.marginNumber) {
           bits.push(`A second number on the page is ${entry.marginNumber}. It is not the lot.`);
         }
-        if (entry.mark) {
-          bits.push(entry.reserved ? `Mark: ${entry.mark}.` : `Mark: ${entry.mark}. Meaning not confirmed.`);
-        } else if (listEmpty && entry.name && !entry.reserved) {
-          bits.push("Meaning not confirmed.");
+        if (entry.mark && !entry.reserved) {
+          bits.push(`Mark: ${entry.mark}.`);
         }
         if (entry.struck) bits.push(`Struck through: ${entry.struck}.`);
-        if (entry.reserved) {
-          bits.push(entry.heldFor
-            ? `Reserved for ${entry.heldFor}, who is living.`
-            : "An R on this lot is read as reserved. That reading is still to confirm. The name is not on the public map.");
-          if (entry.reservationNote) bits.push(entry.reservationNote);
-        }
-        entry.reviewIds.forEach((id) => {
-          const review = reviewsById[id];
-          if (review && review.follow_up === "yes") bits.push(review.detail);
-        });
-        return paragraph(bits.join(" "));
+        return [paragraph(bits.join(" "))];
       });
     }
 
@@ -671,7 +663,7 @@
         ]);
         node = showDetail(`Field ${code}, row ${row}, lot ${plot.lot}`, nodes);
       }
-      bookNotesForLot(code, row, plot, !names.length).forEach((item) => node.appendChild(item));
+      bookNotesForLot(code, row, plot).forEach((item) => node.appendChild(item));
       return node;
     }
 
@@ -1177,7 +1169,7 @@
           button.type = "button";
           button.className = "text-btn";
           const label = `${unknownMarkText(entry)} — ${markPlace(entry)}`;
-          button.textContent = entry.note ? `${label}. ${entry.note}` : label;
+          button.textContent = label;
           button.addEventListener("click", () => {
             const reviews = entry.reviewIds.map((id) => reviewsById[id]).filter(Boolean);
             const nodes = reviews.length
