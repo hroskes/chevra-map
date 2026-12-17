@@ -473,7 +473,6 @@
       const slot = document.querySelector("#field-detail") || document.querySelector("#map-detail");
       if (slot) {
         slot.replaceChildren(node);
-        if (slot.id === "field-detail") node.scrollIntoView({ block: "nearest" });
         return;
       }
       const existing = document.querySelector("#detail");
