@@ -232,14 +232,13 @@ def _row_ink(lum: np.ndarray, y: int, x0: int, x1: int) -> int:
     return int((lum[y, x0:x1] < 140).sum())
 
 
-def loosen(lum: np.ndarray, boxes: list[dict], right_limit: int) -> None:
+def loosen(lum: np.ndarray, boxes: list[dict], previous: list[dict], right_limit: int) -> None:
     """Grow a crop so a cut rule or a mark beside the box stays inside it.
 
     The paired rectangle often ends in the middle of a thick rule, and a name
-    written against the rule above can start above the crop. The growth stops
-    at that rule. It does not climb into the grave above, and it does not
-    cross into the next column. A mark in the gutter is kept when its ink
-    runs out of the rectangle.
+    written against the rule above can start above the crop. A first name can
+    also run out the left side. The growth stops at that ink. It does not
+    climb into the grave above, and it does not cross into the next column.
     """
     height, width = lum.shape
     original = [(box["y"], box["y"] + box["height"]) for box in boxes]
@@ -321,7 +320,47 @@ def loosen(lum: np.ndarray, boxes: list[dict], right_limit: int) -> None:
             pad += 1
         w += reach + pad
 
-        box["x"] = x
+        # A first name written out the left side. A column that is dark for
+        # most of the box is the page shadow, not a letter, so it is left out.
+        y0 = min(height - 1, y + 8)
+        y1 = max(y0 + 1, min(height, y + h - 8))
+        band = max(1, y1 - y0)
+        solid = int(band * 0.7)
+
+        def left_dark(col: int) -> int:
+            if col < 0 or col >= width:
+                return 0
+            return int((lum[y0:y1, col] < 140).sum())
+
+        overlapped = [
+            prev["x"] + prev["width"]
+            for prev in previous
+            if prev["y"] < y + h and prev["y"] + prev["height"] > y
+        ]
+        left_limit = max(overlapped) if overlapped else 0
+        room = max(0, x - left_limit - 8)
+        cap = min(64, room)
+        reach = 0
+        solid_run = 0
+        while reach < cap:
+            dark = left_dark(x - 1 - reach)
+            if dark <= 5:
+                break
+            if dark >= solid:
+                solid_run += 1
+                if solid_run > 16:
+                    reach = max(0, reach - (solid_run - 1))
+                    break
+            else:
+                solid_run = 0
+            reach += 1
+        pad = 0
+        while reach and pad < 14 and reach + pad < cap and left_dark(x - 1 - reach - pad) <= 5:
+            pad += 1
+        x -= reach + pad
+        w += reach + pad
+
+        box["x"] = max(0, x)
         box["y"] = y
         box["width"] = max(20, w)
         box["height"] = max(20, h)
@@ -399,12 +438,14 @@ def measure_page(scan: str, rows: list[dict], rgb: np.ndarray) -> list[dict]:
         found.append(column_boxes)
     lum = rgb.mean(axis=2)
     loosened = []
+    previous: list[dict] = []
     for index, column_boxes in enumerate(found):
         if index + 1 < len(found) and found[index + 1]:
             right_limit = found[index + 1][0]["x"]
         else:
             right_limit = width
-        loosen(lum, column_boxes, right_limit)
+        loosen(lum, column_boxes, previous, right_limit)
+        previous = column_boxes
         loosened.extend(column_boxes)
     return loosened
 

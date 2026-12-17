@@ -590,6 +590,17 @@
       });
     }
 
+    function bookClipsForPerson(person, seen) {
+      if (!staffOn || !staff) return [];
+      return (reviewsByBurial[person.id] || []).flatMap((review) => {
+        const entry = review.book_id && entryById[review.book_id];
+        if (!entry || !entry.clip || (seen && seen.has(entry.id))) return [];
+        if (seen) seen.add(entry.id);
+        const clip = bookClip(entry);
+        return clip ? [clip] : [];
+      });
+    }
+
     function bookNotesForLot(code, row, plot, seen) {
       if (!staffOn || !staff) return [];
       return lotEntries(code, row, plot.lot).flatMap((entry) => {
@@ -789,7 +800,10 @@
       if (person.notes) nodes.push(paragraph(person.notes));
       if (person.master) nodes.push(paragraph(`Master list: ${person.master}`, "source"));
       if (person.recent) nodes.push(paragraph(`2020–2026 list: ${person.recent}`, "source"));
-      if (includeStaff) bookNotesForPerson(person).forEach((node) => nodes.push(node));
+      if (includeStaff) {
+        bookNotesForPerson(person).forEach((node) => nodes.push(node));
+        bookClipsForPerson(person).forEach((node) => nodes.push(node));
+      }
       return showDetail(person.name, nodes);
     }
 
@@ -815,9 +829,14 @@
       const seen = new Set();
       bookNotesForLot(code, row, plot, seen).forEach((item) => node.appendChild(item));
       extraBurialNotes(plot, seen).forEach((item) => node.appendChild(item));
+      const seenEntries = new Set();
       lotEntries(code, row, plot.lot).forEach((entry) => {
+        seenEntries.add(entry.id);
         const clip = bookClip(entry);
         if (clip) node.appendChild(clip);
+      });
+      peopleIn(plot.ids).forEach((person) => {
+        bookClipsForPerson(person, seenEntries).forEach((clip) => node.appendChild(clip));
       });
       return node;
     }

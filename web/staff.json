@@ -617,9 +617,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 783,
+        "x": 735,
         "y": 199,
-        "width": 634,
+        "width": 682,
         "height": 168
       }
     },
@@ -648,9 +648,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 783,
+        "x": 738,
         "y": 368,
-        "width": 634,
+        "width": 679,
         "height": 169
       }
     },
@@ -679,9 +679,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 783,
+        "x": 743,
         "y": 549,
-        "width": 634,
+        "width": 674,
         "height": 175
       }
     },
@@ -710,9 +710,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 783,
+        "x": 742,
         "y": 721,
-        "width": 634,
+        "width": 675,
         "height": 164
       }
     },
@@ -741,9 +741,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 783,
+        "x": 751,
         "y": 904,
-        "width": 634,
+        "width": 666,
         "height": 172
       }
     },
@@ -772,9 +772,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 783,
+        "x": 759,
         "y": 1079,
-        "width": 634,
+        "width": 658,
         "height": 165
       }
     },
@@ -803,9 +803,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 783,
+        "x": 759,
         "y": 1246,
-        "width": 658,
+        "width": 682,
         "height": 176
       }
     },
@@ -834,9 +834,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 783,
+        "x": 764,
         "y": 1432,
-        "width": 657,
+        "width": 676,
         "height": 172
       }
     },
@@ -1113,9 +1113,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1479,
         "y": 162,
-        "width": 646,
+        "width": 696,
         "height": 190
       }
     },
@@ -1144,9 +1144,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1486,
         "y": 364,
-        "width": 646,
+        "width": 689,
         "height": 160
       }
     },
@@ -1175,9 +1175,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1485,
         "y": 539,
-        "width": 646,
+        "width": 690,
         "height": 208
       }
     },
@@ -1206,9 +1206,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1488,
         "y": 779,
-        "width": 646,
+        "width": 687,
         "height": 190
       }
     },
@@ -1237,9 +1237,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1493,
         "y": 965,
-        "width": 632,
+        "width": 668,
         "height": 177
       }
     },
@@ -1268,9 +1268,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1498,
         "y": 1138,
-        "width": 632,
+        "width": 663,
         "height": 176
       }
     },
@@ -1299,9 +1299,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1508,
         "y": 1324,
-        "width": 646,
+        "width": 667,
         "height": 179
       }
     },
@@ -1423,9 +1423,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1465,
         "y": 1995,
-        "width": 646,
+        "width": 710,
         "height": 219
       }
     },
@@ -1454,9 +1454,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1525,
         "y": 2182,
-        "width": 646,
+        "width": 650,
         "height": 202
       }
     },
@@ -1516,9 +1516,9 @@
       ],
       "clip": {
         "file": "field-A.jpg",
-        "x": 1529,
+        "x": 1503,
         "y": 2545,
-        "width": 646,
+        "width": 672,
         "height": 204
       }
     },
@@ -1767,9 +1767,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 85,
         "y": 684,
-        "width": 696,
+        "width": 701,
         "height": 184
       }
     },
@@ -1798,9 +1798,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 26,
         "y": 877,
-        "width": 696,
+        "width": 760,
         "height": 163
       }
     },
@@ -1829,9 +1829,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 76,
         "y": 1028,
-        "width": 696,
+        "width": 710,
         "height": 109
       }
     },
@@ -1860,9 +1860,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 50,
         "y": 1123,
-        "width": 696,
+        "width": 736,
         "height": 113
       }
     },
@@ -1922,9 +1922,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 89,
         "y": 1410,
-        "width": 714,
+        "width": 715,
         "height": 173
       }
     },
@@ -1953,9 +1953,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 86,
         "y": 1579,
-        "width": 696,
+        "width": 700,
         "height": 172
       }
     },
@@ -1984,9 +1984,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 88,
         "y": 1720,
-        "width": 696,
+        "width": 698,
         "height": 198
       }
     },
@@ -2015,9 +2015,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 79,
         "y": 1922,
-        "width": 696,
+        "width": 707,
         "height": 175
       }
     },
@@ -2046,9 +2046,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 73,
         "y": 2104,
-        "width": 724,
+        "width": 741,
         "height": 167
       }
     },
@@ -2077,9 +2077,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 79,
         "y": 2273,
-        "width": 710,
+        "width": 721,
         "height": 168
       }
     },
@@ -2108,9 +2108,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 79,
         "y": 2437,
-        "width": 696,
+        "width": 707,
         "height": 175
       }
     },
@@ -2139,9 +2139,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 90,
+        "x": 73,
         "y": 2615,
-        "width": 715,
+        "width": 732,
         "height": 167
       }
     },
@@ -2280,9 +2280,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 814,
+        "x": 794,
         "y": 308,
-        "width": 694,
+        "width": 714,
         "height": 184
       }
     },
@@ -2311,9 +2311,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 814,
+        "x": 795,
         "y": 493,
-        "width": 694,
+        "width": 713,
         "height": 163
       }
     },
@@ -2342,9 +2342,9 @@
       ],
       "clip": {
         "file": "field-B.jpg",
-        "x": 814,
+        "x": 799,
         "y": 682,
-        "width": 694,
+        "width": 709,
         "height": 173
       }
     },
@@ -4081,9 +4081,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 550,
         "y": 141,
-        "width": 628,
+        "width": 687,
         "height": 179
       }
     },
@@ -4112,9 +4112,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 577,
         "y": 357,
-        "width": 628,
+        "width": 660,
         "height": 171
       }
     },
@@ -4143,9 +4143,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 577,
         "y": 557,
-        "width": 651,
+        "width": 683,
         "height": 189
       }
     },
@@ -4174,9 +4174,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 563,
         "y": 775,
-        "width": 628,
+        "width": 674,
         "height": 183
       }
     },
@@ -4205,9 +4205,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 571,
         "y": 975,
-        "width": 628,
+        "width": 666,
         "height": 182
       }
     },
@@ -4298,9 +4298,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 589,
         "y": 1543,
-        "width": 628,
+        "width": 648,
         "height": 173
       }
     },
@@ -4453,9 +4453,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 577,
         "y": 2423,
-        "width": 628,
+        "width": 660,
         "height": 190
       }
     },
@@ -4484,9 +4484,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 577,
         "y": 2624,
-        "width": 644,
+        "width": 676,
         "height": 184
       }
     },
@@ -4515,9 +4515,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 577,
         "y": 2779,
-        "width": 628,
+        "width": 660,
         "height": 191
       }
     },
@@ -4546,9 +4546,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 577,
         "y": 2946,
-        "width": 628,
+        "width": 660,
         "height": 160
       }
     },
@@ -4577,9 +4577,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 577,
         "y": 3084,
-        "width": 638,
+        "width": 670,
         "height": 152
       }
     },
@@ -4608,9 +4608,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 609,
+        "x": 577,
         "y": 3222,
-        "width": 661,
+        "width": 693,
         "height": 116
       }
     },
@@ -4639,9 +4639,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1291,
         "y": 145,
-        "width": 731,
+        "width": 789,
         "height": 187
       }
     },
@@ -4670,9 +4670,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1302,
         "y": 359,
-        "width": 819,
+        "width": 866,
         "height": 184
       }
     },
@@ -4701,9 +4701,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1304,
         "y": 562,
-        "width": 804,
+        "width": 849,
         "height": 177
       }
     },
@@ -4732,9 +4732,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1308,
         "y": 783,
-        "width": 818,
+        "width": 859,
         "height": 182
       }
     },
@@ -4763,9 +4763,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1334,
         "y": 980,
-        "width": 739,
+        "width": 754,
         "height": 178
       }
     },
@@ -4794,9 +4794,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1333,
         "y": 1154,
-        "width": 795,
+        "width": 811,
         "height": 185
       }
     },
@@ -4825,9 +4825,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1335,
         "y": 1315,
-        "width": 794,
+        "width": 808,
         "height": 206
       }
     },
@@ -4918,9 +4918,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1321,
         "y": 1894,
-        "width": 805,
+        "width": 833,
         "height": 166
       }
     },
@@ -4980,9 +4980,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1328,
         "y": 2257,
-        "width": 737,
+        "width": 758,
         "height": 182
       }
     },
@@ -5011,9 +5011,9 @@
       ],
       "clip": {
         "file": "field-R.jpg",
-        "x": 1349,
+        "x": 1334,
         "y": 2450,
-        "width": 774,
+        "width": 789,
         "height": 162
       }
     },
