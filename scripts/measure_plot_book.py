@@ -2,7 +2,8 @@
 
 Reads the JPEGs in "Stanley book scans/" and data/plot-book.csv. Writes
 data/plot-book-boxes.csv. Not part of the GitHub build. Re-running replaces
-that file. ADJUST nudges a box after the rules are paired.
+that file. ADJUST nudges a box after the rules are paired. A crop then grows
+to take in a rule or a mark that the paired rectangle still cuts.
 """
 
 from __future__ import annotations
@@ -224,6 +225,108 @@ def segments(ys: list[int]) -> list[tuple[str, int, int]]:
     return segs
 
 
+def _row_ink(lum: np.ndarray, y: int, x0: int, x1: int) -> int:
+    height, width = lum.shape
+    if y < 0 or y >= height or x1 <= x0:
+        return 0
+    return int((lum[y, x0:x1] < 140).sum())
+
+
+def loosen(lum: np.ndarray, boxes: list[dict], right_limit: int) -> None:
+    """Grow a crop so a cut rule or a mark beside the box stays inside it.
+
+    The paired rectangle often ends in the middle of a thick rule, and a name
+    written against the rule above can start above the crop. The growth stops
+    at that rule. It does not climb into the grave above, and it does not
+    cross into the next column. A mark in the gutter is kept when its ink
+    runs out of the rectangle.
+    """
+    height, width = lum.shape
+    original = [(box["y"], box["y"] + box["height"]) for box in boxes]
+    for index, box in enumerate(boxes):
+        x = box["x"]
+        y = box["y"]
+        w = box["width"]
+        h = box["height"]
+        x0 = min(width - 1, x + 36)
+        x1 = max(x0 + 1, min(width, x + w - 36))
+        span = max(1, x1 - x0)
+        rule_level = max(280, int(span * 0.62))
+
+        def ink(row: int) -> int:
+            return _row_ink(lum, row, x0, x1)
+
+        starts_on_rule = any(ink(row) > rule_level for row in range(y, min(height, y + 6)))
+        head = [ink(row) for row in range(y, min(height, y + 12))]
+        # A dark band that fades out is the grave above, not this name.
+        fading_above = len(head) == 12 and head[0] > 80 and min(head[8:]) < 40
+        if not starts_on_rule and not fading_above:
+            # A rule counts only when the handwriting runs up to it. A blank
+            # band means this crop already clears the grave above.
+            row = y - 1
+            limit = max(-1, y - 28)
+            blank_run = 0
+            found_rule = False
+            while row > limit:
+                count = ink(row)
+                if count > rule_level:
+                    found_rule = True
+                    break
+                if count < 32:
+                    blank_run += 1
+                    if blank_run >= 8:
+                        break
+                else:
+                    blank_run = 0
+                row -= 1
+            if found_rule:
+                while row > limit and ink(row) > rule_level:
+                    row -= 1
+                new_y = max(0, row - 8)
+                if index:
+                    new_y = max(new_y, original[index - 1][1] - 22)
+                if new_y < y:
+                    h += y - new_y
+                    y = new_y
+
+        bottom = y + h
+        next_top = original[index + 1][0] if index + 1 < len(boxes) else None
+        limit_row = min(height, bottom + 16)
+        if next_top is not None:
+            limit_row = min(limit_row, next_top + 4)
+        extra = 0
+        while bottom + extra < limit_row and ink(bottom + extra) > 40:
+            extra += 1
+        margin = 0
+        while extra and margin < 8 and bottom + extra + margin < limit_row:
+            if ink(bottom + extra + margin) > 40:
+                break
+            margin += 1
+        h += extra + margin
+
+        def column_ink(col: int) -> int:
+            if col < 0 or col >= width or h <= 12:
+                return 0
+            band = lum[y + 4 : y + h - 4, col]
+            return int((band < 140).sum())
+
+        reach = 0
+        room = max(0, right_limit - (x + w))
+        # A neighbor column is close. Keep a short gutter mark, not the next grave.
+        cap = min(room, 88 if right_limit >= width - 2 else 36)
+        while reach < cap and column_ink(x + w + reach) > 4:
+            reach += 1
+        pad = 0
+        while reach and pad < 12 and reach + pad < cap and column_ink(x + w + reach + pad) <= 4:
+            pad += 1
+        w += reach + pad
+
+        box["x"] = x
+        box["y"] = y
+        box["width"] = max(20, w)
+        box["height"] = max(20, h)
+
+
 def measure_page(scan: str, rows: list[dict], rgb: np.ndarray) -> list[dict]:
     by_column: dict[str, list[dict]] = {}
     for row in rows:
@@ -263,6 +366,7 @@ def measure_page(scan: str, rows: list[dict], rgb: np.ndarray) -> list[dict]:
         right = min(width, int(np.median([line["x1"] for line in group])) + pad_right)
         rect_i = 0
         assigned = []
+        column_boxes = []
         for row in column_rows:
             if row["book_id"] in GAP_IDS:
                 if rect_i == 0 or rect_i - 1 >= len(gaps):
@@ -291,8 +395,18 @@ def measure_page(scan: str, rows: list[dict], rgb: np.ndarray) -> list[dict]:
             box["y"] = max(0, min(height - 20, box["y"] + dy))
             box["width"] = max(20, min(width - box["x"], box["width"] + dw))
             box["height"] = max(20, min(height - box["y"], box["height"] + dh))
-            found.append(box)
-    return found
+            column_boxes.append(box)
+        found.append(column_boxes)
+    lum = rgb.mean(axis=2)
+    loosened = []
+    for index, column_boxes in enumerate(found):
+        if index + 1 < len(found) and found[index + 1]:
+            right_limit = found[index + 1][0]["x"]
+        else:
+            right_limit = width
+        loosen(lum, column_boxes, right_limit)
+        loosened.extend(column_boxes)
+    return loosened
 
 
 def write_csv(rows: list[dict]) -> None:
