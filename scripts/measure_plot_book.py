@@ -1,0 +1,317 @@
+"""Locate each plot-book box on its scan.
+
+Reads the JPEGs in "Stanley book scans/" and data/plot-book.csv. Writes
+data/plot-book-boxes.csv. Not part of the GitHub build. Re-running replaces
+that file. ADJUST nudges a box after the rules are paired.
+"""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy.ndimage import binary_closing
+
+ROOT = Path(__file__).resolve().parents[1]
+SCAN_DIR = ROOT / "Stanley book scans"
+BOOK_CSV = ROOT / "data" / "plot-book.csv"
+OUT_CSV = ROOT / "data" / "plot-book-boxes.csv"
+
+# Extra pixels past the ruled line: left, right. Row 1 of field R keeps the
+# names written in the left margin. Row 3 keeps the circled numbers on the right.
+PAD = {
+    ("field-A.jpg", "I"): (70, 55),
+    ("field-A.jpg", "II"): (28, 48),
+    ("field-A.jpg", "III"): (40, 130),
+    ("field-B.jpg", "I"): (55, 48),
+    ("field-B.jpg", "II"): (28, 40),
+    ("field-B.jpg", "III"): (28, 36),
+    ("field-R.jpg", "Row 1"): (200, 24),
+    ("field-R.jpg", "Row 2"): (24, 36),
+    ("field-R.jpg", "Row 3"): (24, 110),
+}
+
+# Header rules above the first grave. Dropped before the lines are paired.
+SKIP_LEADING = {
+    ("field-A.jpg", "II"): 1,
+    ("field-B.jpg", "I"): 1,
+    ("field-B.jpg", "II"): 1,
+    ("field-B.jpg", "III"): 2,
+    ("field-R.jpg", "Row 2"): 1,
+}
+
+# Pixels of page kept above a box's top rule, where the date is written.
+DATE_PAD = {
+    ("field-R.jpg", "Row 1"): 78,
+}
+
+# A name written in the gap above the next rectangle, not inside one.
+# The crop is that gap. The rectangle below keeps only a small margin.
+GAP_IDS = {"pb0061", "pb0079", "pb0082", "pb0098"}
+
+# book_id -> (dx, dy, dw, dh). Morris Kahn's name sits above the first rule.
+ADJUST: dict[str, tuple[int, int, int, int]] = {
+    "pb0037": (0, -24, 0, 24),
+}
+
+
+def read_boxes() -> dict[str, list[dict]]:
+    grouped: dict[str, list[dict]] = {}
+    with BOOK_CSV.open(newline="", encoding="utf-8-sig") as handle:
+        for row in csv.DictReader(handle):
+            if row["entry_kind"] != "box":
+                continue
+            grouped.setdefault(row["scan"], []).append(row)
+    for rows in grouped.values():
+        rows.sort(key=lambda row: (row["column_label"], int(row["box_order"])))
+    return grouped
+
+
+def pen_mask(rgb: np.ndarray) -> np.ndarray:
+    red = rgb[:, :, 0].astype(np.int16)
+    green = rgb[:, :, 1].astype(np.int16)
+    blue = rgb[:, :, 2].astype(np.int16)
+    lum = 0.3 * red + 0.59 * green + 0.11 * blue
+    return (lum < 118) & (green < red + 18)
+
+
+def rule_segments(mask: np.ndarray) -> list[dict]:
+    closed = binary_closing(mask, structure=np.ones((1, 15), dtype=bool))
+    height, width = closed.shape
+    runs = []
+    for y in range(40, height - 30):
+        row = closed[y]
+        padded = np.concatenate(([False], row, [False]))
+        diff = np.diff(padded.astype(np.int8))
+        starts = np.where(diff == 1)[0]
+        ends = np.where(diff == -1)[0]
+        for x0, x1 in zip(starts, ends):
+            if x1 - x0 >= 250:
+                runs.append((y, int(x0), int(x1)))
+    lines: list[dict] = []
+    for y, x0, x1 in runs:
+        placed = False
+        for line in lines:
+            if y - line["y1"] <= 6 and not (x1 < line["x0"] - 40 or x0 > line["x1"] + 40):
+                line["y1"] = y
+                line["x0"] = min(line["x0"], x0)
+                line["x1"] = max(line["x1"], x1)
+                line["n"] += 1
+                placed = True
+                break
+        if not placed:
+            lines.append({"y0": y, "y1": y, "x0": x0, "x1": x1, "n": 1})
+    kept = []
+    for line in lines:
+        if line["n"] < 2:
+            continue
+        line["y"] = (line["y0"] + line["y1"]) // 2
+        line["xc"] = (line["x0"] + line["x1"]) // 2
+        kept.append(line)
+    return kept
+
+
+def column_ys(lines: list[dict]) -> list[tuple[list[dict], list[int]]]:
+    """Group rules into columns, then put a rule in every column it crosses.
+
+    A line that runs through the gutter keeps one center, so a real rule can
+    miss its column. Overlap with the column's own ruled width puts it back.
+    """
+    groups = column_groups(lines)
+    windows = []
+    for group in groups:
+        windows.append(
+            (
+                int(np.median([line["x0"] for line in group])),
+                int(np.median([line["x1"] for line in group])),
+            )
+        )
+    columns = []
+    for group, (x0, x1) in zip(groups, windows):
+        ys = []
+        for line in lines:
+            overlap = min(line["x1"], x1 + 30) - max(line["x0"], x0 - 30)
+            if overlap >= 200:
+                ys.append(line["y"])
+        columns.append((group, ys))
+    return columns
+
+
+def column_groups(lines: list[dict]) -> list[list[dict]]:
+    ordered = sorted(lines, key=lambda line: line["xc"])
+    groups: list[list[dict]] = [[ordered[0]]]
+    for line in ordered[1:]:
+        if line["xc"] - groups[-1][-1]["xc"] > 140:
+            groups.append([line])
+        else:
+            groups[-1].append(line)
+    groups = [group for group in groups if len(group) >= 8]
+    groups.sort(key=lambda group: np.median([line["xc"] for line in group]))
+    return groups
+
+
+def rule_ys(ys: list[int], height: int, skip: int) -> list[int]:
+    values = sorted(set(ys))
+    merged: list[int] = []
+    for y in values:
+        if merged and y - merged[-1] < 36:
+            merged[-1] = (merged[-1] + y) // 2
+        else:
+            merged.append(y)
+    values = [y for y in merged if 60 < y < height - 15]
+    return values[skip:]
+
+
+def split_wide(top: int, bottom: int) -> list[tuple[str, int, int]]:
+    """A long space with a missed rule. One box-and-gap per ~170px."""
+    span = bottom - top
+    count = max(1, round(span / 170))
+    slot = span / count
+    pieces = []
+    for step in range(count):
+        box_top = int(top + step * slot)
+        box_bottom = int(box_top + slot * 0.55)
+        gap_bottom = int(top + (step + 1) * slot) if step < count - 1 else bottom
+        pieces.append(("box", box_top, box_bottom))
+        pieces.append(("gap", box_bottom, gap_bottom))
+    return pieces
+
+
+def segments(ys: list[int]) -> list[tuple[str, int, int]]:
+    """Alternate a ruled box and the gap below it.
+
+    A box is the band from one rule to the next. The gap below it holds the
+    next date, and sometimes a name that was not written inside a rectangle.
+    Two short bands in a row are one gap split by an extra stroke. A wide
+    band is a missed rule, so it is split into a box and the gap below it.
+    """
+    segs: list[tuple[str, int, int]] = []
+    index = 0
+    expect = "box"
+    while index < len(ys) - 1:
+        gap = ys[index + 1] - ys[index]
+        if expect == "box":
+            if gap < 55 and index + 2 < len(ys) and 55 <= ys[index + 2] - ys[index] <= 180:
+                segs.append(("box", ys[index], ys[index + 2]))
+                index += 2
+            elif gap > 180:
+                segs.extend(split_wide(ys[index], ys[index + 1]))
+                index += 1
+                expect = "box"
+                continue
+            else:
+                segs.append(("box", ys[index], ys[index + 1]))
+                index += 1
+            expect = "gap"
+            continue
+        if gap < 55 and index + 2 < len(ys) and ys[index + 2] - ys[index + 1] < 55:
+            segs.append(("gap", ys[index], ys[index + 2]))
+            index += 2
+        elif gap > 180:
+            mid = (ys[index] + ys[index + 1]) // 2
+            segs.append(("gap", ys[index], mid))
+            index += 1
+            expect = "box"
+            # The line we have not consumed is the top of the next box.
+            # Rewind onto it by leaving index where it is.
+            continue
+        else:
+            segs.append(("gap", ys[index], ys[index + 1]))
+            index += 1
+        expect = "box"
+    return segs
+
+
+def measure_page(scan: str, rows: list[dict], rgb: np.ndarray) -> list[dict]:
+    by_column: dict[str, list[dict]] = {}
+    for row in rows:
+        by_column.setdefault(row["column_label"], []).append(row)
+    labels = []
+    for row in rows:
+        if row["column_label"] not in labels:
+            labels.append(row["column_label"])
+    columns = column_ys(rule_segments(pen_mask(rgb)))
+    if len(columns) != len(labels):
+        raise SystemExit(f"{scan}: found {len(columns)} columns, wanted {labels}")
+    height, width = rgb.shape[:2]
+    found = []
+    for label, (group, raw_ys) in zip(labels, columns):
+        column_rows = by_column[label]
+        skip = SKIP_LEADING.get((scan, label), 0)
+        ys = rule_ys(raw_ys, height, skip)
+        segs = segments(ys)
+        boxes = [(top, bottom) for kind, top, bottom in segs if kind == "box"]
+        gaps = [(top, bottom) for kind, top, bottom in segs if kind == "gap"]
+        needed = sum(1 for row in column_rows if row["book_id"] not in GAP_IDS)
+        print(
+            f"{scan} {label}: {len(group)} rules, {len(boxes)} boxes, "
+            f"{len(gaps)} gaps, need {needed}"
+        )
+        if len(boxes) + 1 == needed and boxes:
+            # A last name written under the final rule, with no line below it.
+            top = boxes[-1][1]
+            boxes.append((top, min(height - 4, top + 92)))
+        if len(boxes) > needed:
+            boxes = boxes[:needed]
+        if len(boxes) < needed:
+            raise SystemExit(f"{scan} {label}: not enough ruled boxes")
+        pad_left, pad_right = PAD[(scan, label)]
+        above_normal = DATE_PAD.get((scan, label), 68)
+        left = max(0, int(np.median([line["x0"] for line in group])) - pad_left)
+        right = min(width, int(np.median([line["x1"] for line in group])) + pad_right)
+        rect_i = 0
+        assigned = []
+        for row in column_rows:
+            if row["book_id"] in GAP_IDS:
+                if rect_i == 0 or rect_i - 1 >= len(gaps):
+                    raise SystemExit(f"{row['book_id']}: no gap above the next box")
+                top, bottom = gaps[rect_i - 1]
+                above = 6
+            else:
+                top, bottom = boxes[rect_i]
+                previous = column_rows[len(assigned) - 1]["book_id"] if assigned else ""
+                follows_rule = rect_i > 0 and top == boxes[rect_i - 1][1]
+                above = 8 if previous in GAP_IDS or follows_rule else above_normal
+                rect_i += 1
+            assigned.append((row, top, bottom, above))
+        for row, top, bottom, above in assigned:
+            y = max(0, top - above)
+            lower = min(height - 1, bottom + 6)
+            box = {
+                "book_id": row["book_id"],
+                "x": left,
+                "y": y,
+                "width": max(20, right - left),
+                "height": max(20, lower - y),
+            }
+            dx, dy, dw, dh = ADJUST.get(row["book_id"], (0, 0, 0, 0))
+            box["x"] = max(0, min(width - 20, box["x"] + dx))
+            box["y"] = max(0, min(height - 20, box["y"] + dy))
+            box["width"] = max(20, min(width - box["x"], box["width"] + dw))
+            box["height"] = max(20, min(height - box["y"], box["height"] + dh))
+            found.append(box)
+    return found
+
+
+def write_csv(rows: list[dict]) -> None:
+    rows = sorted(rows, key=lambda row: row["book_id"])
+    with OUT_CSV.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["book_id", "x", "y", "width", "height"])
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def main() -> None:
+    grouped = read_boxes()
+    all_rows: list[dict] = []
+    for scan, rows in grouped.items():
+        image = Image.open(SCAN_DIR / scan).convert("RGB")
+        all_rows.extend(measure_page(scan, rows, np.asarray(image)))
+    write_csv(all_rows)
+    print(f"{len(all_rows)} boxes -> {OUT_CSV}")
+
+
+if __name__ == "__main__":
+    main()

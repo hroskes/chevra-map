@@ -4,10 +4,11 @@ Run from the repository root:
 
     python scripts/compare_plot_book.py
 
-Reads data/plot-book.csv and data/burials.csv. Writes data/plot-book-review.csv
-and web/staff.json. Does not change the burial list, the plot grid, or the
-public map. An R is read as reserved and is still to confirm. Any other
-mark is ink. It is not a reservation.
+Reads data/plot-book.csv, data/plot-book-boxes.csv, and data/burials.csv.
+Writes data/plot-book-review.csv and web/staff.json. Does not change the
+burial list, the plot grid, or the public map. An R is read as reserved and
+is still to confirm. Any other mark is ink. It is not a reservation. A box
+with no crop rectangle stops the script before staff.json is written.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from plot_book_marks import RESERVED_R_SQUARES, mark_is_r
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK_CSV = ROOT / "data" / "plot-book.csv"
+BOX_CSV = ROOT / "data" / "plot-book-boxes.csv"
 BURIAL_CSV = ROOT / "data" / "burials.csv"
 RESERVATIONS = ROOT / "data" / "reservations.csv"
 REVIEW_CSV = ROOT / "data" / "plot-book-review.csv"
@@ -699,11 +701,42 @@ def occupied_squares(burials: list[dict]) -> set[tuple]:
     return keys
 
 
+def load_clips() -> dict[str, dict]:
+    clips = {}
+    with BOX_CSV.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            clips[row["book_id"]] = {
+                "x": int(row["x"]),
+                "y": int(row["y"]),
+                "width": int(row["width"]),
+                "height": int(row["height"]),
+            }
+    return clips
+
+
+def clip_for(entry: dict, clips: dict[str, dict]) -> dict | None:
+    if entry["entry_kind"] != "box":
+        return None
+    clip = clips.get(entry["book_id"])
+    if clip is None:
+        raise SystemExit(f"{entry['book_id']} has no crop rectangle")
+    if min(clip["x"], clip["y"]) < 0 or clip["width"] < 1 or clip["height"] < 1:
+        raise SystemExit(f"{entry['book_id']} has an empty crop rectangle")
+    return {
+        "file": entry["scan"],
+        "x": clip["x"],
+        "y": clip["y"],
+        "width": clip["width"],
+        "height": clip["height"],
+    }
+
+
 def staff_payload(
     entries: list[dict],
     reviews: list[dict],
     reservations: list[dict],
     occupied: set[tuple],
+    clips: dict[str, dict],
 ) -> dict:
     by_book = defaultdict(list)
     for review in reviews:
@@ -722,30 +755,32 @@ def staff_payload(
         )
         held = reservation is not None or assumed or is_reserved(entry)
         reserved += int(held)
-        staff_entries.append(
-            {
-                "id": entry["book_id"],
-                "field": entry["field"],
-                "row": entry["row"],
-                "lot": entry["lot_number"],
-                "suffix": entry["lot_suffix"],
-                "lotBasis": entry["lot_basis"],
-                "column": entry["column_label"],
-                "entryKind": entry["entry_kind"],
-                "name": entry["name_as_written"],
-                "date": entry["date_as_written"],
-                "struck": entry["struck"],
-                "mark": entry["mark"],
-                "marginNumber": entry["margin_number"],
-                "reading": entry["reading"],
-                "note": entry["reading_note"],
-                "markIsR": mark_is_r(entry["mark"], entry["reading_note"]),
-                "reserved": held,
-                "heldFor": reservation["held_for"] if reservation else "",
-                "reservationNote": reservation["note"] if reservation else "",
-                "reviewIds": by_book.get(entry["book_id"], []),
-            }
-        )
+        record = {
+            "id": entry["book_id"],
+            "field": entry["field"],
+            "row": entry["row"],
+            "lot": entry["lot_number"],
+            "suffix": entry["lot_suffix"],
+            "lotBasis": entry["lot_basis"],
+            "column": entry["column_label"],
+            "entryKind": entry["entry_kind"],
+            "name": entry["name_as_written"],
+            "date": entry["date_as_written"],
+            "struck": entry["struck"],
+            "mark": entry["mark"],
+            "marginNumber": entry["margin_number"],
+            "reading": entry["reading"],
+            "note": entry["reading_note"],
+            "markIsR": mark_is_r(entry["mark"], entry["reading_note"]),
+            "reserved": held,
+            "heldFor": reservation["held_for"] if reservation else "",
+            "reservationNote": reservation["note"] if reservation else "",
+            "reviewIds": by_book.get(entry["book_id"], []),
+        }
+        clip = clip_for(entry, clips)
+        if clip:
+            record["clip"] = clip
+        staff_entries.append(record)
     followups = [review["review_id"] for review in reviews if review["follow_up"] == "yes"]
     return {
         "notice": (
@@ -848,6 +883,13 @@ def check(entries: list[dict], reviews: list[dict], payload: dict) -> None:
         raise SystemExit("The field B X box should stay an unexplained mark with no lot")
     if not fox["markIsR"]:
         raise SystemExit("Ester Fox's circled letter should stay an R")
+    boxes = [entry for entry in payload["entries"] if entry["entryKind"] == "box"]
+    if len(boxes) != 156 or any("clip" not in entry for entry in boxes):
+        raise SystemExit("Every plot-book box needs a crop rectangle")
+    if any("clip" in entry for entry in payload["entries"] if entry["entryKind"] != "box"):
+        raise SystemExit("A page note or margin entry was given a crop")
+    if fox["clip"]["file"] != "field-A.jpg" or plain_x["clip"]["file"] != "field-B.jpg":
+        raise SystemExit("A crop file does not match the scan column")
 
 
 def main() -> None:
@@ -855,7 +897,7 @@ def main() -> None:
     burials = read_csv(BURIAL_CSV)
     reservations = load_reservations()
     reviews = build(entries, burials, reservations)
-    payload = staff_payload(entries, reviews, reservations, occupied_squares(burials))
+    payload = staff_payload(entries, reviews, reservations, occupied_squares(burials), load_clips())
     check(entries, reviews, payload)
     write_csv(REVIEW_CSV, REVIEW_FIELDS, reviews)
     STAFF_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

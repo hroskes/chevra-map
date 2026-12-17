@@ -118,7 +118,14 @@
       "reserved": false,
       "heldFor": "",
       "reservationNote": "",
-      "reviewIds": []
+      "reviewIds": [],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 207,
+        "width": 673,
+        "height": 154
+      }
     },
     {
       "id": "pb0006",
@@ -142,7 +149,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0005"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 378,
+        "width": 673,
+        "height": 153
+      }
     },
     {
       "id": "pb0007",
@@ -166,7 +180,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0006"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 548,
+        "width": 673,
+        "height": 162
+      }
     },
     {
       "id": "pb0008",
@@ -190,7 +211,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0007"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 728,
+        "width": 673,
+        "height": 150
+      }
     },
     {
       "id": "pb0009",
@@ -214,7 +242,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0008"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 913,
+        "width": 673,
+        "height": 156
+      }
     },
     {
       "id": "pb0010",
@@ -238,7 +273,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0009"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 1084,
+        "width": 673,
+        "height": 155
+      }
     },
     {
       "id": "pb0011",
@@ -262,7 +304,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0010"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 1254,
+        "width": 673,
+        "height": 152
+      }
     },
     {
       "id": "pb0012",
@@ -286,7 +335,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0011"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 1440,
+        "width": 673,
+        "height": 158
+      }
     },
     {
       "id": "pb0013",
@@ -310,7 +366,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0012"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 1613,
+        "width": 673,
+        "height": 150
+      }
     },
     {
       "id": "pb0014",
@@ -334,7 +397,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0013"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 1773,
+        "width": 673,
+        "height": 167
+      }
     },
     {
       "id": "pb0015",
@@ -358,7 +428,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0014"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 1948,
+        "width": 673,
+        "height": 168
+      }
     },
     {
       "id": "pb0016",
@@ -382,7 +459,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0015"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 2135,
+        "width": 673,
+        "height": 152
+      }
     },
     {
       "id": "pb0017",
@@ -406,7 +490,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0016"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 2306,
+        "width": 673,
+        "height": 164
+      }
     },
     {
       "id": "pb0018",
@@ -430,7 +521,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0017"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 2493,
+        "width": 673,
+        "height": 151
+      }
     },
     {
       "id": "pb0019",
@@ -454,7 +552,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0018"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 2663,
+        "width": 673,
+        "height": 158
+      }
     },
     {
       "id": "pb0020",
@@ -478,7 +583,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0019"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 0,
+        "y": 2816,
+        "width": 673,
+        "height": 153
+      }
     },
     {
       "id": "pb0021",
@@ -502,7 +614,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0020"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 199,
+        "width": 634,
+        "height": 158
+      }
     },
     {
       "id": "pb0022",
@@ -526,7 +645,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0021"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 368,
+        "width": 634,
+        "height": 153
+      }
     },
     {
       "id": "pb0023",
@@ -550,7 +676,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0022"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 549,
+        "width": 634,
+        "height": 159
+      }
     },
     {
       "id": "pb0024",
@@ -574,7 +707,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0023"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 721,
+        "width": 634,
+        "height": 149
+      }
     },
     {
       "id": "pb0025",
@@ -598,7 +738,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0024"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 904,
+        "width": 634,
+        "height": 158
+      }
     },
     {
       "id": "pb0026",
@@ -622,7 +769,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0025"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 1079,
+        "width": 634,
+        "height": 153
+      }
     },
     {
       "id": "pb0027",
@@ -646,7 +800,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0026"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 1246,
+        "width": 634,
+        "height": 166
+      }
     },
     {
       "id": "pb0028",
@@ -670,7 +831,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0027"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 1432,
+        "width": 634,
+        "height": 161
+      }
     },
     {
       "id": "pb0029",
@@ -694,7 +862,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0028"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 1606,
+        "width": 634,
+        "height": 153
+      }
     },
     {
       "id": "pb0030",
@@ -718,7 +893,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0029"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 1767,
+        "width": 634,
+        "height": 165
+      }
     },
     {
       "id": "pb0031",
@@ -742,7 +924,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0030"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 1945,
+        "width": 634,
+        "height": 166
+      }
     },
     {
       "id": "pb0032",
@@ -766,7 +955,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0031"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 2134,
+        "width": 634,
+        "height": 159
+      }
     },
     {
       "id": "pb0033",
@@ -790,7 +986,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0032"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 2313,
+        "width": 634,
+        "height": 161
+      }
     },
     {
       "id": "pb0034",
@@ -814,7 +1017,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0033"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 2501,
+        "width": 634,
+        "height": 156
+      }
     },
     {
       "id": "pb0035",
@@ -838,7 +1048,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0034"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 2678,
+        "width": 634,
+        "height": 157
+      }
     },
     {
       "id": "pb0036",
@@ -862,7 +1079,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0035"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 783,
+        "y": 2827,
+        "width": 634,
+        "height": 153
+      }
     },
     {
       "id": "pb0037",
@@ -886,7 +1110,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0036"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 162,
+        "width": 632,
+        "height": 178
+      }
     },
     {
       "id": "pb0038",
@@ -910,7 +1141,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0037"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 364,
+        "width": 632,
+        "height": 149
+      }
     },
     {
       "id": "pb0039",
@@ -934,7 +1172,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0038"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 539,
+        "width": 632,
+        "height": 206
+      }
     },
     {
       "id": "pb0040",
@@ -958,7 +1203,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0039"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 779,
+        "width": 632,
+        "height": 179
+      }
     },
     {
       "id": "pb0041",
@@ -982,7 +1234,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0040"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 965,
+        "width": 632,
+        "height": 172
+      }
     },
     {
       "id": "pb0042",
@@ -1006,7 +1265,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0041"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 1138,
+        "width": 632,
+        "height": 165
+      }
     },
     {
       "id": "pb0043",
@@ -1030,7 +1296,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0042"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 1324,
+        "width": 632,
+        "height": 166
+      }
     },
     {
       "id": "pb0044",
@@ -1054,7 +1327,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0043"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 1503,
+        "width": 632,
+        "height": 162
+      }
     },
     {
       "id": "pb0045",
@@ -1078,7 +1358,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0044"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 1674,
+        "width": 632,
+        "height": 156
+      }
     },
     {
       "id": "pb0046",
@@ -1102,7 +1389,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0045"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 1842,
+        "width": 632,
+        "height": 175
+      }
     },
     {
       "id": "pb0047",
@@ -1126,7 +1420,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0046"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 2027,
+        "width": 632,
+        "height": 171
+      }
     },
     {
       "id": "pb0048",
@@ -1150,7 +1451,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0047"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 2212,
+        "width": 632,
+        "height": 167
+      }
     },
     {
       "id": "pb0049",
@@ -1174,7 +1482,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0048"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 2392,
+        "width": 632,
+        "height": 172
+      }
     },
     {
       "id": "pb0050",
@@ -1198,7 +1513,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0049"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 2570,
+        "width": 632,
+        "height": 168
+      }
     },
     {
       "id": "pb0051",
@@ -1222,7 +1544,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0050"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 2753,
+        "width": 632,
+        "height": 143
+      }
     },
     {
       "id": "pb0052",
@@ -1246,7 +1575,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0051"
-      ]
+      ],
+      "clip": {
+        "file": "field-A.jpg",
+        "x": 1529,
+        "y": 2907,
+        "width": 632,
+        "height": 132
+      }
     },
     {
       "id": "pb0053",
@@ -1366,7 +1702,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0056"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 298,
+        "width": 696,
+        "height": 174
+      }
     },
     {
       "id": "pb0058",
@@ -1390,7 +1733,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0057"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 489,
+        "width": 696,
+        "height": 166
+      }
     },
     {
       "id": "pb0059",
@@ -1414,7 +1764,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0058"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 684,
+        "width": 696,
+        "height": 170
+      }
     },
     {
       "id": "pb0060",
@@ -1438,7 +1795,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0059"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 877,
+        "width": 696,
+        "height": 163
+      }
     },
     {
       "id": "pb0061",
@@ -1462,7 +1826,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0060"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 1028,
+        "width": 696,
+        "height": 109
+      }
     },
     {
       "id": "pb0062",
@@ -1486,7 +1857,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0061"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 1123,
+        "width": 696,
+        "height": 97
+      }
     },
     {
       "id": "pb0063",
@@ -1510,7 +1888,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0062"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 1241,
+        "width": 696,
+        "height": 167
+      }
     },
     {
       "id": "pb0064",
@@ -1534,7 +1919,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0063"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 1410,
+        "width": 696,
+        "height": 159
+      }
     },
     {
       "id": "pb0065",
@@ -1558,7 +1950,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0064"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 1579,
+        "width": 696,
+        "height": 158
+      }
     },
     {
       "id": "pb0066",
@@ -1582,7 +1981,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0065"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 1749,
+        "width": 696,
+        "height": 157
+      }
     },
     {
       "id": "pb0067",
@@ -1606,7 +2012,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0066"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 1922,
+        "width": 696,
+        "height": 165
+      }
     },
     {
       "id": "pb0068",
@@ -1630,7 +2043,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0067"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 2104,
+        "width": 696,
+        "height": 157
+      }
     },
     {
       "id": "pb0069",
@@ -1654,7 +2074,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0068"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 2273,
+        "width": 696,
+        "height": 163
+      }
     },
     {
       "id": "pb0070",
@@ -1678,7 +2105,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0069"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 2437,
+        "width": 696,
+        "height": 166
+      }
     },
     {
       "id": "pb0071",
@@ -1702,7 +2136,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0070"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 2615,
+        "width": 696,
+        "height": 155
+      }
     },
     {
       "id": "pb0072",
@@ -1726,7 +2167,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0071"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 2779,
+        "width": 696,
+        "height": 154
+      }
     },
     {
       "id": "pb0073",
@@ -1750,7 +2198,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0072"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 90,
+        "y": 2948,
+        "width": 696,
+        "height": 160
+      }
     },
     {
       "id": "pb0074",
@@ -1822,7 +2277,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0075"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 308,
+        "width": 694,
+        "height": 168
+      }
     },
     {
       "id": "pb0077",
@@ -1846,7 +2308,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0076"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 493,
+        "width": 694,
+        "height": 163
+      }
     },
     {
       "id": "pb0078",
@@ -1870,7 +2339,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0077"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 682,
+        "width": 694,
+        "height": 173
+      }
     },
     {
       "id": "pb0079",
@@ -1894,7 +2370,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0078"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 843,
+        "width": 694,
+        "height": 108
+      }
     },
     {
       "id": "pb0080",
@@ -1918,7 +2401,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0079"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 937,
+        "width": 694,
+        "height": 104
+      }
     },
     {
       "id": "pb0081",
@@ -1942,7 +2432,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0080"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 1064,
+        "width": 694,
+        "height": 162
+      }
     },
     {
       "id": "pb0082",
@@ -1966,7 +2463,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0081"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 1214,
+        "width": 694,
+        "height": 101
+      }
     },
     {
       "id": "pb0083",
@@ -1990,7 +2494,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0082"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 1301,
+        "width": 694,
+        "height": 104
+      }
     },
     {
       "id": "pb0084",
@@ -2014,7 +2525,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0083"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 1409,
+        "width": 694,
+        "height": 153
+      }
     },
     {
       "id": "pb0085",
@@ -2038,7 +2556,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0084"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 1571,
+        "width": 694,
+        "height": 155
+      }
     },
     {
       "id": "pb0086",
@@ -2062,7 +2587,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0085"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 1741,
+        "width": 694,
+        "height": 156
+      }
     },
     {
       "id": "pb0087",
@@ -2086,7 +2618,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0086"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 1914,
+        "width": 694,
+        "height": 166
+      }
     },
     {
       "id": "pb0088",
@@ -2110,7 +2649,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0087"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 2097,
+        "width": 694,
+        "height": 152
+      }
     },
     {
       "id": "pb0089",
@@ -2134,7 +2680,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0088"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 2263,
+        "width": 694,
+        "height": 163
+      }
     },
     {
       "id": "pb0090",
@@ -2158,7 +2711,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0089"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 2430,
+        "width": 694,
+        "height": 162
+      }
     },
     {
       "id": "pb0091",
@@ -2182,7 +2742,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0090"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 2603,
+        "width": 694,
+        "height": 157
+      }
     },
     {
       "id": "pb0092",
@@ -2206,7 +2773,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0091"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 2769,
+        "width": 694,
+        "height": 154
+      }
     },
     {
       "id": "pb0093",
@@ -2230,7 +2804,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0092"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 2935,
+        "width": 694,
+        "height": 163
+      }
     },
     {
       "id": "pb0094",
@@ -2254,7 +2835,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0093"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 814,
+        "y": 3111,
+        "width": 694,
+        "height": 148
+      }
     },
     {
       "id": "pb0095",
@@ -2278,7 +2866,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0094"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 318,
+        "width": 652,
+        "height": 167
+      }
     },
     {
       "id": "pb0096",
@@ -2302,7 +2897,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0095"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 502,
+        "width": 652,
+        "height": 160
+      }
     },
     {
       "id": "pb0097",
@@ -2326,7 +2928,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0096"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 684,
+        "width": 652,
+        "height": 175
+      }
     },
     {
       "id": "pb0098",
@@ -2350,7 +2959,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0097"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 847,
+        "width": 652,
+        "height": 106
+      }
     },
     {
       "id": "pb0099",
@@ -2374,7 +2990,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0098"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 939,
+        "width": 652,
+        "height": 104
+      }
     },
     {
       "id": "pb0100",
@@ -2398,7 +3021,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0099"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 1065,
+        "width": 652,
+        "height": 156
+      }
     },
     {
       "id": "pb0101",
@@ -2422,7 +3052,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0100"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 1242,
+        "width": 652,
+        "height": 162
+      }
     },
     {
       "id": "pb0102",
@@ -2446,7 +3083,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0101"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 1408,
+        "width": 652,
+        "height": 149
+      }
     },
     {
       "id": "pb0103",
@@ -2470,7 +3114,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0102"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 1567,
+        "width": 652,
+        "height": 152
+      }
     },
     {
       "id": "pb0104",
@@ -2494,7 +3145,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0103"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 1734,
+        "width": 652,
+        "height": 157
+      }
     },
     {
       "id": "pb0105",
@@ -2518,7 +3176,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0104"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 1911,
+        "width": 652,
+        "height": 170
+      }
     },
     {
       "id": "pb0106",
@@ -2542,7 +3207,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0105"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 2091,
+        "width": 652,
+        "height": 150
+      }
     },
     {
       "id": "pb0107",
@@ -2566,7 +3238,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0106"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 2256,
+        "width": 652,
+        "height": 164
+      }
     },
     {
       "id": "pb0108",
@@ -2590,7 +3269,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0107"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 2426,
+        "width": 652,
+        "height": 145
+      }
     },
     {
       "id": "pb0109",
@@ -2614,7 +3300,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0108"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 2592,
+        "width": 652,
+        "height": 157
+      }
     },
     {
       "id": "pb0110",
@@ -2638,7 +3331,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0109"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 2759,
+        "width": 652,
+        "height": 156
+      }
     },
     {
       "id": "pb0111",
@@ -2662,7 +3362,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0110"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 2927,
+        "width": 652,
+        "height": 161
+      }
     },
     {
       "id": "pb0112",
@@ -2686,7 +3393,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0111"
-      ]
+      ],
+      "clip": {
+        "file": "field-B.jpg",
+        "x": 1513,
+        "y": 3105,
+        "width": 652,
+        "height": 146
+      }
     },
     {
       "id": "pb0113",
@@ -2806,7 +3520,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0116"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 227,
+        "width": 533,
+        "height": 197
+      }
     },
     {
       "id": "pb0118",
@@ -2830,7 +3551,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0117"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 435,
+        "width": 533,
+        "height": 185
+      }
     },
     {
       "id": "pb0119",
@@ -2854,7 +3582,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0118"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 652,
+        "width": 533,
+        "height": 179
+      }
     },
     {
       "id": "pb0120",
@@ -2878,7 +3613,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0119"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 852,
+        "width": 533,
+        "height": 164
+      }
     },
     {
       "id": "pb0121",
@@ -2902,7 +3644,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0120"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 999,
+        "width": 533,
+        "height": 164
+      }
     },
     {
       "id": "pb0122",
@@ -2926,7 +3675,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0121"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 1146,
+        "width": 533,
+        "height": 191
+      }
     },
     {
       "id": "pb0123",
@@ -2950,7 +3706,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0122"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 1341,
+        "width": 533,
+        "height": 191
+      }
     },
     {
       "id": "pb0124",
@@ -2974,7 +3737,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0123"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 1537,
+        "width": 533,
+        "height": 184
+      }
     },
     {
       "id": "pb0125",
@@ -2998,7 +3768,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0124"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 1717,
+        "width": 533,
+        "height": 178
+      }
     },
     {
       "id": "pb0126",
@@ -3022,7 +3799,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0125"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 1906,
+        "width": 533,
+        "height": 172
+      }
     },
     {
       "id": "pb0127",
@@ -3046,7 +3830,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0126"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 2081,
+        "width": 533,
+        "height": 180
+      }
     },
     {
       "id": "pb0128",
@@ -3070,7 +3861,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0127"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 2256,
+        "width": 533,
+        "height": 180
+      }
     },
     {
       "id": "pb0129",
@@ -3094,7 +3892,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0128"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 2431,
+        "width": 533,
+        "height": 178
+      }
     },
     {
       "id": "pb0130",
@@ -3118,7 +3923,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0129"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 2614,
+        "width": 533,
+        "height": 183
+      }
     },
     {
       "id": "pb0131",
@@ -3142,7 +3954,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0130"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 2796,
+        "width": 533,
+        "height": 182
+      }
     },
     {
       "id": "pb0132",
@@ -3166,7 +3985,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0131"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 2936,
+        "width": 533,
+        "height": 147
+      }
     },
     {
       "id": "pb0133",
@@ -3190,7 +4016,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0132"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 3075,
+        "width": 533,
+        "height": 144
+      }
     },
     {
       "id": "pb0134",
@@ -3214,7 +4047,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0133"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 0,
+        "y": 3205,
+        "width": 533,
+        "height": 106
+      }
     },
     {
       "id": "pb0135",
@@ -3238,7 +4078,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0134"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 141,
+        "width": 628,
+        "height": 179
+      }
     },
     {
       "id": "pb0136",
@@ -3262,7 +4109,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0135"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 357,
+        "width": 628,
+        "height": 171
+      }
     },
     {
       "id": "pb0137",
@@ -3286,7 +4140,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0136"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 557,
+        "width": 628,
+        "height": 189
+      }
     },
     {
       "id": "pb0138",
@@ -3310,7 +4171,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0137"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 775,
+        "width": 628,
+        "height": 183
+      }
     },
     {
       "id": "pb0139",
@@ -3334,7 +4202,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0138"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 975,
+        "width": 628,
+        "height": 182
+      }
     },
     {
       "id": "pb0140",
@@ -3358,7 +4233,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0139"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 1160,
+        "width": 628,
+        "height": 177
+      }
     },
     {
       "id": "pb0141",
@@ -3382,7 +4264,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0140"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 1348,
+        "width": 628,
+        "height": 177
+      }
     },
     {
       "id": "pb0142",
@@ -3406,7 +4295,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0141"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 1543,
+        "width": 628,
+        "height": 173
+      }
     },
     {
       "id": "pb0143",
@@ -3430,7 +4326,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0142"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 1722,
+        "width": 628,
+        "height": 167
+      }
     },
     {
       "id": "pb0144",
@@ -3454,7 +4357,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0143"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 1907,
+        "width": 628,
+        "height": 160
+      }
     },
     {
       "id": "pb0145",
@@ -3478,7 +4388,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0144"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 2079,
+        "width": 628,
+        "height": 158
+      }
     },
     {
       "id": "pb0146",
@@ -3502,7 +4419,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0145"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 2263,
+        "width": 628,
+        "height": 176
+      }
     },
     {
       "id": "pb0147",
@@ -3526,7 +4450,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0146"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 2446,
+        "width": 628,
+        "height": 167
+      }
     },
     {
       "id": "pb0148",
@@ -3550,7 +4481,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0147"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 2624,
+        "width": 628,
+        "height": 171
+      }
     },
     {
       "id": "pb0149",
@@ -3574,7 +4512,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0148"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 2804,
+        "width": 628,
+        "height": 166
+      }
     },
     {
       "id": "pb0150",
@@ -3598,7 +4543,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0149"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 2946,
+        "width": 628,
+        "height": 160
+      }
     },
     {
       "id": "pb0151",
@@ -3622,7 +4574,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0150"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 3084,
+        "width": 628,
+        "height": 152
+      }
     },
     {
       "id": "pb0152",
@@ -3646,7 +4605,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0151"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 609,
+        "y": 3222,
+        "width": 628,
+        "height": 106
+      }
     },
     {
       "id": "pb0153",
@@ -3670,7 +4636,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0152"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 145,
+        "width": 731,
+        "height": 187
+      }
     },
     {
       "id": "pb0154",
@@ -3694,7 +4667,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0153"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 359,
+        "width": 731,
+        "height": 175
+      }
     },
     {
       "id": "pb0155",
@@ -3718,7 +4698,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0154"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 562,
+        "width": 731,
+        "height": 177
+      }
     },
     {
       "id": "pb0156",
@@ -3742,7 +4729,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0155"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 783,
+        "width": 731,
+        "height": 182
+      }
     },
     {
       "id": "pb0157",
@@ -3766,7 +4760,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0156"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 980,
+        "width": 731,
+        "height": 178
+      }
     },
     {
       "id": "pb0158",
@@ -3790,7 +4791,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0157"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 1154,
+        "width": 731,
+        "height": 176
+      }
     },
     {
       "id": "pb0159",
@@ -3814,7 +4822,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0158"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 1336,
+        "width": 731,
+        "height": 175
+      }
     },
     {
       "id": "pb0160",
@@ -3838,7 +4853,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0159"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 1527,
+        "width": 731,
+        "height": 178
+      }
     },
     {
       "id": "pb0161",
@@ -3862,7 +4884,14 @@
       "reservationNote": "Living. He reserved the lot next to his wife, Paula Junker, field R, row 3, lot 10. The plot book writes his name on that neighboring empty box. The box lines up with row 1 lot 9, so the lot number is inferred. The public map marks the lot reserved and does not print his name.",
       "reviewIds": [
         "r0160"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 1711,
+        "width": 731,
+        "height": 168
+      }
     },
     {
       "id": "pb0162",
@@ -3886,7 +4915,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0161"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 1894,
+        "width": 731,
+        "height": 156
+      }
     },
     {
       "id": "pb0163",
@@ -3910,7 +4946,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0162"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 2067,
+        "width": 731,
+        "height": 164
+      }
     },
     {
       "id": "pb0164",
@@ -3934,7 +4977,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0163"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 2257,
+        "width": 731,
+        "height": 182
+      }
     },
     {
       "id": "pb0165",
@@ -3958,7 +5008,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0164"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 2450,
+        "width": 731,
+        "height": 162
+      }
     },
     {
       "id": "pb0166",
@@ -3982,7 +5039,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0165"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 2626,
+        "width": 731,
+        "height": 164
+      }
     },
     {
       "id": "pb0167",
@@ -4006,7 +5070,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0166"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 2798,
+        "width": 731,
+        "height": 168
+      }
     },
     {
       "id": "pb0168",
@@ -4030,7 +5101,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0167"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 2948,
+        "width": 731,
+        "height": 165
+      }
     },
     {
       "id": "pb0169",
@@ -4054,7 +5132,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0168"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 3090,
+        "width": 731,
+        "height": 142
+      }
     },
     {
       "id": "pb0170",
@@ -4078,7 +5163,14 @@
       "reservationNote": "",
       "reviewIds": [
         "r0169"
-      ]
+      ],
+      "clip": {
+        "file": "field-R.jpg",
+        "x": 1349,
+        "y": 3218,
+        "width": 731,
+        "height": 106
+      }
     }
   ],
   "reviews": [

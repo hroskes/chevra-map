@@ -66,9 +66,12 @@ jobs:
           if-no-files-found: error
           path: print/chevra-ahavas-chesed.pdf
 
-      - name: Copy the open questions onto the site
+      - name: Copy the open questions and the plot-book scans onto the site
         if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: cp open-questions.md web/open-questions.md
+        run: |
+          cp open-questions.md web/open-questions.md
+          mkdir -p web/book-scans
+          cp "Stanley book scans/"*.jpg web/book-scans/
 
       - name: Upload the website
         if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

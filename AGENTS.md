@@ -22,7 +22,7 @@ The dataset script needs `pdfplumber`. The compare script needs only the CSVs. T
 
 The summary row in `data/qa-issues.csv` is the count to trust after a rebuild. The current file says: 1,547 Chevra rows from the master list, against the printed total of 1,545 as of 12/22/2022; 130 Rosedale rows; 74 rows from the 2020–2026 list that did not match a master row; 64 rows matched to both lists; 1,598 drawn on the working grid; 1,397 dates with an assumed century; 1,859 plot squares; 11 reserved squares. The burial file has 1,751 rows: 1,614 Chevra, 130 Rosedale, 5 elsewhere, and 2 with no location. Sixteen Chevra rows are off the working grid. Twenty-four Chevra rows have a letter suffix; those people are listed under "Not on a square" rather than inside the numbered square. The plot file has 1,573 occupied squares, 275 empty squares, and 11 reserved squares, across 42 fields. The QA file has 67 rows, all `review`: 24 shared lots, 16 off-grid, 8 reservations where an R sits on a burial, 6 location conflicts, 6 spelling matches, 5 buried elsewhere, 1 near-name match (Harry / Harvey Honick), and the summary. No source line failed to parse.
 
-The interactive map is `web/index.html`. It loads `web/cemetery.json`. From the repository root, run `python -m http.server` and open `web/index.html`. An Internal view switch in the header is remembered in the browser. It is a display switch, not a lock. Plot-book notes load from `web/staff.json` only after the switch is on, and they stay out of the public map. The same switch opens `open-questions.md`. The repository is public, so those files are public until sign-in exists. The main page draws every lot in the same arrangement as the printable overview: entrance at the top, A–J beside Shaari Zion, K–S continuing down, AA–KK and AAA–LLL to the right, and the plot listing board between HH and II, beside S. KK is drawn after JJ, and LLL after KKK. A dashed label marks that place as still assumed. A field name opens that field. Search by name, or click a lot, for the name, date, and field/row/lot. Occupied, empty, and reserved lots look different. Eleven lots are reserved. The public map and the printable index mark that square reserved and do not print the living person's name. Internal view does. Internal view also shows an unexplained plot-book mark on its square, including an X, a circled letter that was not read as R, a hatch, and a strikeout. A mark with no lot number is listed on that field page. The public map does not show those marks. KK and LLL are in the field list, with a dashed border, after JJ and after KKK. A narrow screen puts the map above the field list, and the map scrolls sideways. The satellite photo is not on the page. It shows field bands, not graves.
+The interactive map is `web/index.html`. It loads `web/cemetery.json`. From the repository root, run `python -m http.server` and open `web/index.html`. An Internal view switch in the header is remembered in the browser. It is a display switch, not a lock. Plot-book notes load from `web/staff.json` only after the switch is on, and they stay out of the public map. The same switch opens `open-questions.md`. The repository is public, so those files are public until sign-in exists. The main page draws every lot in the same arrangement as the printable overview: entrance at the top, A–J beside Shaari Zion, K–S continuing down, AA–KK and AAA–LLL to the right, and the plot listing board between HH and II, beside S. KK is drawn after JJ, and LLL after KKK. A dashed label marks that place as still assumed. A field name opens that field. Search by name, or click a lot, for the name, date, and field/row/lot. Occupied, empty, and reserved lots look different. Eleven lots are reserved. The public map and the printable index mark that square reserved and do not print the living person's name. Internal view does. Internal view also shows an unexplained plot-book mark on its square, including an X, a circled letter that was not read as R, a hatch, and a strikeout. A mark with no lot number is listed on that field page. The public map does not show those marks. A square and a mark that is not on a square show the cropped plot-book box. KK and LLL are in the field list, with a dashed border, after JJ and after KKK. A narrow screen puts the map above the field list, and the map scrolls sideways. The satellite photo is not on the page. It shows field bands, not graves.
 
 The printable map is a landscape letter PDF: a cover, an overview with the entrance at the top, a list of Chevra records that are not on a square, one or more fields per page, and an alphabetical index. The overview follows `cemetery map.png`, with the plot listing board one field tall between HH and II, beside S. KK is drawn after JJ, and LLL after KKK, each with a dashed edge. Each still has its own field page, marked as an assumed place. The index has Chevra burials, then a separate list for Rosedale, elsewhere, and unknown locations. Empty lots stay on the field pages. Each field page names the fields toward the entrance, toward the far end, and to either side.
 
@@ -44,9 +44,9 @@ Three scans in `Stanley book scans/` are a fourth source, the handwritten plot b
 
 | File | Role |
 | --- | --- |
-| `Stanley book scans/Scan_20261207_210842.jpg` | Field A |
-| `Stanley book scans/Scan_20261207_210905.jpg` | Field B |
-| `Stanley book scans/Scan_20261207_211203.jpg` | Field R |
+| `Stanley book scans/field-A.jpg` | Field A |
+| `Stanley book scans/field-B.jpg` | Field B |
+| `Stanley book scans/field-R.jpg` | Field R |
 
 `data/plot-book.csv` is the transcription, one row per box or margin note. A reading is `clear` only when the letters are unambiguous. Anything doubtful stays `uncertain`. The burial lists are not used to finish a hard word. A lot number is inferred only when that column's own numerals, or the numerals in the paired column, make the direction clear. Those rows are tagged `inferred`.
 
@@ -164,12 +164,14 @@ cemetery map.png
 list of departed since 2020 (11-10-26).pdf
 master list of departed poorly formatted.pdf
 scripts/build_dataset.py       # PDFs -> CSVs and web/cemetery.json
-scripts/compare_plot_book.py   # plot book + burials -> review CSV and web/staff.json
+scripts/compare_plot_book.py   # plot book + burials + crop rectangles -> review CSV and web/staff.json
+scripts/measure_plot_book.py   # helper that measures crop rectangles; not part of the build
 scripts/build_pdf.py            # CSVs -> print/chevra-ahavas-chesed.pdf
 data/burials.csv                # one row per person
 data/plots.csv                  # one row per lot on the working grid
 data/qa-issues.csv              # summary, conflicts, shared lots, off-grid rows
 data/plot-book.csv              # transcription of the plot-book scans; a source
+data/plot-book-boxes.csv        # crop rectangle for each plot-book box; a source
 data/reservations.csv           # named holds; a source. The public map does not print these names
 data/plot-book-review.csv       # generated comparison; do not hand-edit
 web/index.html                  # interactive map; open it from a local web server

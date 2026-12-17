@@ -316,6 +316,15 @@
       padding: 0.8rem 1rem;
     }
     #detail h3, .unplaced h3 { margin: 0 0 0.3rem; font-family: Georgia, serif; }
+    .book-clip {
+      overflow: hidden;
+      margin-top: 0.7rem;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #f6f1e7;
+    }
+    .book-clip img { display: block; max-width: none; }
     .source { color: var(--muted); font-size: 0.85rem; white-space: pre-wrap; }
     .legend { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; font-size: 0.85rem; color: var(--muted); }
     .swatch {
@@ -663,12 +672,49 @@
       mainEl.replaceChildren(personDetail(person));
     }
 
+    function bookScanUrl(file, local) {
+      const path = local ? `../Stanley book scans/${file}` : `book-scans/${file}`;
+      return encodeURI(path);
+    }
+
+    function bookClip(entry) {
+      if (!staffOn || !entry || !entry.clip) return null;
+      const clip = entry.clip;
+      const frame = document.createElement("div");
+      frame.className = "book-clip";
+      const img = document.createElement("img");
+      img.alt = "";
+      img.decoding = "async";
+      const local = window.location.pathname.includes("/web/");
+      img.addEventListener("load", () => {
+        const parentWidth = frame.parentElement ? frame.parentElement.clientWidth : 420;
+        const fit = Math.min(420, parentWidth || 420);
+        const scale = fit / clip.width;
+        frame.style.width = `${Math.round(clip.width * scale)}px`;
+        frame.style.height = `${Math.round(clip.height * scale)}px`;
+        img.style.width = `${Math.round(img.naturalWidth * scale)}px`;
+        img.style.height = `${Math.round(img.naturalHeight * scale)}px`;
+        img.style.marginLeft = `${Math.round(-clip.x * scale)}px`;
+        img.style.marginTop = `${Math.round(-clip.y * scale)}px`;
+      });
+      img.addEventListener("error", () => {
+        if (img.dataset.fallback) return;
+        img.dataset.fallback = "1";
+        img.src = bookScanUrl(clip.file, !local);
+      });
+      img.src = bookScanUrl(clip.file, local);
+      frame.appendChild(img);
+      return frame;
+    }
+
     function markDetail(entry) {
       const reviews = entry.reviewIds.map((id) => reviewsById[id]).filter(Boolean);
       const label = `${unknownMarkText(entry)} — ${markPlace(entry)}`;
       const nodes = reviews.length
         ? reviews.map((review) => paragraph(review.detail))
         : [paragraph(entry.note || label)];
+      const clip = bookClip(entry);
+      if (clip) nodes.push(clip);
       return showDetail(label, nodes);
     }
 
@@ -769,6 +815,10 @@
       const seen = new Set();
       bookNotesForLot(code, row, plot, seen).forEach((item) => node.appendChild(item));
       extraBurialNotes(plot, seen).forEach((item) => node.appendChild(item));
+      lotEntries(code, row, plot.lot).forEach((entry) => {
+        const clip = bookClip(entry);
+        if (clip) node.appendChild(clip);
+      });
       return node;
     }
 
